@@ -3494,7 +3494,7 @@ function createPassage(kind){
    active=labelPort(active,label+m.p.label,m.center,m.p.type,()=>takePort(m.p),-25)
   }
   hideBadges(active)
-  const u=clamp((s-dist[current])/seg[current],0,1)
+  const u=clamp(((comparison?.f.s??s)-dist[current])/seg[current],0,1)
   const stops=anatomyStops[kind]
   const index=stops&&stopIndex(stops,current,u)
   const stop=stops?.[index],end=spec.into?.[0]
@@ -3515,6 +3515,7 @@ function createPassage(kind){
    document.body.classList.toggle('outside',landing)
    document.body.classList.toggle('entering',exterior&&auto)
    $('#name').textContent=name
+   mapTick=0
    const micro=oral&&!exterior&&[0,4,5,6].includes(current)
    $('#inspectHint').hidden=!bloodRoute&&!(micro&&(magnify||current===0))
    $('#microbes').textContent=magnify?'收起菌群':'看菌群'
@@ -3535,8 +3536,8 @@ function createPassage(kind){
   }
   if((mapTick-=dt)<=0){
    $('#locatorBox').hidden=exterior
-   if(!exterior)drawLocator(kind,current,u,dir,lung)
-   mapTick=.125
+   drawLocator(name,exterior?-1:kind,current,u,dir,lung)
+   mapTick=exterior||comparison?Infinity:.125
   }
   renderer.render(exterior?portrait:inside,camera)
  }
@@ -4300,18 +4301,42 @@ const locatorTracks=[
  [[56,141],[58,137,61,135],[64,135,67,138]],
  [[97,139],[92,143,87,142],[76,145,68,145,64,148]]
 ]
-function drawLocator(kind,index,u,dir=1,lung=1){
- const canvas=document.querySelector('#locator'),track=locatorTracks[kind]
- if(!canvas||!track?.[index+1])return
+// Representative sites on this anterior diagram, independent of the exhibit scene layout.
+const exhibitPins={
+ heart:[78,102],alveoli:[54,99],neuron:[70,18],muscle:[123,92],liver:[57,126],
+ kidney:[100,146],gut:[73,174],bone:[95,232],brain:[75,15],eye:[66,28],
+ ear:[92,29],skin:[137,153],mouth:[75,36],stomach:[90,133],colon:[51,167],
+ pancreas:[78,144],airway:[75,80],spleen:[105,128],urinary:[86,167],pelvis:[75,194],
+ prostate:[75,211],thyroid:[75,54],lymph:[51,67]
+}
+function drawLocator(name,kind=-1,index,u,dir=1,lung=1){
+ const label=$('#here'),canvas=$('#locator'),track=locatorTracks[kind]??[]
+ if(label.textContent!==name)label.textContent=name
  const c=canvas.getContext('2d'),exhale=kind===2&&dir<0
  c.save();c.setTransform(canvas.width/150,0,0,canvas.height/250,0,0)
  c.clearRect(0,0,150,250);c.lineJoin=c.lineCap='round'
- function silhouette(d,fill,stroke='#9dd7ff52',width=.8){
+ function silhouette(d,fill,stroke='#9dd7ff82',width=1.2){
   const p=new Path2D(d)
   c.fillStyle=fill;c.fill(p);c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)
  }
- silhouette('M75 3C57 3 52 18 57 32Q58 39 64 45L63 54Q58 58 34 65Q19 69 18 89L10 131L3 185Q8 190 15 186L30 134L38 98C40 113 45 124 42 148Q36 169 34 186Q32 198 39 247H69L75 215L81 247H111Q118 198 116 186Q114 169 108 148C105 124 110 113 112 98L120 134L135 186Q142 190 147 185L140 131L132 89Q131 69 116 65Q92 58 87 54L86 45Q92 39 93 32C98 18 93 3 75 3Z','#0c2944d9','#8cd6fc9e',1.15)
- c.font='bold 11px system-ui,sans-serif';c.textAlign='center'
+ function mark(x,y){
+  c.beginPath();c.arc(x,y,13,0,Math.PI*2)
+  c.fillStyle='#ffcb4340';c.fill();c.strokeStyle='#ffe991c9';c.lineWidth=1.6;c.stroke()
+  c.beginPath();c.arc(x,y,7,0,Math.PI*2)
+  c.strokeStyle='#091422';c.lineWidth=6;c.stroke()
+  c.fillStyle='#ffcc48';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()
+ }
+ if(!track.length&&name!=='体外'&&!exhibitPins[rooms[region].kind]){
+  // A cell and its DNA have no unique body location.
+  silhouette('M12 112C7 39 126 27 140 110C149 197 24 212 12 112Z','#164763','#84ede4',2)
+  silhouette('M47 109C48 67 109 77 108 113C106 159 45 151 47 109Z','#6976b7','#a4cfff',2)
+  c.font='bold 22px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#c5ecff'
+  c.fillText('细胞示意',75,220)
+  mark(rooms[region].kind==='dna'?76:30,110)
+  c.restore();return
+ }
+ silhouette('M75 3C57 3 52 18 57 32Q58 39 64 45L63 54Q58 58 34 65Q19 69 18 89L10 131L3 185Q8 190 15 186L30 134L38 98C40 113 45 124 42 148Q36 169 34 186Q32 198 39 247H69L75 215L81 247H111Q118 198 116 186Q114 169 108 148C105 124 110 113 112 98L120 134L135 186Q142 190 147 185L140 131L132 89Q131 69 116 65Q92 58 87 54L86 45Q92 39 93 32C98 18 93 3 75 3Z','#194260df','#9fe8ffcb',2.1)
+ c.font='bold 17px system-ui,sans-serif';c.textAlign='center'
  c.fillStyle='#c5ecff';c.fillText('右',27,45);c.fillText('左',123,45)
  c.strokeStyle='#b7e0ff43';c.lineWidth=1.3
  c.stroke(new Path2D('M67 28h2M81 28h2M75 29v3M71 35q4 2 8 0M66 46q9 7 18 0M38 70Q60 64 74 73Q90 64 112 70M45 183Q65 188 75 206Q85 188 105 183'))
@@ -4328,7 +4353,7 @@ function drawLocator(kind,index,u,dir=1,lung=1){
  silhouette('M66 91Q69 84 78 89C90 90 94 102 89 116Q79 117 69 111Q60 105 66 91Z',blood||kind===6?'#bf405ab8':'#8c3c5e7d')
  silhouette('M42 130Q42 115 65 117L84 121Q78 130 68 135L47 144Q40 145 42 130Z',bile||kind===5?'#aa673aab':'#87514a78')
  silhouette('M79 118Q81 125 89 121C103 116 103 142 90 146Q83 149 70 143L73 140Q85 140 76 119Z',kind===1?'#cf765f99':'#92566676')
- if(bile||kind===1){
+ if(bile||kind===1||kind<0){
   silhouette('M62 134Q61 144 54 144Q50 137 62 134Z','#9eaf47c4')
   silhouette('M65 146Q70 140 87 141L100 137Q95 147 78 147Q65 154 65 146Z','#df945e9e')
  }
@@ -4341,7 +4366,7 @@ function drawLocator(kind,index,u,dir=1,lung=1){
  c.strokeStyle=kind===1||kind===5?'#ef936e8b':'#ac879751';c.lineWidth=5
  c.stroke(new Path2D('M48 189V158Q47 153 54 155Q76 164 99 151Q104 150 103 159V182Q101 194 91 194H82Q75 194 75 205'))
  c.lineWidth=2.6;c.stroke(new Path2D('M58 169Q72 163 90 169L60 176L89 182L60 187'))
- if(kidney){
+ if(kidney||kind<0){
   c.lineWidth=1;c.strokeStyle='#f6d983a1';c.stroke(new Path2D('M61 158Q60 185 68 198M88 154Q92 185 82 198'))
   silhouette('M65 201C65 192 85 192 85 201Q84 208 75 209Q66 208 65 201Z','#dca8567a')
  }
@@ -4363,7 +4388,7 @@ function drawLocator(kind,index,u,dir=1,lung=1){
   c.beginPath();c.moveTo(1,0);c.lineTo(-.85,-.78);c.lineTo(-.4,0);c.lineTo(-.85,.78);c.closePath()
   c.lineWidth=.32;c.strokeStyle='#05192e';c.stroke();c.fillStyle='#fff';c.fill();c.restore()
  }
- let pin
+ let pin=name==='体外'?[46,32]:exhibitPins[rooms[region].kind]
  for(let j=1;j<track.length;j++){
   const i=j-1,pts=track[j].slice(),live=i===index
   if(lung===-1&&air)for(let k=0;k<pts.length;k+=2)pts[k]=150-pts[k]
@@ -4379,7 +4404,7 @@ function drawLocator(kind,index,u,dir=1,lung=1){
    x+=dx;y+=dy;len+=d;c.lineTo(x,y)
   }
   c.strokeStyle='#061529ae';c.lineWidth=live?4.7:3.6;c.stroke()
-  c.strokeStyle=tint(i);c.lineWidth=live?3.2:1.95;c.stroke()
+  c.strokeStyle=tint(i);c.lineWidth=live?4:2.4;c.stroke()
   function locate(t){
    const e=edges.find(p=>p.start+p.d>=t)||edges.at(-1),v=(t-e.start)/e.d
    return [e.x+e.dx*v,e.y+e.dy*v,e.angle]
@@ -4392,10 +4417,7 @@ function drawLocator(kind,index,u,dir=1,lung=1){
    pin=locate(d)
   }
  }
- const [x,y,a]=pin
- c.shadowColor=c.fillStyle=tint(index);c.shadowBlur=11
- c.beginPath();c.arc(x,y,4.8,0,Math.PI*2);c.fill();c.shadowBlur=0
- c.strokeStyle='white';c.lineWidth=1.3;c.stroke();arrow(x,y,a,3.25)
+ mark(...pin)
  c.restore()
 }
 
@@ -4659,11 +4681,11 @@ function interact(){
 $('#action').onclick=interact
 function help(){
  show('自由飞行','操作指南',
- '<p>'+(touch?'左下摇杆移动，拖动画面转向。右下箭头用来上浮或下潜。':'按住鼠标拖动转向，滚轮前后移动。W / S 前进后退，A / D 左右平移，空格上浮，C 下潜，Shift 加速。')+'</p><ul><li>体内路线（T）可直达心瓣、胃腔、肺泡等。青色箭头表示流向。按 E 切换自由飞行与随流前进，按 R 回到本段入口。</li><li>按 J 找器官连接点。青色为分支、蓝色为汇入，金色只能换到另一侧观察。按 B 看血流等方向示意，按 M 打开全身图。选择探索区域后，点击「独立展区」进入器官展区。</li><li>展区内，按 E 扫描，按 O 环绕，按 N 寻找样本。</li></ul><small>场景按观察需要放大。独立展区用于放大观察，金色样本是游戏道具。</small>',
+ '<p>'+(touch?'左下摇杆移动，拖动画面转向。右下箭头用来上浮或下潜。':'按住鼠标拖动转向，滚轮前后移动。W / S 前进后退，A / D 左右平移，空格上浮，C 下潜，Shift 加速。')+'</p><ul><li>右上角小地图的黄点标出大致位置。点图打开全身图，点「路线顺序」查看前后各站。</li><li>体内路线（T）可直达心瓣、胃腔、肺泡等。青色箭头表示流向。按 E 切换自由飞行与随流前进，按 R 回到本段入口。</li><li>按 J 找器官连接点。青色为分支、蓝色为汇入，金色只能换到另一侧观察。按 B 看血流等方向示意，按 M 打开全身图。选择探索区域后，点击「独立展区」进入器官展区。</li><li>展区内，按 E 扫描，按 O 环绕，按 N 寻找样本。</li></ul><small>场景按观察需要放大。独立展区用于放大观察，金色样本是游戏道具。</small>',
  [['继续探索'],['查看地图',openMap]])
 }
 document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
-$('#showMap').onclick=$('#radar').onclick=()=>openMap()
+$('#showMap').onclick=$('#locate').onclick=$('#radar').onclick=()=>openMap()
 $('#bloodView').onclick=()=>openMap('flow')
 $('#showHelp').onclick=help
 $('#trips').onclick=chooseTrip
@@ -4776,6 +4798,7 @@ function hud(){
   $('#name').textContent=flight&&!flight.orbit?'前往'+flight.target:name
   $('#localInfo').innerHTML='<svg class="gold"><use href="#diamond"/></svg>区域样本　'+localCount(region)+' / 2'
   $('#action span').textContent=flight?.orbit?'停止环绕':flight?'停止巡航':(scanned.has(region)?'查看记录':'扫描'+name)
+  drawLocator(name)
   lastLabel=label
  }
  drawRadar()

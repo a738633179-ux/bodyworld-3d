@@ -215,8 +215,16 @@ body:not(.inside) #inspectHint{display:none}
 #ports .out,#nodeList .out{color:var(--a)}#ports .in,#nodeList .in{color:#9dd8ff}#ports .exchange,#nodeList .exchange{color:var(--gold)}
 #ports button:hover{background:#165160}
 #insideInfo{background:#081524b8;max-width:min(640px,64vw)}
-#locatorBox{position:fixed;right:var(--g);top:17%;padding:5px;display:flex;flex-direction:column;gap:3px;color:#bcf9f2;background:#03192db0;font-size:12px;height:auto}
-#locator{width:clamp(88px,15vh,154px);height:auto}
+#miniMap{position:fixed;right:max(var(--g),env(safe-area-inset-right));top:max(83px,calc(env(safe-area-inset-top) + 58px));width:clamp(106px,15vh,138px);background:linear-gradient(155deg,#122d43ed,#051424e8);border:1px solid #92deff5c;border-radius:16px;box-shadow:0 6px 18px #0003;overflow:hidden}
+#miniMap button{width:100%;border:0;background:none;font-size:13px;line-height:1.32}
+#miniMap button:focus-visible{outline-offset:-3px}
+#miniMap button:hover{background:#8affe613}
+#locate{height:auto;padding:8px 4px;flex-direction:column;gap:5px;white-space:normal}
+#here{font-weight:700;text-wrap:balance;color:#fff1b6}
+#locator{width:90%;height:auto}
+#miniMap #locatorBox{height:34px;color:var(--a);border-radius:0;border-top:1px solid var(--line);font-size:12px}
+.outside #miniMap,.entering #miniMap{width:82px;background:#051424b5}
+.outside #locator,.entering #locator{width:78%}
 #sideActions{position:fixed;right:var(--g);bottom:calc(max(41px,6.7vh) + 54px);display:flex;flex-direction:column;gap:7px}
 #sideActions button{font-size:14px;height:36px;background:#071a2cca;color:#c0fff6}
 #nodeList,#caseList,#floraSites,#pathList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
@@ -236,10 +244,14 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 #showCases{color:#ffdd9f}
 @media(max-width:1190px){.progress{display:none}nav kbd{display:none}}
 @media(max-width:855px){#brand{display:none}nav{width:100%;justify-content:center}#insideInfo{font-size:13px}}
-@media(max-width:740px){#locatorBox{top:137px;font-size:10px}#locator{width:64px}#insideInfo{max-width:92vw;padding:6px 12px}#sideActions{bottom:75px}#sideActions button{font-size:12px;padding:0 9px;height:32px}#localInfo{max-width:57vw}#location h2{font-size:23px;max-width:60vw}#caseList button{padding:8px}#compareBox{padding:12px}#compareBox p{font-size:14px}#compareBox strong{font-size:14px}#compareBox .row{gap:6px}#compareBox button{padding:0 9px}#ports button{font-size:12px;padding:0 8px}}
+@media(max-width:740px){#miniMap{width:86px;top:max(65px,calc(env(safe-area-inset-top) + 52px))}#miniMap button{font-size:12px}#insideInfo{max-width:calc(100vw - 116px);left:var(--g);transform:none;padding:6px 12px}#sideActions{bottom:75px}#sideActions button{font-size:12px;padding:0 9px;height:32px}#localInfo{max-width:57vw}#location h2{font-size:23px;max-width:60vw}#caseList button{padding:8px}#compareBox{padding:12px}#compareBox p{font-size:14px}#compareBox strong{font-size:14px}#compareBox .row{gap:6px}#compareBox button{padding:0 9px}#ports button{font-size:12px;padding:0 8px}}
 @media(pointer:coarse){#sideActions{bottom:202px}}
 @media(max-width:480px){:root{--g:10px}nav{gap:4px;justify-content:space-between}nav button{font-size:12px;padding:0 6px}#pathList button,#nodeList button{font-size:12px}.square{width:33px}}
-@media(max-height:640px){#locator{display:none}#locatorBox{top:auto;bottom:calc(50% + 24px)}#sideActions{bottom:63px;right:85px}#compareBox{bottom:1vh;padding:8px 16px}#compareBox p{min-height:0;margin:4px 0}}
+@media(max-height:640px){#miniMap,.outside #miniMap,.entering #miniMap{top:max(62px,calc(env(safe-area-inset-top) + 48px));width:76px}#locate{padding:5px 2px;gap:3px}#locator,.outside #locator,.entering #locator{width:clamp(36px,13vh,62px)}#miniMap button,#miniMap #locatorBox{font-size:11px}#miniMap #locatorBox{height:28px}#compareBox{bottom:1vh;padding:8px 16px}#compareBox p{min-height:0;margin:4px 0}}
+@media(max-height:525px){#sideActions{bottom:63px;right:max(98px,calc(env(safe-area-inset-right) + 84px))}}
+@media(pointer:coarse) and (min-height:526px) and (max-height:640px){#sideActions{gap:4px;bottom:172px}#advance{bottom:129px}#lift{bottom:12px}}
+@media(pointer:coarse) and (min-height:526px) and (max-width:400px){#joystick{width:82px;height:82px}#action{padding:0 10px;max-width:calc(100vw - 160px);white-space:normal}#actionBox{left:54%}}
+@media(max-height:365px){#miniMap #locatorBox{height:24px}#locator,.outside #locator,.entering #locator{width:35px}#lift{gap:6px;bottom:9px}#lift button{width:42px;height:42px}}
 .entering :is(header,#center,#keys,#sideActions,#location,#insideInfo,#actionBox,#joystick,#lift){display:none}
 .outside #trips{background:none}
 /* The exterior is the starting camera in the live scene. */
@@ -315,7 +327,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=ebcfaccf01e0" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=c398890011ca" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -374,7 +386,10 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <section id="location"><div class="readout" id="mode"></div><h2 id="name"></h2><div id="localInfo"></div><div id="inspectHint" hidden>点一下血细胞，查看它的作用</div></section>
 <div id="insideInfo"></div>
 <div id="ports"></div>
-<button id="locatorBox" title="查看当前路线与部位顺序" hidden><canvas id="locator" width="300" height="500"></canvas>顺序与定位 ›</button>
+<aside id="miniMap" aria-label="当前位置示意图">
+ <button id="locate" title="查看全身图" aria-label="打开全身图" aria-describedby="here"><canvas id="locator" width="300" height="500" aria-hidden="true"></canvas><strong id="here"></strong></button>
+ <button id="locatorBox" title="查看当前路线与部位顺序" hidden>路线顺序 ›</button>
+</aside>
 <div id="sideActions"><button id="mouthChoice" hidden></button><button id="lungChoice" hidden></button><button id="microbes">看菌群</button><button id="home">回到体外</button></div>
 <section id="compareBox">
  <div class="row"><strong id="caseTitle"></strong><a id="caseSource" target="_blank" rel="noopener">科普来源</a><button id="endCase">退出对比</button></div>
