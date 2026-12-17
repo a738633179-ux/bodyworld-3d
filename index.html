@@ -232,16 +232,28 @@ body:not(.inside) #inspectHint{display:none}
 #nodeList button,#caseList button,#pathList button,#floraSites button{padding:7px 9px;white-space:normal;min-height:38px;height:auto;font-size:14px}
 #caseList button{display:block;text-align:left;padding:12px 14px}
 #caseList b{color:var(--a)}
+#caseList button.movie{background:linear-gradient(115deg,#153548,#11263b);border-color:#7bd6dd8c}
+#caseList .movie small{color:#b7e7ef}
+#caseList .movie b{display:block;font-size:16px;margin-top:3px;color:#ffdc98}
 #caseList,#floraSites{margin-bottom:12px}
 #panel:has(#nodeList,#caseList,#pathList){width:min(94vw,580px)}
-#compareBox{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);padding:17px 22px;width:min(590px,94vw);background:#081728ed;border-radius:18px;border:1px solid #8dcbdb61}
-#compareBox strong{flex:1;color:var(--a)}
+#compareBox{position:fixed;bottom:max(3vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:17px 22px;width:min(540px,94vw);background:linear-gradient(125deg,#0d2034f5,#091429ef);border-radius:18px;border:1px solid #8dcbdb61;box-shadow:0 9px 34px #03051a44}
+#compareBox strong{flex:1;color:var(--gold);font-size:18px}
 #compareBox a{font-size:12px;color:#c1dbff}
-#compareBox button{font-size:14px;height:35px}
-#compareBox p{font-size:15px;margin:10px 0;line-height:1.65;min-height:3.3em}
-#severity{flex:1;min-width:36px;accent-color:var(--a);height:30px;touch-action:none}
+#compareBox button{font-size:14px;height:40px}
+#compareBox p{font-size:15px;margin:9px 0;line-height:1.55;min-height:3.1em}
+#caseSteps{margin-top:10px;gap:6px}
+#caseSteps button{flex:1;padding:0 3px;border-radius:9px;color:#c2d3e0}
+#caseSteps [aria-current=step]{border-color:#8bf9e694;color:var(--a);background:#16515c;font-weight:650}
+#casePlay{min-width:5em}
+#severity{flex:1;min-width:36px;accent-color:var(--a);height:36px;touch-action:none}
 body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.compare) #compareBox,body.compare :is(#actionBox,#location,#advance,#lift,#joystick,#insideInfo,#locatorBox,#keys,#sideActions,#center){display:none}
 #showCases{color:#ffdd9f}
+.compare :is(#brand,nav>*:not(#showCases)){display:none}
+.compare nav{justify-content:start}
+.compare #showCases{font-size:14px;padding:0 12px;background:#071a2cde;border:1px solid #ffdd9f70}
+.compare #showCases:before{content:"‹";font-size:22px}
+.compare #view{cursor:default}
 @media(max-width:1190px){.progress{display:none}nav kbd{display:none}}
 @media(max-width:855px){#brand{display:none}nav{width:100%;justify-content:center}#insideInfo{font-size:13px}}
 @media(max-width:740px){#miniMap{width:86px;top:max(65px,calc(env(safe-area-inset-top) + 52px))}#miniMap button{font-size:12px}#insideInfo{max-width:calc(100vw - 116px);left:var(--g);transform:none;padding:6px 12px}#sideActions{bottom:75px}#sideActions button{font-size:12px;padding:0 9px;height:32px}#localInfo{max-width:57vw}#location h2{font-size:23px;max-width:60vw}#caseList button{padding:8px}#compareBox{padding:12px}#compareBox p{font-size:14px}#compareBox strong{font-size:14px}#compareBox .row{gap:6px}#compareBox button{padding:0 9px}#ports button{font-size:12px;padding:0 8px}}
@@ -312,6 +324,21 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  .outside #actionBox button{padding:0 12px;font-size:14px}
  .outside nav button:not(.square){font-size:12px}#hero p{font-size:13px}
  #ports :is(.nose,.mouth){--reach:6vw;--space:6px}
+}
+@media(max-width:380px){
+ #compareBox #caseSteps button{padding:0 2px;font-size:12px}
+ #compareBox p{font-size:13px}
+ #caseList .movie b{font-size:14px}
+}
+@media(max-width:360px){#compareBox p{min-height:4.65em}}
+@media(max-height:530px) and (orientation:landscape){
+ #compareBox{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;width:100%;padding:6px max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-radius:0;bottom:0}
+ #compareBox strong,#compareBox button,#compareBox #caseSteps button,#compareBox p{font-size:13px}
+ #compareBox button{height:34px;padding:0 7px}
+ #compareBox p{margin:0;min-height:3.1em}
+ #compareBox .row{gap:5px}
+ #caseSteps{margin:0}
+ #compareBox #caseSteps button{padding:0 2px}
 }
 /* Red-cell journey */
 .outside #actionBox{row-gap:12px;transform:translateY(-43%)}
@@ -386,7 +413,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=068f0e40f19f" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=c3c6342a4fb8" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -435,7 +462,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   <div class="progress"><svg><use href="#scan"/></svg><span id="reads"></span><i></i><svg class="gold"><use href="#diamond"/></svg><span id="samples"></span></div>
   <button id="trips">体内路线<kbd>T</kbd></button>
   <button id="showNodes">连接点<kbd>J</kbd></button>
-  <button id="showCases">疾病对比</button>
+  <button id="showCases">疾病演变</button>
   <button id="bloodView" title="血流方向 B"><svg><use href="#logo"/></svg>血流</button>
   <button id="showMap"><svg><use href="#mapIcon"/></svg>全身图<kbd>M</kbd></button>
   <button id="showHelp" class="square" title="操作说明 (H)" aria-label="操作说明"><svg><use href="#help"/></svg></button>
@@ -450,10 +477,11 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  <button id="locatorBox" title="查看当前路线与部位顺序" hidden>路线顺序 ›</button>
 </aside>
 <div id="sideActions"><button id="mouthChoice" hidden></button><button id="lungChoice" hidden></button><button id="microbes">看菌群</button><button id="home">回到体外</button></div>
-<section id="compareBox">
- <div class="row"><strong id="caseTitle"></strong><a id="caseSource" target="_blank" rel="noopener">科普来源</a><button id="endCase">退出对比</button></div>
- <p id="caseText"></p>
- <div class="row"><button id="healthy">正常</button><input type="range" id="severity" aria-label="病变示意程度" min="0" max="100"><button id="ill">病变</button></div>
+<section id="compareBox" aria-labelledby="caseTitle">
+ <div class="row"><strong id="caseTitle"></strong><a id="caseSource" target="_blank" rel="noopener">科普来源</a><button id="endCase">自由探索</button></div>
+ <div class="row" id="caseSteps" role="group" aria-label="选择阶段"></div>
+ <p id="caseText" aria-live="polite"></p>
+ <div class="row"><button id="casePlay" class="primary">播放</button><input type="range" id="severity" aria-label="演示进度" min="0" max="100" value="0"></div>
 </section>
 <button id="advance" title="跳至下一段"></button>
 <div id="actionBox">
