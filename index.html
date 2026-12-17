@@ -362,10 +362,17 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 }
 /* Red-cell journey */
 .outside #actionBox{row-gap:12px;transform:translateY(-43%)}
-.outside #actionBox #tourStart{margin-top:clamp(18px,3.3vh,40px);background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0;min-width:min(278px,84vw)}
+.outside #actionBox #lifeStart{margin-top:clamp(14px,2.8vh,32px);background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0;min-width:min(278px,84vw)}
+#lifeStart svg:last-child{margin-left:auto;width:18px}
 #tourStart i{width:1.6em;height:1.18em;transform:rotate(-30deg);border-radius:50%;background:radial-gradient(ellipse at 52% 46%,#9e1231 4%,#db2441 26%,#ff6b68 47%,#ef3241 59%,#9a123a 69%);box-shadow:0 2px 4px #07304557,inset 0 -3px 2px #7311315e}
 #tourStart svg{margin-left:auto;width:18px;height:18px;fill:currentColor;filter:none}
-.outside #actionBox :is(#action,#vesselStart){height:46px;font-size:15px;color:#eaffff;letter-spacing:.02em;background:#041628a6;border:1px solid #b4eeff61;box-shadow:none;padding:0 16px}
+.outside #actionBox :is(#action,#vesselStart,#tourStart){height:44px;font-size:14px;color:#eaffff;letter-spacing:.01em;background:#041628b3;border:1px solid #b4eeff61;box-shadow:none;padding:0 12px;gap:6px}
+#tourStart{display:none}
+@media(max-width:940px){
+ .outside #actionBox{column-gap:6px}
+ .outside #actionBox :is(#action,#vesselStart,#tourStart){font-size:13px;padding:0 8px;gap:4px}
+ .outside #vesselStart svg,.outside #action:after{display:none}
+}
 .outside #actionBox :is(#action,#vesselStart):hover{background:#143f57}
 #body a{color:var(--a)}
 #body .readout{display:flex;font-size:12px}
@@ -404,8 +411,8 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 }
 @media(max-width:370px),(max-height:530px){
  .outside #actionBox{row-gap:8px}
- .outside #actionBox #tourStart{margin-top:13px;min-width:min(248px,83vw)}
- .outside #actionBox :is(#action,#vesselStart){height:38px;font-size:13px;padding:0 12px}
+ .outside #actionBox #lifeStart{margin-top:13px;min-width:min(248px,83vw)}
+ .outside #actionBox :is(#action,#vesselStart,#tourStart){height:38px;font-size:13px;padding:0 7px}
  #gasKey{font-size:12px}#ridePanel{padding:12px}#ridePanel button{font-size:13px;padding:0 5px}
  #rideTools button{padding:0 10px}
 }
@@ -421,6 +428,72 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  #ridePanel button{min-width:65px;padding:0 8px;height:38px}
  .riding #shade{background:linear-gradient(#080b1bb5,transparent 27%,transparent 50%,#030a19fa 95%)}
 }
+/* Life stories */
+.living :is(header,#actionBox,#location,#advance,#lift,#joystick,#insideInfo,#locatorBox,#ports,#sideActions,#center,#keys,#radar),.choosing #miniMap{display:none!important}
+.living #miniMap{z-index:2}
+.living #shade{background:linear-gradient(#030c1bbb,transparent 30%,#030e1a55 54%,#030c1be6)}
+#lifeLayer{position:fixed;inset:max(12px,env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left));display:flex;flex-direction:column}
+#lifeTop{display:flex;align-items:center;gap:7px}
+#lifeTop button{font-size:14px;background:#071629c9;padding:0 13px;height:40px;border-radius:24px}
+#lifeTop #lifeExit{margin-right:auto}
+#lifeTop #lifeShare{width:40px;padding:0;color:var(--a)}
+#lifeArea{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
+#lifeArena{flex:1;width:min(100%,810px);position:relative;touch-action:none;cursor:grab}
+#lifeArena:active{cursor:grabbing}
+.lifePickup{position:absolute;width:54px;height:54px;border-radius:50%;border:1px solid #ffefae;box-shadow:0 0 0 5px #fff4aa21,0 0 23px #ffce7375;transform:translate(-50%,-50%);background:transparent!important;padding:0}
+.lifePickup:after{content:"";position:absolute;width:62px;height:62px;border-radius:50%;border:1px dashed #ffebb272;pointer-events:none}
+.lifePickup:not(:empty){background:#123644ed!important;font-weight:bold;color:var(--gold)}
+.lifePickup:disabled{opacity:.55;box-shadow:none;border-color:var(--line);color:#dae7f9}
+#lifePanel{width:min(100%,520px);border-radius:22px;background:linear-gradient(120deg,#0d2033fa,#081426f2);border:1px solid #aae0ea44;box-shadow:0 12px 35px #030b1c55;padding:18px 20px}
+#lifeLine,#lifeActions{display:flex;align-items:center;gap:8px}
+#lifeLine{color:var(--a);font-size:13px;font-weight:650;letter-spacing:.06em}
+#lifeCount{margin-left:auto;color:var(--gold);letter-spacing:0}
+#lifeTitle{margin:5px 0;font-size:clamp(20px,3.7vh,27px);letter-spacing:.04em}
+#lifeText{font-size:15px;line-height:1.6;color:#d5e6f4;text-wrap:pretty}
+#lifeActions,#lifeMission,#lifeRoster{margin-top:15px}
+#lifeMission{color:#ffe6a8;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+#lifeActions button{flex:1;padding:5px 7px;font-size:14px;font-weight:650;white-space:normal;line-height:1.28;min-height:44px;height:auto}
+#lifeActions button:first-child{background:var(--a);color:#003331}
+#lifeRoster{display:grid;gap:7px;grid-template-columns:repeat(4,1fr)}
+#lifeRoster button{flex-direction:column;gap:5px;padding:0 2px;font-size:14px;height:52px}
+#lifeRoster [aria-pressed=true]{background:#154353;color:var(--a);border-color:var(--a)}
+#lifeRoster i{display:flex;gap:4px}
+#lifeRoster b{height:4px;width:10px;border-radius:3px;background:#829aaf66}
+#lifeRoster b.got{background:var(--gold)}
+.choosing #lifePanel{background:#08182de8;border-color:#71e2ee38}
+.choosing #lifeTitle{font-size:clamp(25px,4.4vh,36px)}
+.choosing #lifeText{min-height:3.2em}
+#lifePanel.ended{border-color:#ffd99185}
+#lifeNote{margin-top:10px;color:#93adc5;font-size:12px;text-align:center}
+#lifeTrail{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+#lifeTrail button{font-size:13px;height:36px;padding:0 9px}
+@media(max-width:520px),(max-height:600px){
+ #lifeTop button{font-size:13px;height:36px;padding:0 11px}
+ #lifePanel{padding:13px;border-radius:17px}
+ #lifeText{font-size:14px;line-height:1.5}
+ #lifeActions,#lifeRoster,#lifeMission{margin-top:11px;gap:5px}
+ #lifeRoster button,#lifeActions button{font-size:13px;padding:2px}
+ #lifeRoster button{height:44px}
+ #lifeTitle{font-size:19px}
+}
+@media(orientation:landscape) and (max-height:620px),(min-aspect-ratio:3/2) and (min-width:1000px){
+ .choosing #lifeArea{flex-direction:row;gap:20px;justify-content:center}
+ .choosing #lifePanel{width:clamp(315px,43vw,495px);max-height:100%;overflow:auto;touch-action:pan-y}
+ .choosing #lifeArena{max-width:560px;height:100%}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #lifeLayer{top:6px;bottom:7px}
+ .living:not(.choosing) #lifePanel{width:100%;display:grid;grid-template-columns:1.3fr 1fr;gap:2px 12px;padding:7px 11px}
+ .living:not(.choosing) #lifeTitle{font-size:16px;margin:0}
+ .living:not(.choosing) #lifeText{font-size:12px;grid-column:1;line-height:1.4}
+ .living:not(.choosing) :is(#lifeActions,#lifeMission){grid-column:2;grid-row:1/4;margin:0;border:0;padding:0;align-self:center}
+ #lifeMission{font-size:12px}
+ #lifeLine{font-size:11px}
+ #lifeActions button{min-height:39px;font-size:12px}
+ .choosing #lifeTitle{font-size:21px}
+ .choosing #lifeText{font-size:13px}
+ #lifeNote{font-size:11px;margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -433,7 +506,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=12576d28fee6" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=42bb73499551" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -510,11 +583,26 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <button id="advance" title="跳至下一段"></button>
 <div id="actionBox">
  <section id="hero"><div class="signature"><svg><use href="#logo"/></svg>MICROCOSM 3D</div>
- <h1>人体世界</h1><p>穿过心瓣，到肺部携氧，再把氧送到肌肉。</p>
- <button id="tourStart"><i aria-hidden="true"></i>红细胞之旅<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></button></section>
+ <h1>人体世界</h1><p>选一个角色，从生命的起点走向不同结局。</p>
+ <button id="lifeStart"><svg><use href="#logo"/></svg>生命历程 · 选角色<svg viewBox="0 0 24 24"><path d="M8 5L15 12 8 19"/></svg></button></section>
+ <button id="tourStart"><i aria-hidden="true"></i>红细胞之旅</button>
  <button id="action"><svg><use href="#scan"/></svg><span></span><kbd>E</kbd></button>
  <button id="vesselStart"><svg><use href="#logo"/></svg>血管漫游</button>
 </div>
+<section id="lifeLayer" aria-label="生命历程" hidden>
+ <div id="lifeTop"><button id="lifeExit">‹ 回到体外</button><button id="lifePick">换角色</button><button id="lifeLog">足迹</button><button id="lifeShare" aria-label="分享角色入口"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg></button></div>
+ <div id="lifeArea">
+  <div id="lifeArena" aria-label="拖动角色或点选发光目标"></div>
+  <div id="lifePanel">
+   <div id="lifeLine"><span id="lifeLabel"></span><span id="lifeCount"></span></div>
+   <h2 id="lifeTitle" aria-live="polite"></h2><p id="lifeText"></p>
+   <div id="lifeRoster" aria-label="选择角色"></div>
+   <div id="lifeMission" role="status"></div>
+   <div id="lifeActions"></div>
+   <p id="lifeNote">形态、时间与距离为示意，场景间会跳过部分路程。</p>
+  </div>
+ </div>
+</section>
 <section id="rideHud" aria-label="红细胞之旅">
  <div id="rideTools"><button id="rideExit">‹ 返回</button><button id="rideSound" aria-pressed="false">开启心音</button><button id="rideView">第一视角</button></div>
  <div id="ridePanel">
