@@ -2322,7 +2322,14 @@ function traceFlow(c,w,h,project,t,step,paths=circulation){
  c.globalAlpha=1
 }
 
-// ponytail: Valve closure stops short for free flight. Full closure would require synchronizing passage with the heartbeat.
+// The two intervals with both sets closed represent isovolumetric contraction and relaxation.
+function valvePhase(time){
+ const beat=(time*1.14)%1
+ const {smoothstep}=T.MathUtils
+ const ejection=smoothstep(beat,.1,.19)*(1-smoothstep(beat,.4,.495))
+ const filling=smoothstep(beat,.53,.63)+(1-smoothstep(beat,.025,.095))
+ return {ejection,filling}
+}
 function decorateHeart(root,frame,rand){
  const {sin,cos,PI}=Math, tau=PI*2, moving=[]
  const material=(color,glow,specular)=>new T.MeshPhongMaterial({
@@ -2375,7 +2382,9 @@ function decorateHeart(root,frame,rand){
  for(const i of [2,4,9,11]){
   const arterial=i===4||i===11, count=i===9?2:3, phi=i===9?-.32:.42
   const bases=[],papillae=[],tips=[]
-  const perimeter=(s,d)=>point(i,.265+.027*cos(count*s),s,d)
+  // Semilunar cusps attach low at the belly and high at each commissure.
+  const seat=a=>.265+(arterial?.116:.027)*cos(count*(a-phi))
+  const perimeter=(s,d)=>point(i,seat(s),s,d)
   for(let band=0;band<2;band++){
    const ring=Array.from({length:73},(_,j)=>perimeter(tau*j/72,band?.9:.966))
    bases.push(strand(ring,band?.26:1.02,84,9))
@@ -2406,12 +2415,16 @@ function decorateHeart(root,frame,rand){
    const begin=phi+tau*j/count
    for(const state of [0,1]){
     function leaf(s,h){
-     const w=Math.pow(Math.max(0,sin(PI*s)),.6)
-     const angle=begin+s*tau/count
-     const seat=.265+.027*cos(count*angle)
-     const u=seat+(.14+.18*state)*h*(.38+.62*w)+.028*sin(h*PI)*w
-     const fold=.018*sin(9*PI*s+.55*h)*sin(PI*h)*w
-     const depth=.912-(.54-.365*state)*h*w+fold-(arterial?.06:.028)*sin(PI*h)*w
+     const w=4*s*(1-s),bend=sin(PI*h)*w
+     // Bring neighboring free margins together along the commissures.
+     const edge=s<.5?4*s**3:1-4*(1-s)**3
+     const angle=begin+(s+(edge-s)*h*(1-state))*tau/count
+     const base=seat(begin+s*tau/count)
+     const reach=arterial?.045+(.23+.07*state)*w:.045+(.105+.18*state)*w
+     const u=base+reach*h-(arterial?.064:.034)*bend*(1-state)
+     const fold=.014*sin(9*PI*s+.55*h)*bend
+     // ponytail: Leave a central flight path until particles and camera can wait for full valve opening.
+     const depth=.912-(state?.15:.67)*h*w+fold+(arterial?.064:-.018)*bend
      return point(i,u,angle,depth)
     }
     const n=32,m=14,geo=new T.PlaneGeometry(1,1,n,m)
@@ -2445,10 +2458,7 @@ function decorateHeart(root,frame,rand){
   batch(fibers[0],cord,fibers[1],arterial)
  }
  return time=>{
-  const beat=(time*1.14)%1
-  const {smoothstep}=T.MathUtils
-  const ejection=smoothstep(beat,.1,.19)*(1-smoothstep(beat,.4,.495))
-  const filling=smoothstep(beat,.53,.63)+1-smoothstep(beat,.025,.095)
+  const {ejection,filling}=valvePhase(time)
   for(const part of moving)part.mesh.morphTargetInfluences[0]=part.arterial?ejection:filling
  }
 }
@@ -3241,12 +3251,18 @@ function createPassage(kind){
  let s=0,auto=true,dir=1,way=1,travel=0,current=0,previous='',mapTick=0
  const lesions=new Map()
  const min=oral?-faceDistance:kind===2?6:10
- let nasal=false
+ let nasal=false,guide
  function noseAt(f){
   const [x,y]=nostrils[noseSide<0?0:1]
   return f.p.addScaledVector(f.a,x).addScaledVector(f.b,y)
  }
+ function follow(){
+  guide??=redCellJourney(inside,at,dist)
+  journey=guide
+  guide.start()
+ }
  function enter(i,sign=1,u){
+  journey?.stop()
   canvas.style.opacity=''
   endCompare();release();region=spec.link[i];current=i;flight=null;dir=1;way=sign
   const gap=loop&&seg[i]===32?.5:Math.min(seg[i]*.24,25)
@@ -3330,7 +3346,13 @@ function createPassage(kind){
  function tick(dt,time){
   const wasOutside=s<0
   if(keys.size||stick.lengthSq()>.001||Math.abs(zoom)>.1)auto=false
-  if(comparison){
+  if(journey){
+   const ride=journey.move(dt)
+   if(!ride)return
+   s=ride.s;time=ride.time
+   // Keep background cells and flow arrows travelling ahead of the guided camera.
+   travel+=ride.step/11
+  }else if(comparison){
    const change=comparison.target-comparison.amount
    if(change){
     comparison.amount+=clamp(change,-dt*.62,dt*.62)
@@ -3410,7 +3432,7 @@ function createPassage(kind){
    canvas.style.opacity=auto&&!reduced?T.MathUtils.smoothstep(-s,158,220):1
   }else resetViewCamera()
   const blocked=comparison&&comparison.c!==cases3D[5]&&!oral
-  travel+=dt*(oral&&oralAir?way:dir)*(blocked?1-comparison.amount*.69:1)
+  if(!journey)travel+=dt*(oral&&oralAir?way:dir)*(blocked?1-comparison.amount*.69:1)
   if(oral){
    const nearMouth=1-T.MathUtils.smoothstep(s,45,85)
    lamp.intensity=105+78*nearMouth
@@ -3420,6 +3442,7 @@ function createPassage(kind){
   animate?.(time);flora?.update(time,magnify)
   camera.updateMatrixWorld()
   frustum.setFromProjectionMatrix(basis.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+  const phase=loop?valvePhase(time):null
   for(const mesh of particles)mesh.count=0
   // Keep the original phases, but upload and pick only particles in the camera frustum.
   for(const o of objects){
@@ -3432,13 +3455,16 @@ function createPassage(kind){
    let radius=o.rad
    if(loop)for(const j of valves){
     const gap=Math.max(0,dist[j]-f.s,f.s-dist[j+1])
-    if(gap<18)radius*=.39+.61*T.MathUtils.smoothstep(gap,0,18)
+    if(gap<18){
+     const opening=j===2||j===9?phase.filling:phase.ejection
+     radius*=T.MathUtils.lerp(.12+.28*opening,1,T.MathUtils.smoothstep(gap,0,18))
+    }
    }
    ball.center.copy(f.p).addScaledVector(f.a,Math.cos(angle)*f.r*radius).addScaledVector(f.b,Math.sin(angle)*f.r*radius)
    const squeeze=obstruction(f,ball.center)
    const size=o.size*clamp((f.r-3)/10,.5,1)*squeeze
    ball.radius=1.1*size
-   if(!frustum.intersectsSphere(ball))continue
+   if(!frustum.intersectsSphere(ball)||journey&&Math.abs(shift)<6&&radius*f.r<3.6)continue
    dummy.position.copy(ball.center)
    dummy.rotation.set(angle+time*.35,o.angle*.5+time*.51,i+time*.3)
    dummy.scale.setScalar(size)
@@ -3484,7 +3510,7 @@ function createPassage(kind){
   for(const m of localPorts){
    if(Math.abs(s-m.f.s)>93)continue
    m.update(time)
-   if(comparison||exterior)continue
+   if(comparison||exterior||journey)continue
    const d=m.center.distanceTo(player)
    if(!auto&&d<m.radius*.91&&velocity.lengthSq()>2&&velocity.dot(offset.subVectors(m.center,player))>0){
     release();takePort(m.p);return
@@ -3515,6 +3541,7 @@ function createPassage(kind){
    document.body.classList.toggle('outside',landing)
    document.body.classList.toggle('entering',exterior&&auto)
    $('#name').textContent=name
+   if(journey)$('#rideName').textContent=name
    mapTick=0
    const micro=oral&&!exterior&&[0,4,5,6].includes(current)
    $('#inspectHint').hidden=!bloodRoute&&!(micro&&(magnify||current===0))
@@ -3567,7 +3594,7 @@ function createPassage(kind){
   if(i<0&&spec.from){join(spec.from);return}
   enter(i<0||i===seg.length?0:i,i<0?1:way)
  }
- return {enter,tick,toggle,next,kind,inspect,focus,compare,approach,flora(on){magnify=on},get showingFlora(){return magnify},get index(){return current},stop(){auto=false}}
+ return {enter,follow,tick,toggle,next,kind,inspect,focus,compare,approach,flora(on){magnify=on},get showingFlora(){return magnify},get index(){return current},stop(){auto=false}}
 }
 const builtPassages=[]
 function beginTrip(kind,i=0,way=1,u){
@@ -3580,6 +3607,7 @@ function beginTrip(kind,i=0,way=1,u){
 }
 function leaveTrip(){
  if(!voyage)return
+ journey?.stop()
  endCompare();hideBadges();voyage=null;lastLabel=''
  document.body.classList.remove('inside','outside','entering')
  canvas.style.opacity=''
@@ -4403,6 +4431,7 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1){
    edges.push({x,y,dx,dy,d,start:len,angle:Math.atan2(dy,dx)})
    x+=dx;y+=dy;len+=d;c.lineTo(x,y)
   }
+  if(journey)c.globalAlpha=i>index?.45:1
   c.strokeStyle='#061529ae';c.lineWidth=live?4.7:3.6;c.stroke()
   c.strokeStyle=tint(i);c.lineWidth=live?4:2.4;c.stroke()
   function locate(t){
@@ -4417,7 +4446,9 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1){
    pin=locate(d)
   }
  }
+ c.globalAlpha=1
  mark(...pin)
+ if(journey)arrow(...pin,5)
  c.restore()
 }
 
@@ -4456,8 +4487,12 @@ passages.forEach((p,k)=>{
 })
 port([1,1,.13],-Math.PI/2,'喉 → 气管',[2,2],'out','呼吸时空气可以从咽进入喉。切换到呼吸路线后，看到的是气流，食物不会跟着进入气道。')
 port([2,1,.69],Math.PI/2,'咽 → 食管',[1,1,1,.26],'out','吞咽时会厌等结构保护气道，食团经咽进入食管。这里切换到吞咽路线。')
+function spotName([k,i,u]){
+ const stops=anatomyStops[k]
+ return stops?.[stopIndex(stops,i,u)]?.[2]??passages[k].section[i]
+}
 function barrier(a,b,why){
- for(const [start,end] of [[a,b],[b,a]])port(start,2.82,passages[end[0]].section[end[1]],end.slice(0,2),'exchange',why)
+ for(const [start,end] of [[a,b],[b,a]])port(start,2.82,spotName(end),[end[0],end[1],1,end[2]],'exchange',why)
 }
 barrier([0,6,.6],[2,6,.58],'空气和血液之间隔着肺泡壁与毛细血管壁。氧和二氧化碳在两侧扩散。')
 barrier([4,2,.61],[7,0,.64],'血液与滤液之间隔着肾小球滤过屏障。水和许多小分子通过，血细胞和大部分蛋白质留在血液中。')
@@ -4484,8 +4519,7 @@ function showJunctions(){
  for(const p of ports){
   const [k,i]=p.spot
   if(p.type==='exchange'&&k>p.target[0])continue
-  const stops=anatomyStops[k]
-  const parent=stops?.[stopIndex(stops,i,p.spot[2])]?.[2]??passages[k].section[i]
+  const parent=spotName(p.spot)
   const text=p.type==='in'?p.label+' → '+parent:parent+(p.type==='exchange'?' ⇄ ':' → ')+p.label
   row(text,()=>{beginTrip(k,i);voyage.focus(p)},p.type)
  }
@@ -4551,6 +4585,187 @@ function labelPort(j,text,position,color,fn,dy=0){
 }
 function hideBadges(first=0){
  for(let j=first;j<badgePool.length;j++)badgePool[j].hidden=true
+}
+
+// Keep one identifiable cell on the blood centreline. The surrounding instances
+// recycle with the view, so their indices cannot be used to track a whole lap.
+let journey=null
+function startJourney(){
+ beginTrip(0,0,1,0)
+ voyage.follow()
+}
+function redCellJourney(inside,at,dist){
+ const root=new T.Group()
+ inside.add(root)
+ const cell=new T.Mesh(blood.geometry,blood.material.clone())
+ cell.material.shininess=32
+ cell.material.specular.set(0xd27464)
+ const rim=new T.Mesh(blood.geometry,new T.MeshBasicMaterial({color:0xffd88b,side:T.BackSide}))
+ rim.scale.setScalar(1.045);cell.add(rim);root.add(cell)
+ const gases=new T.InstancedMesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial(),32)
+ const oxygen=new T.Color(0x6cfeff),carbon=new T.Color(0xffcd71)
+ for(let j=0;j<gases.count;j++)gases.setColorAt(j,j%2?carbon:oxygen)
+ gases.frustumCulled=false
+ root.add(gases)
+ const dark=new T.Color(0x780727),bright=new T.Color(0xf62c2a)
+ const f=at(0),behind=at(0),point=v(),rotation=new T.Matrix4()
+ // Durations are presentation time, independent of real vessel length and transit time.
+ const durations=[6,5,3,6,3,6,9,6,5,3,6,3,7,7,9,6]
+ // Slow the clock at each valve so the tracked cell crosses the open leaflets.
+ const beats=[0,7,12.51,12.99,19.09,19.52,26,36,43,48.51,48.99,55.09,55.52,63,71,81,88]
+ const stages=[0,5,6,7,12,14,15]
+ const side=lung===1?'左肺':'右肺'
+ const titles=['回到右心','前往'+side,side+'换气','回到左心','奔向腿部','为肌肉供氧','静脉回流']
+ const story=[
+  '跟着金边红细胞出发。它正随低氧血流向右心房。',
+  '下腔静脉把下半身的血液送进右心房。','慢放中。三尖瓣打开，红细胞进入右心室。',
+  '右心室收缩，把血液泵向肺动脉。','慢放中。肺动脉瓣打开，血液流出右心室。',
+  '肺动脉里的血含氧较少，正要去肺部换气。',
+  '答对了！血红蛋白结合氧，红细胞逐渐变亮。',
+  '肺静脉把刚获得氧的血液送回左心房。','血液从左心房流向左心室。',
+  '慢放中。红细胞穿过打开的二尖瓣。','左心室收缩，把富氧血泵向全身。',
+  '慢放中。经过主动脉瓣，离开左心室。','血液经过主动脉弓，沿降主动脉向下流动。',
+  '沿左侧髂动脉进入股动脉，再经过分支到达肌肉。',
+  '答对了！红细胞释放部分氧，颜色逐渐变深。',
+  '血液沿腿部静脉回到下腔静脉，准备下一圈。'
+ ]
+ const hint=$('#rideHint'),answers=$('#gasChoice'),pause=$('#ridePause'),sound=$('#rideSound')
+ const options=answers.querySelectorAll('button')
+ const progress=$('#rideFill'),state=$('#rideState'),view=$('#rideView')
+ let i,u,stage,paused,first,asking,passed,lastBeat,audio
+ function setPause(on){
+  paused=on
+  pause.textContent=on?'继续':'暂停'
+  pause.setAttribute('aria-pressed',String(on))
+ }
+ function setView(on){
+  first=on
+  view.textContent=on?'跟随视角':'第一视角'
+  cell.visible=!on
+  if(i===0)hint.textContent=on?'你正随低氧血从下腔静脉流向右心房。':story[0]
+ }
+ function enterPart(part){
+  i=part;u=0
+  if(stages.includes(i))stage=stages.indexOf(i)
+  $('#rideLeg').textContent=(stage+1)+' / '+stages.length+'　'+titles[stage]
+  $('#rideNext').textContent=i===15?'到终点':'下一段'
+  state.textContent=i===6||i===14?'气体交换':i<6||i>14?'低氧血':'富氧血'
+  $('#gasKey').hidden=true
+  if(i===6||i===14)challenge()
+  else hint.textContent=story[i]
+ }
+ function challenge(){
+  asking=true;answers.hidden=false;$('#rideKeys').hidden=true
+  hint.textContent=i===6?'来到肺泡旁，氧气会往哪边走？':'到达腿部肌肉，氧气会往哪边走？'
+  options[0].textContent=i===6?'肺泡 → 血液':'肌肉 → 血液'
+  options[1].textContent=i===6?'血液 → 肺泡':'血液 → 肌肉'
+ }
+ function answer(j){
+  if(!asking)return
+  if(j!==(i===6?0:1)){
+   hint.textContent=i===6?'再想想，吸进的氧从肺泡出发。':'再想想，肌肉细胞需要消耗氧。'
+   return
+  }
+  asking=false;passed++;answers.hidden=true;$('#rideKeys').hidden=false
+  hint.textContent=story[i]
+  $('#gasKey').hidden=false
+  $('#oxygenWay').textContent=i===6?'氧气进入血液':'氧气进入肌肉'
+  $('#carbonWay').textContent=i===6?'二氧化碳进入肺泡':'二氧化碳进入血液'
+ }
+ function silence(){
+  audio?.close();audio=null
+  sound.setAttribute('aria-pressed','false');sound.textContent='开启心音'
+ }
+ function thump(high){
+  const t=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain()
+  osc.frequency.setValueAtTime(high?146:112,t)
+  osc.frequency.exponentialRampToValueAtTime(high?72:50,t+.115)
+  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.22,t+.012)
+  gain.gain.exponentialRampToValueAtTime(.0001,t+.17)
+  osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+.18)
+ }
+ function start(){
+  options.forEach((b,j)=>b.onclick=()=>answer(j))
+  pause.onclick=()=>setPause(!paused)
+  view.onclick=()=>setView(!first)
+  $('#rideFree').onclick=()=>{voyage.enter(i,1,u);voyage.stop()}
+  $('#rideNext').onclick=()=>{
+   if(asking)return
+   if(i===15){finish();return}
+   enterPart(stages[stage+1]);setPause(false)
+   voyage.tick(0,0)
+  }
+  // Short synthesized heart sounds follow the same clock as the valve motion.
+  sound.onclick=()=>{
+   if(audio){silence();return}
+   try{
+    const ctx=audio=new (window.AudioContext||window.webkitAudioContext)()
+    ctx.resume().catch(()=>{if(ctx===audio){silence();say('浏览器未允许播放声音')}})
+    sound.setAttribute('aria-pressed','true');sound.textContent='关闭心音'
+   }catch{say('此浏览器无法播放心音')}
+  }
+  asking=false;passed=0;lastBeat=-1
+  root.visible=true;answers.hidden=true;$('#rideKeys').hidden=false
+  document.body.classList.add('riding')
+  enterPart(0);setPause(false);setView(false)
+ }
+ function stop(){
+  silence();root.visible=false;journey=null
+  document.body.classList.remove('riding')
+ }
+ function finish(){
+  voyage.enter(0,1,0);voyage.stop()
+  show('红细胞回到起点','完成一圈 · '+passed+' / 2 次气体交换',
+   '<p>这颗红细胞经过右心，在肺里携氧，经过左心把氧送到腿部肌肉，再随静脉血返回。</p><p>红细胞一直留在血管和心腔内，穿过交换屏障的是气体分子。</p><small>速度、比例、颜色及心音为示意。<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/heart/blood-flow">血流路线</a> · <a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">肺部换气</a></small>',
+   [['再来一圈',startJourney],['自由探索'],['回到体外',outside]])
+ }
+ function move(dt){
+  if(!paused&&!asking){
+   u+=dt/durations[i]
+   if(u>=1){
+    if(i===15){finish();return}
+    enterPart(i+1)
+   }
+  }
+  const s=dist[i]+(dist[i+1]-dist[i])*u
+  const beat=beats[i]+(beats[i+1]-beats[i])*u
+  const soundStep=Math.floor(beat)+(beat%1>=.46?.5:beat%1>=.06?0:-.5)
+  if(audio&&soundStep!==lastBeat&&!paused&&!asking)thump(!Number.isInteger(soundStep))
+  lastBeat=soundStep
+  progress.style.transform='scaleX('+s/dist.at(-1)+')'
+  at(s,f)
+  // Use local arc speed: the same model distance spans very different lengths of each route.
+  const gap=clamp(f.r*.78,7,14)
+  at(s-gap/f.speed,behind)
+  rotation.makeBasis(f.a,f.b,point.copy(f.t).negate())
+  cell.position.copy(f.p);cell.quaternion.setFromRotationMatrix(rotation)
+  cell.rotateX(1.02+.29*Math.sin(s*.12));cell.rotateZ(.31*Math.cos(s*.089))
+  const exchange=i===6||i===14
+  const load=T.MathUtils.smoothstep(u,0,.89)
+  cell.material.color.lerpColors(dark,bright,i===6?load:i===14?1-load:i>6&&i<14?1:0)
+  player.copy(first?f.p:behind.p)
+  const distance=player.distanceTo(f.p)
+  cell.scale.setScalar(distance*.155)
+  camera.up.copy(f.b)
+  // Frame the cell clear of the lower controls on shorter screens.
+  const pitch=innerHeight<740?-.085:innerWidth>innerHeight?-.04:.045
+  camera.lookAt(point.copy(f.p).addScaledVector(f.t,first?10:0).addScaledVector(f.b,first?0:distance*pitch))
+  camera.up.set(0,1,0)
+  gases.visible=exchange&&!asking
+  if(gases.visible){
+   for(let j=0;j<gases.count;j++){
+    const a=j*2.4,t=(u*4+j*.317)%1
+    const r=((i===6)===(j%2===0)?1-t:t)*f.r
+    dummy.position.copy(f.p).addScaledVector(f.a,Math.cos(a)*r).addScaledVector(f.b,Math.sin(a)*r)
+     .addScaledVector(f.t,(first?7:0)+r*.32)
+    dummy.scale.setScalar(.16*Math.min(1,t*10,(1-t)*10))
+    dummy.updateMatrix();gases.setMatrixAt(j,dummy.matrix)
+   }
+   gases.instanceMatrix.needsUpdate=true
+  }
+  return {s,time:beat/1.14,step:paused||asking?0:(dist[i+1]-dist[i])*dt/durations[i]}
+ }
+ return {start,stop,move}
 }
 
 const $=selector=>document.querySelector(selector)
@@ -4694,6 +4909,8 @@ $('#showCases').onclick=showCases
 $('#locatorBox').onclick=showPath
 $('#home').onclick=outside
 $('#vesselStart').onclick=()=>beginTrip(0)
+$('#tourStart').onclick=startJourney
+$('#rideExit').onclick=outside
 $('#microbes').onclick=()=>voyage.showingFlora?voyage.flora(false):showFlora()
 $('#mouthChoice').onclick=()=>enterMouth(!oralAir)
 $('#lungChoice').onclick=()=>{lung=-lung;beginTrip(2,4)}
@@ -4713,6 +4930,14 @@ addEventListener('keydown',e=>{
  if(atlas.open||panel.open){
   if(e.target.tagName==='INPUT')return
   if(!e.repeat&&(e.code==='KeyM'&&atlas.open||e.code==='KeyE'&&panel.open||e.code==='KeyH'&&panel.open)){atlas.close();panel.close()}
+  return
+ }
+ if(journey){
+  if(!e.repeat){
+   if(e.code==='Escape')outside()
+   if(e.code==='KeyM')openMap()
+   if(e.code==='KeyE'&&!$('#rideKeys').hidden)$('#ridePause').click()
+  }
   return
  }
  if(comparison){
@@ -4738,7 +4963,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys.delete(e.code))
 addEventListener('blur',release)
 canvas.onpointerdown=e=>{
- if(e.button||drag||comparison)return
+ if(e.button||drag||comparison||journey)return
  canvas.focus();drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0}
  canvas.setPointerCapture(e.pointerId)
 }
@@ -4755,7 +4980,7 @@ canvas.onpointerup=e=>{
  if(e.pointerId===drag?.id&&drag.moved<=3)voyage?.inspect(e.clientX,e.clientY)
 }
 canvas.onlostpointercapture=()=>drag=null
-canvas.onwheel=e=>{e.preventDefault();voyage?.stop();flight=null;zoom=clamp(zoom-e.deltaY*.26,-56,56)}
+canvas.onwheel=e=>{e.preventDefault();if(journey)return;voyage?.stop();flight=null;zoom=clamp(zoom-e.deltaY*.26,-56,56)}
 const pad=$('#joystick')
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);flight=null;pad.onpointermove(e)}
 pad.onpointermove=e=>{

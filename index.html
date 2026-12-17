@@ -271,8 +271,6 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 #hero p{font-size:clamp(14px,1.32vw,21px);font-weight:450;color:#d7e9fb;letter-spacing:.08em}
 .outside #actionBox{left:7%;top:50%;bottom:auto;transform:translateY(-40%);width:41vw;flex-direction:row;flex-wrap:wrap;gap:clamp(26px,5vh,60px) 13px;pointer-events:none}
 .outside #actionBox button{pointer-events:auto;display:flex;height:clamp(49px,6.6vh,64px);padding:0 clamp(16px,2vw,30px);border-radius:12px;letter-spacing:.055em;font-size:clamp(15px,1.27vw,20px);font-weight:670;gap:11px}
-.outside #action{background:linear-gradient(119deg,#a9f7ff,#63e2fb);color:#06203a;border:none;box-shadow:0 4px 35px #25bcf333}
-.outside #action:hover{background:#d3fbff}
 .outside #action:after{content:"";border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);width:8px;height:8px;margin:0 3px}
 .outside #action kbd{display:none}
 #vesselStart svg{color:#ff8597;width:23px;height:23px}
@@ -315,6 +313,67 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  .outside nav button:not(.square){font-size:12px}#hero p{font-size:13px}
  #ports :is(.nose,.mouth){--reach:6vw;--space:6px}
 }
+/* Red-cell journey */
+.outside #actionBox{row-gap:12px;transform:translateY(-43%)}
+.outside #actionBox #tourStart{margin-top:clamp(18px,3.3vh,40px);background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0;min-width:min(278px,84vw)}
+#tourStart i{width:1.6em;height:1.18em;transform:rotate(-30deg);border-radius:50%;background:radial-gradient(ellipse at 52% 46%,#9e1231 4%,#db2441 26%,#ff6b68 47%,#ef3241 59%,#9a123a 69%);box-shadow:0 2px 4px #07304557,inset 0 -3px 2px #7311315e}
+#tourStart svg{margin-left:auto;width:18px;height:18px;fill:currentColor;filter:none}
+.outside #actionBox :is(#action,#vesselStart){height:46px;font-size:15px;color:#eaffff;letter-spacing:.02em;background:#041628a6;border:1px solid #b4eeff61;box-shadow:none;padding:0 16px}
+.outside #actionBox :is(#action,#vesselStart):hover{background:#143f57}
+#body a{color:var(--a)}
+#body .readout{display:flex;font-size:12px}
+#rideHud,.riding :is(header,#location,#insideInfo,#actionBox,#sideActions,#joystick,#lift,#center,#keys,#advance,#locatorBox,#ports){display:none}
+.riding #rideHud{display:block}
+.riding #shade{background:linear-gradient(#050d1cc9,transparent 22%,transparent 61%,#030a19f5)}
+#rideTools,#ridePanel{position:fixed;left:max(var(--g),env(safe-area-inset-left));right:max(var(--g),env(safe-area-inset-right))}
+#rideTools{top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px}
+#rideTools button{border-radius:22px;font-size:14px;background:#091829bc}
+#rideExit{margin-right:auto}
+#rideSound[aria-pressed=true]{color:var(--a);border-color:#72ffedb0}
+#ridePanel{bottom:max(24px,env(safe-area-inset-bottom));max-width:530px;margin:auto;background:linear-gradient(110deg,#081629f5,#111b31e8);padding:20px 22px;border:1px solid #bbe8ff45;border-radius:18px;box-shadow:0 8px 34px #05031650}
+#rideLine,#rideKeys,#gasChoice{display:flex;align-items:center;gap:9px}
+#rideLeg{font-size:13px;letter-spacing:1.2px;color:var(--a);font-weight:650}
+#rideState{margin-left:auto;font-size:13px;color:#ffd8df}
+#rideState:before,#gasKey i{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#ff7785}
+#rideTrack{height:4px;border-radius:5px;background:#ffffff24;margin:10px 0;overflow:hidden}
+#rideFill{height:100%;transform-origin:left;transform:scaleX(0);background:var(--a)}
+#rideName{font-size:clamp(20px,2vw,26px);line-height:1.35;letter-spacing:.045em}
+#rideHint{font-size:15px;color:#e1edf4;line-height:1.55;margin:5px 0 14px;text-wrap:pretty}
+#gasKey{font-size:13px;margin-bottom:12px}
+#gasKey i{background:#6cfeff}
+#gasKey span+i{background:#ffcd71;margin-left:15px}
+#ridePanel button{flex:1;font-size:15px;font-weight:600;padding:0 8px;border-radius:12px}
+#ridePanel #ridePause{color:#032637;background:var(--a)}
+#gasChoice button{color:var(--a);border-color:#77f6ee9c;background:#143849}
+#gasChoice button:hover{background:#205568}
+@media(max-aspect-ratio:1/1){
+ .outside #actionBox{transform:none;bottom:max(5%,env(safe-area-inset-bottom))}
+}
+@media(max-width:740px){
+ #rideTools button{height:39px;padding:0 12px;font-size:13px}
+ #ridePanel{padding:15px 16px;bottom:max(14px,env(safe-area-inset-bottom))}
+ #ridePanel button,#rideHint{font-size:14px}
+ #rideHint{min-height:3.1em}
+}
+@media(max-width:370px),(max-height:530px){
+ .outside #actionBox{row-gap:8px}
+ .outside #actionBox #tourStart{margin-top:13px;min-width:min(248px,83vw)}
+ .outside #actionBox :is(#action,#vesselStart){height:38px;font-size:13px;padding:0 12px}
+ #gasKey{font-size:12px}#ridePanel{padding:12px}#ridePanel button{font-size:13px;padding:0 5px}
+ #rideTools button{padding:0 10px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #rideTools{top:max(8px,env(safe-area-inset-top))}
+ #rideTools button{height:36px;font-size:13px}
+ #ridePanel{max-width:none;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:none;border:0;box-shadow:none;padding:0}
+ #rideLine{justify-content:flex-start;gap:18px}#rideState{margin:0}
+ #rideTrack{grid-area:1/1/2/-1;margin:0 0 6px;height:3px}
+ #rideKeys,#gasChoice{grid-area:3/2/5/3;gap:5px}
+ #rideName{grid-area:3/1;font-size:18px}#rideHint{grid-area:4/1;margin:0;min-height:0;font-size:13px}
+ #gasKey{grid-area:2/2;margin:0;text-align:right;font-size:12px}
+ #ridePanel button{min-width:65px;padding:0 8px;height:38px}
+ .riding #shade{background:linear-gradient(#080b1bb5,transparent 27%,transparent 50%,#030a19fa 95%)}
+}
 </style>
 </head>
 <body>
@@ -327,7 +386,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=c398890011ca" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=068f0e40f19f" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -399,10 +458,23 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <button id="advance" title="跳至下一段"></button>
 <div id="actionBox">
  <section id="hero"><div class="signature"><svg><use href="#logo"/></svg>MICROCOSM 3D</div>
- <h1>人体世界</h1><p>从口鼻进入，跟随呼吸与心跳探索全身。</p></section>
+ <h1>人体世界</h1><p>穿过心瓣，到肺部携氧，再把氧送到肌肉。</p>
+ <button id="tourStart"><i aria-hidden="true"></i>红细胞之旅<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg></button></section>
  <button id="action"><svg><use href="#scan"/></svg><span></span><kbd>E</kbd></button>
  <button id="vesselStart"><svg><use href="#logo"/></svg>血管漫游</button>
 </div>
+<section id="rideHud" aria-label="红细胞之旅">
+ <div id="rideTools"><button id="rideExit">‹ 返回</button><button id="rideSound" aria-pressed="false">开启心音</button><button id="rideView">第一视角</button></div>
+ <div id="ridePanel">
+  <div id="rideLine"><span id="rideLeg"></span><span id="rideState"></span></div>
+  <div id="rideTrack"><div id="rideFill"></div></div>
+  <h2 id="rideName"></h2>
+  <p id="rideHint" aria-live="polite"></p>
+  <div id="gasKey" hidden><i></i><span id="oxygenWay"></span><i></i><span id="carbonWay"></span></div>
+  <div id="rideKeys"><button id="rideFree">自由探索</button><button id="ridePause">暂停</button><button id="rideNext">下一段</button></div>
+  <div id="gasChoice" hidden><button></button><button></button></div>
+ </div>
+</section>
 <div id="keys"><span><kbd>W A S D</kbd> 飞行</span><span>拖动转向</span><span><kbd>空格</kbd> 上浮</span><span><kbd>C</kbd> 下潜</span><span><kbd>Shift</kbd> 加速</span></div>
 <button id="radar" aria-label="打开探索地图" title="金色为样本"><canvas width="360" height="360" id="scope"></canvas></button>
 <div id="message" hidden role="status"></div>
