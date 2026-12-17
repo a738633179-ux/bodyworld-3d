@@ -230,11 +230,13 @@ body:not(.inside) #inspectHint{display:none}
 #nodeList,#caseList,#floraSites,#pathList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
 #pathList{grid-template-columns:repeat(3,minmax(0,1fr))}
 #nodeList button,#caseList button,#pathList button,#floraSites button{padding:7px 9px;white-space:normal;min-height:38px;height:auto;font-size:14px}
-#caseList button{display:block;text-align:left;padding:12px 14px}
-#caseList b{color:var(--a)}
-#caseList button.movie{background:linear-gradient(115deg,#153548,#11263b);border-color:#7bd6dd8c}
-#caseList .movie small{color:#b7e7ef}
-#caseList .movie b{display:block;font-size:16px;margin-top:3px;color:#ffdc98}
+#caseList button{display:flex;position:relative;isolation:isolate;align-items:start;justify-content:end;flex-direction:column;gap:0;min-height:clamp(80px,12vh,118px);padding:10px 13px;overflow:hidden;background:#19293a;text-shadow:0 1px 6px #080615}
+#caseList button:before,#caseList button:after{content:"";position:absolute;inset:0;z-index:-1}
+#caseList button:before{background:url("cases.webp") center var(--frame)/100% 600% no-repeat}
+#caseList button:after{background:linear-gradient(20deg,#050f20 2%,#0b1727b5 33%,transparent 80%)}
+#caseList small{color:#ffdfa2;font-size:12px}
+#caseList b{display:block;font-size:16px;color:white}
+#panel:has(#caseList) .line{margin-top:12px}
 #caseList,#floraSites{margin-bottom:12px}
 #panel:has(#nodeList,#caseList,#pathList){width:min(94vw,580px)}
 #compareBox{position:fixed;bottom:max(3vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:17px 22px;width:min(540px,94vw);background:linear-gradient(125deg,#0d2034f5,#091429ef);border-radius:18px;border:1px solid #8dcbdb61;box-shadow:0 9px 34px #03051a44}
@@ -253,7 +255,18 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 .compare nav{justify-content:start}
 .compare #showCases{font-size:14px;padding:0 12px;background:#071a2cde;border:1px solid #ffdd9f70}
 .compare #showCases:before{content:"‹";font-size:22px}
-.compare #view{cursor:default}
+#caseTools{display:none;gap:6px}
+.compare #caseTools{display:flex;pointer-events:auto}
+.compare header{justify-content:flex-start;gap:8px;left:max(var(--g),env(safe-area-inset-left))}
+.compare header nav{width:auto}
+#caseTools button{font-size:14px;height:40px;background:#081828dc;padding:0 12px}
+#caseTools #caseShare{width:40px;padding:0;color:var(--a)}
+#caseUrl{width:100%;font:14px var(--mono);margin-top:12px;user-select:all;-webkit-user-select:all}
+#caseNormal[aria-pressed=true]{color:#032733;background:var(--a)}
+.hunting :is(#caseSteps,#caseNormal,#caseSource,#casePlayback){display:none}
+.hunting #view{cursor:crosshair}
+.hunting #caseText{min-height:0;margin-bottom:0}
+#compareBox #caseNext{color:var(--a);border-color:var(--a)}
 @media(max-width:1190px){.progress{display:none}nav kbd{display:none}}
 @media(max-width:855px){#brand{display:none}nav{width:100%;justify-content:center}#insideInfo{font-size:13px}}
 @media(max-width:740px){#miniMap{width:86px;top:max(65px,calc(env(safe-area-inset-top) + 52px))}#miniMap button{font-size:12px}#insideInfo{max-width:calc(100vw - 116px);left:var(--g);transform:none;padding:6px 12px}#sideActions{bottom:75px}#sideActions button{font-size:12px;padding:0 9px;height:32px}#localInfo{max-width:57vw}#location h2{font-size:23px;max-width:60vw}#caseList button{padding:8px}#compareBox{padding:12px}#compareBox p{font-size:14px}#compareBox strong{font-size:14px}#compareBox .row{gap:6px}#compareBox button{padding:0 9px}#ports button{font-size:12px;padding:0 8px}}
@@ -328,10 +341,17 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 @media(max-width:380px){
  #compareBox #caseSteps button{padding:0 2px;font-size:12px}
  #compareBox p{font-size:13px}
- #caseList .movie b{font-size:14px}
+ #caseList b{font-size:14px}
+ #caseTools button{font-size:13px;padding:0 8px}
 }
 @media(max-width:360px){#compareBox p{min-height:4.65em}}
 @media(max-height:530px) and (orientation:landscape){
+ #caseList{grid-template-columns:repeat(3,1fr)}
+ #caseList button{min-height:62px}
+ #panel:has(#caseList){padding:12px 20px}
+ #panel:has(#caseList) h2{margin:0;font-size:21px}
+ #panel:has(#caseList) :is(.readout,p){display:none}
+ .hunting #compareBox{grid-template-columns:auto 1fr}
  #compareBox{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;width:100%;padding:6px max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-radius:0;bottom:0}
  #compareBox strong,#compareBox button,#compareBox #caseSteps button,#compareBox p{font-size:13px}
  #compareBox button{height:34px;padding:0 7px}
@@ -413,7 +433,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=c3c6342a4fb8" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=91e16402893c" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -468,6 +488,10 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   <button id="showHelp" class="square" title="操作说明 (H)" aria-label="操作说明"><svg><use href="#help"/></svg></button>
   <button id="full" class="square" title="切换全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button>
  </nav>
+ <div id="caseTools">
+  <button id="caseNormal" aria-pressed="false">正常对照</button><button id="caseZoom">特写</button>
+  <button id="caseShare" aria-label="分享链接" title="分享链接"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg></button>
+ </div>
 </header>
 <section id="location"><div class="readout" id="mode"></div><h2 id="name"></h2><div id="localInfo"></div><div id="inspectHint" hidden>点一下血细胞，查看它的作用</div></section>
 <div id="insideInfo"></div>
@@ -478,10 +502,10 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 </aside>
 <div id="sideActions"><button id="mouthChoice" hidden></button><button id="lungChoice" hidden></button><button id="microbes">看菌群</button><button id="home">回到体外</button></div>
 <section id="compareBox" aria-labelledby="caseTitle">
- <div class="row"><strong id="caseTitle"></strong><a id="caseSource" target="_blank" rel="noopener">科普来源</a><button id="endCase">自由探索</button></div>
+ <div class="row"><strong id="caseTitle"></strong><a id="caseSource" target="_blank" rel="noopener">科普来源</a><button id="endCase">自由探索</button><button id="caseNext" hidden></button></div>
  <div class="row" id="caseSteps" role="group" aria-label="选择阶段"></div>
  <p id="caseText" aria-live="polite"></p>
- <div class="row"><button id="casePlay" class="primary">播放</button><input type="range" id="severity" aria-label="演示进度" min="0" max="100" value="0"></div>
+ <div class="row" id="casePlayback"><button id="casePlay" class="primary">播放</button><input type="range" id="severity" aria-label="演示进度" min="0" max="100" value="0"></div>
 </section>
 <button id="advance" title="跳至下一段"></button>
 <div id="actionBox">

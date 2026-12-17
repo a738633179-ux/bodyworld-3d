@@ -149,7 +149,7 @@ function makeHeart(root, rand) {
     const wave=x+.32*y+18*sin(.015*y+.009*x)+3*sin(.077*y+.07*x)
     fibers[i]=128+36*sin(.53*wave)+24*sin(1.58*wave+sin(.04*y))+24*sin(.16*wave+.045*y)
   }
-  const tissue=new T.DataTexture(fibers,512,512,T.RedFormat)
+  const tissue=new T.DataTexture(fibers,512,512,grayFormat)
   tissue.magFilter=T.LinearFilter
   tissue.minFilter=T.LinearMipmapLinearFilter
   tissue.generateMipmaps=true
@@ -1419,6 +1419,7 @@ function makeSystems(root,kind,rand){
 
 const canvas=document.querySelector('#view')
 const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
+const grayFormat=renderer.capabilities.isWebGL2?T.RedFormat:T.LuminanceFormat
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(68,1,.085,175)
 const player=camera.position
 camera.rotation.order='YXZ'
@@ -1446,7 +1447,7 @@ function membrane(){
   }
  }
  for(let i=0;i<bytes.length;i++)bytes[i]=clamp(noise[i]*115,0,255)
- const tex=new T.DataTexture(bytes,size,size,T.RedFormat)
+ const tex=new T.DataTexture(bytes,size,size,grayFormat)
  tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true
  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true
  return tex
@@ -2631,7 +2632,7 @@ function decorateGut(root,frame,rand){
  dorsum.specular.setHex(0x915452)
  const texture=new Uint8Array(256*256)
  for(let i=0;i<texture.length;i++)texture[i]=255*(.5+.48*sin(i*81.63+22*cos(i*8.7)))
- const dots=new T.DataTexture(texture,256,256,T.RedFormat)
+ const dots=new T.DataTexture(texture,256,256,grayFormat)
  dots.wrapS=dots.wrapT=T.RepeatWrapping
  dots.magFilter=T.LinearFilter;dots.minFilter=T.LinearMipmapLinearFilter
  dots.generateMipmaps=true;dots.needsUpdate=true
@@ -3090,6 +3091,7 @@ function createPassage(kind){
  geo.setAttribute('uv',new T.BufferAttribute(uv,2))
  geo.setIndex(new T.BufferAttribute(indices,1));geo.computeVertexNormals()
  const lining=new T.ShaderMaterial({
+  extensions:{derivatives:true},
   side:T.DoubleSide,
   uniforms:{tissue:wall.uniforms.tissue,clock:{value:0},haze:{value:inside.background},base:{value:base}},
   vertexShader:`varying vec2 coord;varying vec3 n,p;
@@ -3318,28 +3320,29 @@ function createPassage(kind){
   camera.lookAt(m.center)
   auto=false
  }
- function compare(c){
+ function compare(c,hunt=false){
   const f=frame(current,.54)
   if(!lesions.has(current))lesions.set(current,addLesion(inside,frame,kind,current,rand))
   const target=f.p.clone()
-  startCompare(c,lesions.get(current),f)
-  if(comparison.alveoli){
+  const alveoli=kind===2&&current===6
+  if(alveoli){
    player.copy(f.p).addScaledVector(f.t,-.65*f.r).addScaledVector(f.a,-.32*f.r)
    target.addScaledVector(f.a,.72*f.r).addScaledVector(f.b,-.15*f.r)
   }else if(oral){
    player.copy(f.p).addScaledVector(f.t,-.46*f.r).addScaledVector(f.b,.22*f.r)
-   target.addScaledVector(f.b,-.62*f.r)
+   target.addScaledVector(f.b,-.68*f.r).addScaledVector(f.t,-.13*f.r)
   }else{
    s=f.s-f.r*(kind===6?2.6:kind===2?2.15:1.85)/f.speed
    player.copy(at(s).p)
-   if(kind===6)target.addScaledVector(f.a,-.13*f.r).addScaledVector(f.b,-.32*f.r)
+   if(kind===6)target.addScaledVector(f.a,-.13*f.r)
+   if(kind===3||kind===8)target.addScaledVector(f.a,.36*f.r)
   }
-  camera.lookAt(target)
   release();auto=false
+  startCompare(c,lesions.get(current),f,target,alveoli,hunt)
  }
  function obstruction(f,point){
   if(!comparison?.narrow)return 1
-  const {f:lesion,narrow,shift}=comparison,reach=kind===3||kind===8?.74:kind===6?1.19:1.48
+  const {f:lesion,narrow,shift,reach}=comparison
   const w=1-T.MathUtils.smoothstep(Math.abs(f.s-lesion.s)/lesion.r,reach,reach+.68)
   point.lerp(f.p,narrow*w).addScaledVector(f.a,-shift*w*f.r)
   return 1-narrow*w
@@ -3354,24 +3357,31 @@ function createPassage(kind){
    // Keep background cells and flow arrows travelling ahead of the guided camera.
    travel+=ride.step/11
   }else if(comparison){
-   const c=comparison
-   if(c.playing){
-    const amount=Math.min(1,c.amount+dt/(c.movie?24:1.6))
-    seekCase(amount,amount<1)
-   }else if(c.movie){
-    if(c.drawn===c.amount)return
+   const c=comparison,smooth=T.MathUtils.smoothstep
+   if(c.playing&&!c.normal){
+    const next=Math.min(1,c.amount+dt/24)
+    seekCase(next,next<1)
+   }else{
+    if(c.drawn===(c.normal?0:c.amount))return
     dt=0
    }
-   c.drawn=c.amount
+   const amount=c.drawn=c.normal?0:c.amount
    time=c.clock+=reduced?0:dt
-   c.update(c.amount,time)
+   c.lesion.update(amount,time)
    if(kind===6){
-    const plaque=T.MathUtils.smoothstep(c.amount,.1,.4),clot=T.MathUtils.smoothstep(c.amount,.6,1)
+    const plaque=smooth(amount,.1,.4),clot=smooth(amount,.6,1)
     c.narrow=.64*plaque+.21*clot
     c.shift=.56*plaque+.23*clot
-   }else if(!oral&&!c.alveoli){
-    c.narrow=c.amount*(kind===2?.66:.76)
-    c.shift=kind===2?0:c.amount*.50
+    c.reach=1.19
+   }else if(kind===2&&!c.alveoli){
+    c.narrow=.24*smooth(amount,.1,.4)+.42*smooth(amount,.4,.7)+.12*smooth(amount,.7,1)
+    c.shift=0
+    c.reach=1.48
+   }else if(kind===3||kind===8){
+    const move=smooth(amount,.1,.25)
+    c.narrow=.77*move
+    c.shift=.53*move
+    c.reach=.74+1.85*(1-smooth(amount,.1,.63))
    }
   }else if(auto){
    const step=way*dir
@@ -3443,7 +3453,7 @@ function createPassage(kind){
   if(exterior){
    portraitView()
    canvas.style.opacity=auto&&!reduced?T.MathUtils.smoothstep(-s,158,220):1
-  }else resetViewCamera()
+  }else if(!comparison)resetViewCamera()
   if(!journey)travel+=dt*(oral&&oralAir?way:dir)*(1-(comparison?.narrow||0)*.9)
   if(oral){
    const nearMouth=1-T.MathUtils.smoothstep(s,45,85)
@@ -3477,6 +3487,7 @@ function createPassage(kind){
    const size=o.size*clamp((f.r-3)/10,.5,1)*(kind===6?Math.sqrt(squeeze):squeeze)
    ball.radius=1.1*size
    if(!frustum.intersectsSphere(ball)||journey&&Math.abs(shift)<6&&radius*f.r<3.6)continue
+   if(comparison&&(comparison.hunt||ball.center.distanceToSquared(player)<size*size*36))continue
    dummy.position.copy(ball.center)
    dummy.rotation.set(angle+time*.35,o.angle*.5+time*.51,i+time*.3)
    dummy.scale.setScalar(size)
@@ -3513,7 +3524,7 @@ function createPassage(kind){
     dummy.updateMatrix();arrows.setMatrixAt(n++,dummy.matrix)
    }
   }
-  arrows.count=comparison?.alveoli||oral&&current===0&&s<52?0:n;arrows.instanceMatrix.needsUpdate=true
+  arrows.count=comparison&&(comparison.alveoli||oral||comparison.hunt)||oral&&current===0&&s<52?0:n;arrows.instanceMatrix.needsUpdate=true
   let active=0
   if(exterior&&!auto){
    const entry=at(0)
@@ -3988,7 +3999,7 @@ function addLesion(root,frame,kind,index,rand){
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals()
   return g
  }
- let update
+ let update,targets
  if(kind===6||kind===2&&index===5){
   // Morph a continuous section of lining, preserving the curved centreline.
   const asthma=kind===2,inv=basis.clone().transpose(),half=asthma?1.3:1.45
@@ -3998,9 +4009,9 @@ function addLesion(root,frame,kind,index,rand){
    const q=w*progress
    let x,y,c
    if(asthma){
-    const r=1.07-q*(.606+.065*fold+.019*cos(5*a-3*z))
+    const r=1.07-q*(.533+.154*fold+.022*cos(5*a-3*z))
     x=r*cos(a);y=r*sin(a)
-    c=color(0x941535).lerp(color(0xff8077),.16+.55*fold+.23*w)
+    c=color(0x73152c).lerp(color(0xff7171),.08+.56*fold+.19*w+.06*cos(7*a+3*z))
    }else{
     const bulge=q*(.565+.018*cos(6*a+3*z)+.016*sin(9*z+a))
     x=1.07*cos(a)-bulge*(1+cos(a));y=(1.07-.49*q)*sin(a)
@@ -4016,19 +4027,32 @@ function addLesion(root,frame,kind,index,rand){
   for(const key of ['position','normal'])normal.morphAttributes[key]=[narrow.attributes[key]]
   const tube=add(normal,0xffffff)
   if(asthma){
-   const mucus=[]
-   for(const a of [.6,1.83,4.36,5.41]){
-    const mesh=add(new T.SphereGeometry(1,14,9),0xffdfa0,85)
-    mesh.rotation.z=a
-    mucus.push({mesh,a})
-   }
-   update=(s,time)=>{
-    tube.morphTargetInfluences[0]=s
-    for(const {mesh,a} of mucus){
-     const r=1-.555*s
-     mesh.position.set(r*cos(a),r*sin(a),.11+.079*cos(7*a))
-     mesh.scale.set(.083,.13,.2+.02*sin(2*time+a)).multiplyScalar(s)
-    }
+   tube.material.bumpMap=wall.uniforms.tissue.value
+   tube.material.bumpScale=.02
+   tube.material.onBeforeCompile=mucosaShader
+   // Taper the translucent film into the folds, keeping the airway open.
+   const tint=[]
+   const film=amount=>mergeGeometries([.4,1.98,3.64,5.1].map(angle=>relief(18,28,(x,t)=>{
+    const width=.31+.14*sin(9*t+angle)+.036*sin(18*t-5*angle)
+    const arch=sin(PI*t)**.55
+    const a=angle+.16*cos(4*t+angle)+(x/PI-1)*width*arch
+    const u=.43+.042*cos(3*angle)+(t-.5)*(.25+.16*amount)
+    const h=arch*sin(x/2)**.56*(.78+.16*sin(13*t+angle+.4*x)+.06*cos(4*x+7*t))
+    const c=color(0xf6b958).lerp(color(0xfffdd8),h)
+    if(!amount)tint.push(c.r,c.g,c.b,smooth(h,.04,.58))
+    return [surface(a,u,1.012+(.04+.16*amount)*h)[0],c]
+   })))
+   const thin=film(0),thick=film(1)
+   thin.setAttribute('color',new T.Float32BufferAttribute(tint,4))
+   for(const key of ['position','normal'])thin.morphAttributes[key]=[thick.attributes[key]]
+   const mucus=add(thin,0xffffff,73)
+   Object.assign(mucus.material,{side:T.BackSide,transparent:true,depthWrite:false,specular:color(0xfff8d4)})
+   targets=[mucus]
+   update=s=>{
+    tube.morphTargetInfluences[0]=.42*smooth(s,.1,.4)+.58*smooth(s,.4,.7)
+    mucus.visible=s>.7
+    mucus.material.opacity=.84*smooth(s,.7,.86)
+    mucus.morphTargetInfluences[0]=smooth(s,.7,1)
    }
   }else{
    // Anchor the tear and adhering platelets to the upstream shoulder of the plaque.
@@ -4039,9 +4063,9 @@ function addLesion(root,frame,kind,index,rand){
    const slit=add(relief(56,18,(a,r)=>[
     tear(.83*r*cos(a),.095*r*sin(a)),color(0x50071f).lerp(color(0xe43332),smooth(r,.48,.87))
    ]),0xffffff)
-   const targets=Array.from({length:24},(_,i)=>tear(.72*sin(i*2.4),.09*cos(i*4.3)))
+   const sites=Array.from({length:24},(_,i)=>tear(.72*sin(i*2.4),.09*cos(i*4.3)))
    const platelets=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),
-    new T.MeshPhongMaterial({color:0xffdd83,emissive:0x553205,shininess:48}),targets.length)
+    new T.MeshPhongMaterial({color:0xffdd83,emissive:0x553205,shininess:48}),sites.length)
    platelets.frustumCulled=false;group.add(platelets)
    const cell=new T.Object3D(),origin=tear(0,0)
    const clot=add(relief(72,44,(a,r)=>{
@@ -4050,6 +4074,7 @@ function addLesion(root,frame,kind,index,rand){
     const k=1+.088*sin(6*x+3*y)*cos(9*z-4*y)+.053*grain
     return [v(.36*x+.17*z,.47*y,.59*z).multiplyScalar(k),color(0x56081d).lerp(color(0xd9323d),.43+.25*grain)]
    }),0xffffff,24)
+   targets=[clot]
    for(const mesh of [tube,clot]){
     mesh.material.bumpMap=wall.uniforms.tissue.value
     mesh.material.bumpScale=.013
@@ -4059,10 +4084,10 @@ function addLesion(root,frame,kind,index,rand){
     tube.morphTargetInfluences[0]=smooth(s,.1,.4)
     slit.geometry.setDrawRange(0,56*6*Math.ceil(18*smooth(s,.4,.49)))
     platelets.count=0
-    for(let i=0;i<targets.length;i++){
+    for(let i=0;i<sites.length;i++){
      const t=smooth(s-i*.005,.44,.52)
      if(!t)break
-     cell.position.copy(targets[i]);cell.position.x-=.36*(1-t);cell.position.z+=.78*(1-t)
+     cell.position.copy(sites[i]);cell.position.x-=.36*(1-t);cell.position.z+=.78*(1-t)
      cell.rotation.set(i+t,i*2.3,t*3);cell.scale.set(.058,.026,.045).multiplyScalar(t)
      cell.updateMatrix();platelets.setMatrixAt(platelets.count++,cell.matrix)
     }
@@ -4075,37 +4100,101 @@ function addLesion(root,frame,kind,index,rand){
   }
  }else if(kind===3||kind===8){
   const bile=kind===8
-  const rock=new T.IcosahedronGeometry(1,bile?7:12),p=rock.attributes.position,colors=[]
+  const rock=bile?new T.SphereGeometry(1,56,40).rotateY(-.75*PI):new T.IcosahedronGeometry(1,16)
+  const p=rock.attributes.position,colors=[]
   for(let j=0;j<p.count;j++){
    const x=p.getX(j),y=p.getY(j),z=p.getZ(j)
    const noise=sin(17*x+9*z)*cos(18*y-7*x)+.63*sin(26*z+8*y)+.37*cos(44*x+7*z)
-   const k=1+.058*sin(5*x+3*z)*cos(6*y)+noise*(bile?.026:.071)
+   const k=bile?1+.047*cos(5*z-2*x)*cos(7*y)+.011*noise:1+.067*sin(5*x+3*z)*cos(6*y)+.058*noise
    p.setXYZ(j,x*k,y*k,z*k)
-   const c=color(bile?0x824315:0x6b4535).lerp(color(bile?0xffc945:0xffdbb0),.48+.24*noise)
+   const c=color(bile?0x41290b:0x45231a).lerp(color(bile?0xe9ae38:0xefcb98),.46+.24*noise+.16*sin(9*y+3*x))
    colors.push(c.r,c.g,c.b)
   }
   rock.setAttribute('color',new T.Float32BufferAttribute(colors,3));rock.computeVertexNormals()
-  const stone=add(rock,0xffffff,bile?38:9)
-  stone.material.flatShading=!bile
-  update=s=>{
-   stone.position.set(.92-.495*s,-.065*s,0)
-   stone.scale.set(.54,.61,.57).multiplyScalar(s)
+  const stone=add(rock,0xffffff,bile?54:12)
+  targets=[stone]
+  stone.material.specular.set(bile?0x7c5729:0x64351c)
+  stone.scale.set(.43,.54,.59)
+  // The narrow folds grip the rotated stone, leaving the opposite side patent.
+  colors.length=0
+  const folds=add(relief(64,24,(a,t)=>{
+   const pinched=sin(PI*t)**1.6*smooth(cos(a),-.56,.3)
+   const pleat=.035*cos((bile?9:5)*a+.42*sin(t*6+2*a))
+   const r=1.08-pleat
+   const c=color(bile?0x915322:0x852844).lerp(color(bile?0xc6843d:0xc95878),.19+.32*pinched+5*pleat)
+   colors.push(c.r,c.g,c.b,pinched)
+   return [v((r-.28*pinched)*cos(a),(r-.61*pinched)*sin(a),1.35*(t-.5)-.07),c]
+  }),0xffffff)
+  folds.geometry.setAttribute('color',new T.Float32BufferAttribute(colors,4))
+  folds.material.transparent=true
+  // Upstream fluid is shown as a tinted layer around the stone, open on the drainage side.
+  colors.length=0
+  const pool=add(relief(72,30,(a,t)=>{
+   const edge=smooth(cos(a),-.93,.28)
+   const wave=sin(8*a+14*t)+.52*sin(19*a-9*t)
+   const r=.28+.79*t+.02*wave
+   const z=.31+edge*(.48*t+.063*sin(18*t+wave)+.034*wave)
+   const c=color(bile?0x819303:0xefad21).lerp(color(0xfffbd1),.08+.31*cos(18*t+wave)**8)
+   colors.push(c.r,c.g,c.b,edge*(1-smooth(t,.57,1)))
+   return [v(.36*(1-t)+r*cos(a),r*sin(a),z),c]
+  }),0xffffff,94)
+  pool.geometry.setAttribute('color',new T.Float32BufferAttribute(colors,4))
+  pool.renderOrder=1
+  pool.material.transparent=true;pool.material.depthWrite=false
+  update=(s,time)=>{
+   const enter=smooth(s,.1,.4),lodge=smooth(s,.4,.7),fill=smooth(s,.7,1)
+   stone.position.set(.36+.31*(1-enter)+.09*(1-lodge),(bile?.27:.14)*(1-enter)+.08*sin(PI*lodge),
+    (bile?1.45:1.78)*(1-enter)+.37*(1-lodge))
+   stone.rotation.set(.29*sin(PI*enter),1.48*lodge,.13+.77*(1-enter))
+   folds.visible=lodge>0
+   folds.material.opacity=.8*lodge
+   folds.scale.set(1.16-.16*lodge,1.16-.16*lodge,1)
+   pool.visible=fill>0
+   pool.scale.z=.42+fill*(.58+.027*sin(3*time))
+   pool.material.opacity=.74*fill
   }
  }else if(kind===1){
-  // Tilt the crater toward the upstream view, with converging folds and a recessed floor.
-  const ulcer=add(relief(96,42,(a,r)=>{
-   const irregular=1+.043*sin(5*a)+.029*cos(9*a)+.013*sin(17*a)
-   const z=.73*r*sin(a)*irregular,lip=exp(-(((r-.425)/.103)**2))
-   const fold=.039*cos(13*a+.55*sin(6*r))*smooth(r,.45,.75)
-   const depth=.70+.16*z-.083*lip+.48*smooth(r,.50,1)+fold+.008*sin(35*r+6*a)*r
-   const c=color(0xffdb96).lerp(color(0x781325),smooth(r,.18,.34))
-   c.lerp(color(0xef3641),smooth(r,.31,.46)).lerp(color(0x8c2136),smooth(r,.53,.93))
-   c.multiplyScalar(1+fold*6+.06*r*cos(39*a+13*r))
-   return [v(.78*r*cos(a)*irregular,-depth,z),c]
-  }),0xffffff)
+  // Feather into the gastric folds. Keep the same vertices on the floor and rim as the cavity widens.
+  const patch=stage=>{
+   const colors=[]
+   const g=relief(84,80,(u,t)=>{
+    const x=u/PI-1,z=2*t-1,a=Math.atan2(z,x)
+    const grain=sin(28*x+4*cos(11*z))*cos(31*z-6*x)+.64*sin(47*z+20*x)*cos(51*x-15*z)
+    const r=Math.hypot(x,z)*(1+.052*cos(5*a)+.036*sin(8*a)+.018*grain)
+    const d=r-.325,lip=exp(-((d-.051)**2)/.008),floor=1-smooth(d,-.08,.008)
+    const fold=cos(12*a+.82*sin(5*a+7*r)+.68*r)*smooth(r,.35,.63)
+    const swell=.051*cos(12*x+.85*sin(6*z))*(1-smooth(r,.35,.8))
+    const scale=stage===1?.57+.43*smooth(r,.31,.83):1
+    const depth=.615+.085*z+.34*smooth(r,.57,1)-.004*grain+
+     (stage?.033*fold-.044*stage*lip+.034*stage*floor:swell)
+    const c=color(0x95243a).lerp(color(0xe43740),1-smooth(r,.32,.8))
+    c.lerp(color(0x80172d),stage?1-smooth(d,-.02,.059):0)
+    c.lerp(color(stage===2?0xffe3ad:0xf9926c),stage?floor:0)
+    c.multiplyScalar(1+.061*grain-.14*fold-.91*swell)
+    colors.push(c.r,c.g,c.b,1-smooth(r,.46,.81))
+    return [v(.70*x*scale,-depth,.63*z*scale+.13),c]
+   })
+   g.setAttribute('color',new T.Float32BufferAttribute(colors,4))
+   return g
+  }
+  const lining=patch(0),shallow=patch(1),deep=patch(2)
+  for(const key of ['position','normal'])lining.morphAttributes[key]=[shallow.attributes[key],deep.attributes[key]]
+  // WebGL 1 supports shape morphs but ignores color morphs.
+  const tint=lining.attributes.color,red=tint.array.slice(),pink=shallow.attributes.color.array,pale=deep.attributes.color.array
+  tint.setUsage(T.DynamicDrawUsage)
+  const ulcer=add(lining,0xffffff,52)
+  targets=[ulcer]
+  ulcer.material.transparent=ulcer.material.forceSinglePass=true
+  ulcer.material.specular.set(0x773e38)
+  ulcer.material.bumpMap=wall.uniforms.tissue.value
+  ulcer.material.bumpScale=.087
   update=s=>{
-   ulcer.position.y=s-1
-   ulcer.scale.set(.5+.5*s,s,.5+.5*s)
+   ulcer.material.opacity=smooth(s,.1,.4)
+   const erode=smooth(s,.4,.7),widen=smooth(s,.7,1)
+   ulcer.morphTargetInfluences[0]=erode-widen
+   ulcer.morphTargetInfluences[1]=widen
+   for(let j=0;j<red.length;j++)tint.array[j]=red[j]+erode*(pink[j]-red[j])+widen*(pale[j]-pink[j])
+   tint.needsUpdate=true
   }
  }else{
   // Fill a patch of the same alveoli used by decorateAir, leaving neighbours clear.
@@ -4137,6 +4226,7 @@ function addLesion(root,frame,kind,index,rand){
   const cells=new T.InstancedMesh(cell,new T.MeshPhongMaterial({vertexColors:true,emissive:0x393458,specular:0xaca2fb,fog:false}),spaces.length*3)
   fill.frustumCulled=bacteria.frustumCulled=cells.frustumCulled=false
   group.add(fill,bacteria,cells)
+  targets=[cells]
   const matrix=new T.Matrix4(),point=v()
   update=(s,time)=>{
    group.visible=s>.1
@@ -4173,9 +4263,17 @@ function addLesion(root,frame,kind,index,rand){
    fill.instanceMatrix.needsUpdate=bacteria.instanceMatrix.needsUpdate=cells.instanceMatrix.needsUpdate=true
   }
  }
- return (severity,time=0)=>{
-  group.visible=severity>0
-  if(group.visible)update(severity,time)
+ return {
+  update(amount,time=0){
+   group.visible=amount>.1
+   if(group.visible)update(amount,time)
+  },
+  hit(ray){
+   for(const mesh of targets)if(mesh.isInstancedMesh)mesh.boundingSphere=null
+   const first=ray.intersectObjects(group.children.filter(m=>m.visible&&(!m.material.transparent||targets.includes(m))),false)[0]
+   if(!first||!targets.includes(first.object))return false
+   return kind!==1||Math.hypot(first.uv.x-.5,first.uv.y-.5)<.25
+  }
  }
 }
 
@@ -4186,71 +4284,113 @@ const cases3D=[
   [.4,'斑块长大','看金黄色的隆起。脂质等物质逐渐积聚在动脉壁内，血液能通过的空间变小。'],
   [.6,'斑块破裂','有些斑块表面会破裂。留意裂口处聚集的浅黄色血小板。'],
   [1,'血栓形成','暗红色血栓在裂口处长大。这里仍有少量血液通过，但心肌可能因供血减少而缺氧。']
- ],'https://www.nhlbi.nih.gov/health/atherosclerosis'],
+ ],['血栓','找附在金色斑块表面、颜色暗红的团块。'],'https://www.nhlbi.nih.gov/health/atherosclerosis'],
  [2,6,'细菌性肺炎',[
   [.1,'正常','肺泡内充满空气。氧穿过薄薄的肺泡壁，进入周围的毛细血管。'],
   [.4,'细菌进入','看肺泡里的青绿色小球。这里放大展示了成对的细菌。'],
   [.7,'炎性渗出','炎症使淡黄色液体渗入肺泡。空气能占的空间变小，进入血液的氧可能减少。'],
   [1,'吞噬细菌','淡紫色的免疫细胞包住并吞入部分细菌。渗出液还在，肺泡换气仍可能受影响。']
- ],'https://www.nhlbi.nih.gov/health/pneumonia'],
+ ],['正在吞噬细菌的免疫细胞','找靠近青绿色细菌、表面凹凸不平的淡紫色大细胞。'],'https://www.nhlbi.nih.gov/health/pneumonia'],
  [2,5,'哮喘发作',[
-  [0,'正常','细支气管保持开放，空气能够进出。'],
-  [1,'病变','气道壁肿胀，周围平滑肌收缩，黏液增多。气流受阻，呼气尤其费力，可出现喘鸣。']
- ],'https://www.nhlbi.nih.gov/health/asthma'],
+  [.1,'正常','这里是终末细支气管。管腔通畅，空气可以进出。'],
+  [.4,'管壁肿胀','气道发生炎症，内壁发红、肿胀。观察管腔边缘向内突出的变化。'],
+  [.7,'气道收缩','气道周围的平滑肌收缩，内壁皱褶变得明显，气流通过的空间更小。'],
+  [1,'黏液增多','黏稠的分泌物附在气道壁上，进一步阻碍气流。呼气尤其费力，有时会听到喘鸣。']
+ ],['附着在气道壁上的黏液','沿着粉红色皱褶找浅黄色、带光泽的黏液。'],'https://www.nhlbi.nih.gov/health/asthma/attacks'],
  [3,2,'输尿管结石',[
-  [0,'正常','尿液经输尿管从肾盂流向膀胱。'],
-  [1,'病变','结石卡在输尿管，部分阻挡尿液下行。上游压力可能升高，引起腰腹痛或肾积水。']
- ],'https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/definition-facts'],
+  [.1,'正常','顺着箭头看，尿液从肾盂经过输尿管，向膀胱流去。'],
+  [.4,'结石下移','这颗结石在肾里形成，现在沿输尿管向下移动。'],
+  [.7,'结石嵌顿','结石卡在管腔里。注意它旁边还有一条小缝，部分尿液仍然能通过。'],
+  [1,'尿液积聚','排出受阻，结石靠近肾脏的一侧开始积尿。上游压力可能升高，引起腰腹痛。']
+ ],['输尿管里的结石','找占据管腔、表面粗糙的浅色石块。'],'https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/definition-facts'],
  [8,2,'胆总管结石',[
-  [0,'正常','胆汁沿胆总管流向十二指肠。'],
-  [1,'病变','结石阻挡部分管腔，胆汁排出受阻。可出现右上腹痛。胆红素积聚时，眼白和皮肤可能发黄。']
- ],'https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/definition-facts'],
+  [.1,'正常','胆汁经胆总管流向十二指肠，帮助消化脂肪。'],
+  [.4,'结石移入','胆囊中的结石可能经胆囊管进入胆总管。看这颗黄褐色结石沿管道移动。'],
+  [.7,'部分堵塞','结石卡在胆总管里，胆汁只能绕过结石，从剩下的缝隙流走。'],
+  [1,'胆汁淤积','黄绿色的胆汁积在结石上游。若胆红素在体内积聚，眼白和皮肤可能变黄。']
+ ],['卡住胆总管的结石','黄绿色的是胆汁，找挡住它的黄褐色石块。'],'https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/definition-facts'],
  [1,2,'胃溃疡',[
-  [0,'正常','胃内表面的黏膜连续，有自然皱襞。'],
-  [1,'病变','局部黏膜受损，出现凹陷的溃疡，周围组织充血。可能上腹疼痛，损伤累及血管时可能出血。']
- ],'https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/definition-facts']
+  [.1,'正常','胃壁内侧覆盖着一层连续的黏膜，表面可以看到自然的皱襞。'],
+  [.4,'局部充血','观察这片胃黏膜，局部颜色逐渐变红。仅凭发红还不能判断有溃疡。'],
+  [.7,'表浅糜烂','黏膜表面出现一处浅浅的缺损。糜烂和溃疡的区别在于损伤深度。'],
+  [1,'溃疡形成','这里的损伤已经穿过黏膜肌层。看中央凹陷的溃疡，损伤累及血管时可能出血。']
+ ],['胃溃疡的凹陷处','沿胃壁皱襞向中间找，注意红色边缘包围的浅色凹陷。'],'https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/definition-facts']
 ]
 let comparison=null
+function openCase(c,hunt=false){
+ panel.close()
+ beginTrip(c[0],c[1])
+ voyage.compare(c,hunt)
+}
 function showCases(){
- show('疾病演变','体内观察','<p>点阶段看定格画面，拖动进度条回看。</p><div id="caseList"></div><small>细胞与病灶按观察需要放大。动画只演示一种可能的变化，时间与比例均为示意。</small>',[['返回']])
- for(const c of cases3D){
-  const b=document.createElement('button'),movie=c[3].length>2
-  b.innerHTML='<small>'+passages[c[0]].section[c[1]]+' · '+(movie?'分步动画':'结构对比')+'</small><b>'+c[2]+'</b>'
-  if(movie)b.className='movie'
-  b.onclick=()=>{panel.close();beginTrip(c[0],c[1]);voyage.compare(c)}
+ show('疾病演变','显微观察 · 6 个场景','<p>拖动画面换角度，点「特写」看细节。</p><div id="caseList"></div><small>每段演示一种可能的变化。大小和时间为示意，实际过程可同时发生。</small>',[['观察挑战 · 找出 6 个目标',()=>openCase(cases3D[0],true)]])
+ cases3D.forEach((c,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<small>'+passages[c[0]].section[c[1]]+'</small><b>'+c[2]+'</b>'
+  b.style.setProperty('--frame',20*i+'%')
+  b.onclick=()=>openCase(c)
   $('#caseList').append(b)
- }
+ })
 }
 function endCompare(){
  if(!comparison)return
- comparison.update(0)
+ comparison.lesion.update(0)
  comparison=null
- document.body.classList.remove('compare')
+ document.body.classList.remove('compare','hunting')
+ resetViewCamera()
 }
-function startCompare([kind,index,title,steps,source],update,f){
- const movie=steps.length>2
- comparison={steps,update,f,movie,alveoli:kind===2&&index===6,amount:0,playing:!reduced,clock:0}
+function startCompare(c,lesion,f,target,alveoli,hunt){
+ const [,,title,steps,task,source]=c
+ camera.lookAt(target)
+ comparison={c,steps,lesion,f,alveoli,hunt,amount:hunt?(alveoli?.81:1):0,playing:!hunt&&!reduced,clock:0,
+  target,eye:player.clone(),right:v(1,0,0).applyQuaternion(camera.quaternion),up:v(0,1,0).applyQuaternion(camera.quaternion),
+  x:0,y:0,zoom:1,fingers:new Map()}
+ document.body.classList.add('compare')
+ document.body.classList.toggle('hunting',hunt)
  $('#caseTitle').textContent=title
  $('#caseSource').href=source
- const row=$('#caseSteps')
- row.replaceChildren()
- steps.forEach(([end,name],i)=>{
-  const b=document.createElement('button')
-  b.textContent=name
-  b.onclick=()=>seekCase(i?end:0)
-  row.append(b)
- })
- document.body.classList.add('compare')
- describeChange()
+ $('#endCase').textContent=hunt?'退出挑战':'自由探索'
+ $('#caseNext').hidden=true
+ $('#caseSteps').replaceChildren()
+ if(hunt){
+  $('#caseTitle').textContent='观察挑战　'+(cases3D.indexOf(c)+1)+' / '+cases3D.length
+  $('#caseText').textContent='请点出'+task[0]+'。'
+ }else{
+  steps.forEach(([end,name],i)=>{
+   const b=document.createElement('button')
+   b.textContent=name
+   b.onclick=()=>seekCase(i?end:0)
+   $('#caseSteps').append(b)
+  })
+  describeChange()
+ }
+ caseView()
+}
+function caseView(x=0,y=0,zoom=1){
+ const c=comparison
+ c.x=clamp(x,-1,1);c.y=clamp(y,-1,1);c.zoom=clamp(zoom,1,2.5)
+ // Shift the viewpoint inside the lumen. Limit the diagonal to avoid crossing its wall.
+ const limit=c.c[0]===3?.18:c.c[0]===8?.32:.59
+ const span=Math.min(c.f.r*limit,c.eye.distanceTo(c.target)*.27)/Math.max(1,Math.hypot(c.x,c.y))
+ player.copy(c.eye).addScaledVector(c.right,c.x*span).addScaledVector(c.up,c.y*span)
+ camera.up.copy(c.up)
+ camera.lookAt(c.target)
+ camera.up.set(0,1,0)
+ camera.zoom=c.zoom
+ camera.far=175
+ camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*(c.hunt?.045:.095),innerWidth,innerHeight)
+ c.drawn=null
+ $('#caseZoom').textContent=c.zoom>1.01?'复位':'特写'
 }
 function seekCase(amount,playing=false){
+ comparison.normal=false
  comparison.playing=playing
  comparison.amount=amount
  describeChange()
 }
 function describeChange(){
- const {steps,amount,playing}=comparison
- const i=steps.findIndex(([end])=>amount<=end)
+ const {steps,amount,playing,normal}=comparison
+ const i=normal?0:steps.findIndex(([end])=>amount<=end)
  const slider=$('#severity')
  if(slider.valueAsNumber!==Math.round(amount*100))slider.value=Math.round(amount*100)
  if(comparison.stage!==i){
@@ -4259,8 +4399,61 @@ function describeChange(){
   slider.setAttribute('aria-valuetext',steps[i][1])
   Array.from($('#caseSteps').children).forEach((b,k)=>b.setAttribute('aria-current',k===i?'step':'false'))
  }
- const label=playing?'暂停':amount===1?'重播':amount?'继续':'播放'
+ const label=normal?'返回':playing?'暂停':amount===1?'重播':amount?'继续':'播放'
  if($('#casePlay').textContent!==label)$('#casePlay').textContent=label
+ const toggle=$('#caseNormal')
+ if(toggle.getAttribute('aria-pressed')!==String(!!normal)){
+  toggle.setAttribute('aria-pressed',String(!!normal))
+  toggle.textContent=normal?'返回病变':'正常对照'
+ }
+}
+function huntTap(x,y){
+ const c=comparison
+ if(!c?.hunt||c.solved||c.drawn==null)return
+ const ray=new T.Raycaster()
+ ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
+ const hint=c.c[4][1]
+ if(!c.lesion.hit(ray)){
+  $('#caseText').textContent='再试试。'+hint
+  return
+ }
+ c.solved=true
+ flash()
+ $('#caseText').textContent='找到了！'+c.steps.at(-1)[2]
+ const next=cases3D[cases3D.indexOf(c.c)+1],button=$('#caseNext')
+ button.hidden=false
+ button.textContent=next?'下一关 ›':'完成挑战'
+ button.onclick=()=>{
+  if(next)return openCase(next,true)
+  outside()
+  show('全部找到！','观察挑战 · 6 / 6','<p>你找到了血栓、免疫细胞、黏液、两种结石和胃溃疡。回到演示可以拖动进度，看看它们怎样出现。</p>',[['回看演变',showCases],['回到体外']])
+ }
+}
+function loadCase(hash){
+ const m=/^#case\/(\d)\/(\d)\/(\d{1,3})\/(L|R)$/.exec(hash)
+ if(!m||+m[3]>100)return showCases()
+ const c=cases3D.find(row=>row[0]===+m[1]&&row[1]===+m[2])
+ if(!c)return showCases()
+ if(c[0]===2)lung=m[4]==='R'?-1:1
+ openCase(c)
+ seekCase(+m[3]/100)
+}
+async function shareCase(){
+ const {c,hunt,normal,amount}=comparison
+ const hash=hunt?'#hunt':'#case/'+c[0]+'/'+c[1]+'/'+(normal?0:Math.ceil(amount*100-1e-7))+'/'+(lung===1?'L':'R')
+ const url=location.origin+location.pathname+'?'+$('#loading').dataset.game.split('?')[1]+hash
+ if(navigator.share)try{
+  await navigator.share({title:'人体世界 3D · '+(hunt?'观察挑战':c[2]),url})
+  return
+ }catch(e){if(e.name==='AbortError')return}
+ try{
+  await navigator.clipboard.writeText(url)
+  say(hunt?'挑战链接已复制':'当前进度的链接已复制')
+ }catch{
+  show('分享链接','人体世界 3D','<p>长按下方链接复制，发给朋友即可打开。</p><input id="caseUrl" readonly aria-label="游戏链接">',[['返回']])
+  const input=$('#caseUrl')
+  input.value=url;input.select()
+ }
 }
 
 // Shared by the HUD, next-stop control and junction labels, including older mobile browsers.
@@ -4950,11 +5143,12 @@ function resize(){
  camera.aspect=w/h
  camera.fov=clamp(68/Math.min(1,Math.pow(camera.aspect,.64)),68,99)
  camera.updateProjectionMatrix()
- if(comparison)comparison.drawn=null
+ if(comparison)caseView(comparison.x,comparison.y,comparison.zoom)
 }
 addEventListener('resize',resize)
 canvas.addEventListener('webglcontextrestored',resize)
 function release(){
+ comparison?.fingers.clear()
  keys.clear();drag=null;stick.set(0,0);zoom=0;velocity.set(0,0,0)
  $('#stick').style.transform=''
 }
@@ -5066,8 +5260,18 @@ $('#rideExit').onclick=outside
 $('#microbes').onclick=()=>voyage.showingFlora?voyage.flora(false):showFlora()
 $('#mouthChoice').onclick=()=>enterMouth(!oralAir)
 $('#lungChoice').onclick=()=>{lung=-lung;beginTrip(2,4)}
-$('#endCase').onclick=()=>{voyage.enter(voyage.index,1,.54);voyage.stop()}
-$('#casePlay').onclick=()=>seekCase(comparison.amount===1?0:comparison.amount,!comparison.playing)
+$('#endCase').onclick=()=>{
+ if(comparison.hunt){openCase(comparison.c);return}
+ voyage.enter(voyage.index,1,.54);voyage.stop()
+}
+$('#caseNormal').onclick=()=>{comparison.normal=!comparison.normal;describeChange()}
+$('#caseZoom').onclick=()=>comparison.zoom>1.01?caseView():caseView(comparison.x,comparison.y,1.7)
+$('#caseShare').hidden=!$('#loading').dataset.game||!/^https?:$/.test(location.protocol)
+$('#caseShare').onclick=shareCase
+$('#casePlay').onclick=()=>{
+ if(comparison.normal)$('#caseNormal').click()
+ else seekCase(comparison.amount===1?0:comparison.amount,!comparison.playing)
+}
 $('#severity').oninput=e=>seekCase(e.target.valueAsNumber/100)
 $('#advance').onclick=()=>voyage?.next()
 $('#full').hidden=!document.fullscreenEnabled
@@ -5094,7 +5298,14 @@ addEventListener('keydown',e=>{
  if(comparison){
   if(e.code==='Escape')$('#endCase').click()
   if(!e.repeat&&e.code==='KeyM')openMap()
-  if(!e.repeat&&e.code==='KeyE')$('#casePlay').click()
+  if(!e.repeat&&e.code==='KeyE'&&!comparison.hunt)$('#casePlay').click()
+  if(e.target.tagName==='INPUT')return
+  if(e.code==='KeyR')caseView()
+  if(e.code.startsWith('Arrow')){
+   e.preventDefault()
+   const {x,y,zoom}=comparison
+   caseView(x+(e.code==='ArrowRight'?.15:e.code==='ArrowLeft'?-.15:0),y+(e.code==='ArrowUp'?.15:e.code==='ArrowDown'?-.15:0),zoom)
+  }
   return
  }
  if(moves.includes(e.code)){
@@ -5116,11 +5327,34 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys.delete(e.code))
 addEventListener('blur',release)
 canvas.onpointerdown=e=>{
- if(e.button||drag||comparison||journey)return
+ if(e.button||journey)return
+ if(comparison){
+  const fingers=comparison.fingers
+  if(fingers.size>=2)return
+  canvas.focus();canvas.setPointerCapture(e.pointerId)
+  fingers.set(e.pointerId,new T.Vector2(e.clientX,e.clientY))
+  comparison.motion=fingers.size>1?Infinity:0
+  return
+ }
+ if(drag)return
  canvas.focus();drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0}
  canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
+ if(comparison){
+  const {x,y,zoom,fingers}=comparison,p=fingers.get(e.pointerId)
+  if(!p)return
+  const dx=e.clientX-p.x,dy=e.clientY-p.y
+  comparison.motion+=Math.hypot(dx,dy)
+  const [a,b]=fingers.values(),gap=b?a.distanceTo(b):0
+  p.set(e.clientX,e.clientY)
+  if(gap)caseView(x,y,zoom*a.distanceTo(b)/gap)
+  else if(comparison.motion>5){
+   const scale=2.5/Math.min(innerWidth,innerHeight)
+   caseView(x-dx*scale,y+dy*scale,zoom)
+  }
+  return
+ }
  if(e.pointerId!==drag?.id)return
  drag.moved+=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)
  if(drag.moved>3)voyage?.stop()
@@ -5130,10 +5364,19 @@ canvas.onpointermove=e=>{
  drag.x=e.clientX;drag.y=e.clientY
 }
 canvas.onpointerup=e=>{
+ if(comparison?.fingers.delete(e.pointerId)&&comparison.motion<=5)huntTap(e.clientX,e.clientY)
  if(e.pointerId===drag?.id&&drag.moved<=3)voyage?.inspect(e.clientX,e.clientY)
 }
-canvas.onlostpointercapture=()=>drag=null
-canvas.onwheel=e=>{e.preventDefault();if(journey)return;voyage?.stop();flight=null;zoom=clamp(zoom-e.deltaY*.26,-56,56)}
+canvas.onlostpointercapture=e=>{
+ comparison?.fingers.delete(e.pointerId)
+ if(drag?.id===e.pointerId)drag=null
+}
+canvas.onwheel=e=>{
+ e.preventDefault()
+ if(comparison)return caseView(comparison.x,comparison.y,comparison.zoom*Math.exp(-e.deltaY*.0017))
+ if(journey)return
+ voyage?.stop();flight=null;zoom=clamp(zoom-e.deltaY*.26,-56,56)
+}
 const pad=$('#joystick')
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);flight=null;pad.onpointermove(e)}
 pad.onpointermove=e=>{
@@ -5203,3 +5446,5 @@ if(!touch){beginTrip(0);voyage.tick(0,0)}
 outside();record();frame(performance.now())
 $('#loading').hidden=true
 if(location.hash==='#cases')showCases()
+else if(location.hash==='#hunt')openCase(cases3D[0],true)
+else if(location.hash.startsWith('#case/'))loadCase(location.hash)
