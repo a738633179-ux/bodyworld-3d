@@ -3053,8 +3053,8 @@ function createPassage(kind){
   out.r=r;out.i=i;out.s=s
   return out
  }
- function wallPos(f,ang,k=1){
-  return f.p.clone().addScaledVector(f.a,Math.cos(ang)*f.r*k).addScaledVector(f.b,Math.sin(ang)*f.r*k)
+ function wallPos(f,ang,k=1,out=v()){
+  return out.copy(f.p).addScaledVector(f.a,Math.cos(ang)*f.r*k).addScaledVector(f.b,Math.sin(ang)*f.r*k)
  }
  const portrait=oral?new T.Scene():null
  if(oral)addOutside(portrait,at(0))
@@ -3249,8 +3249,9 @@ function createPassage(kind){
  const arrows=new T.InstancedMesh(new T.ShapeGeometry(chevron),new T.MeshBasicMaterial({color:0x87fff5,side:T.DoubleSide}),32)
  arrows.frustumCulled=false;inside.add(arrows)
  const eye=v(),forward=v(),offset=v(),right=v(),basis=new T.Matrix4()
- const spacing=length/Math.round(length/13),valves=[2,4,9,11],scratch=at(0)
- let s=0,auto=true,dir=1,way=1,travel=0,current=0,previous='',mapTick=0
+ const spacing=length/Math.round(length/13),valves=[2,4,9,11],scratch=at(0),ahead=at(0)
+ const cruise=bloodRoute?9:8
+ let s=0,auto=true,dir=1,travel=0,current=0,previous='',mapTick=0
  const lesions=new Map()
  const min=oral?-faceDistance:kind===2?6:10
  let nasal=false,guide
@@ -3266,9 +3267,9 @@ function createPassage(kind){
  function enter(i,sign=1,u){
   journey?.stop()
   canvas.style.opacity=''
-  endCompare();release();region=spec.link[i];current=i;flight=null;dir=1;way=sign
+  endCompare();release();region=spec.link[i];current=i;flight=null;dir=sign
   const gap=loop&&seg[i]===32?.5:Math.min(seg[i]*.24,25)
-  s=dist[i]+(u==null?(way>0?gap:seg[i]-gap):u*seg[i])
+  s=dist[i]+(u==null?gap:u*seg[i])
   nasal=magnify=false
   if(oral&&u===-1)s=min
   if(u==null&&sign===1){
@@ -3281,7 +3282,7 @@ function createPassage(kind){
   auto=!reduced&&s>=0
   const f=at(s)
   player.copy(f.p)
-  camera.lookAt(at(s+way*17).p)
+  camera.lookAt(at(s+dir*17).p)
   previous='';mapTick=0
  }
  function approach(nose=false){
@@ -3290,7 +3291,7 @@ function createPassage(kind){
    else enter(0,1,.125)
    return
   }
-  release();auto=true;way=1;nasal=nose
+  release();auto=true;dir=1;nasal=nose
  }
  function finishOutlet(){
   auto=false;release()
@@ -3305,9 +3306,9 @@ function createPassage(kind){
   else if(!loop&&s>=length-10&&kind!==2&&!spec.into){enter(0);auto=true}
   else auto=!auto
  }
- function join(route,reverse=false){
+ function join(route){
   const [k,i,u]=route
-  beginTrip(k,i,reverse?-1:1,u)
+  beginTrip(k,i,1,u)
   if(!auto)voyage.stop()
  }
  function focus(p){
@@ -3384,15 +3385,14 @@ function createPassage(kind){
     c.reach=.74+1.85*(1-smooth(amount,.1,.63))
    }
   }else if(auto){
-   const step=way*dir
-   s+=dt*step*(bloodRoute?9:s<0?-s*.82:8)
+   s+=dt*dir*(s<0?-s*.82:cruise)
    if(loop)s=(s+length)%length
    else if(s>=length-10){
     if(spec.into){join(spec.into);return}
     s=length-10
     if(kind===2)dir=-1
     else finishOutlet()
-   }else if(s<=min&&step<0){
+   }else if(s<=min&&dir<0){
     if(spec.from){join(spec.from);return}
     if(kind===2){outside();return}
     s=min;auto=false
@@ -3400,15 +3400,23 @@ function createPassage(kind){
    const f=at(s)
    if(nasal)noseAt(f)
    player.lerp(f.p,1-Math.exp(-7.8*dt))
-   look.position.copy(f.p).addScaledVector(f.t,step*17)
+   look.position.copy(f.p).addScaledVector(f.t,dir*17)
    look.lookAt(player)
    camera.quaternion.slerp(look.quaternion,1-Math.exp(-dt*6))
   }else{
+   const start=s
    move(dt)
    for(let pass=0;pass<3;pass++){
     const f=at(s,scratch)
     s+=offset.subVectors(player,f.p).dot(f.t)/f.speed
     s=loop?(s+length)%length:clamp(s,min,length-10)
+   }
+   // The joystick moves in world units. Cap only downstream progress in route
+   // units so a compressed stretch or an inside bend can't put us ahead of the flow.
+   const delta=loop?(s-start+1.5*length)%length-length*.5:s-start
+   if(start>=0&&delta*dir>dt*cruise&&!keys.has('ShiftLeft')&&!keys.has('ShiftRight')){
+    s=start+dt*cruise*dir
+    if(loop)s%=length
    }
    if(!loop&&s>=length-10&&velocity.dot(at(s).t)>0){
     if(spec.into){join(spec.into);return}
@@ -3443,7 +3451,7 @@ function createPassage(kind){
    if(!reduced)canvas.animate?.([{opacity:0},{opacity:1}],{duration:410,easing:'ease-out'})
    return
   }
-  if(!comparison&&oral&&oralAir&&s>=81&&way>0){beginTrip(2,1,1,.315);return}
+  if(!comparison&&oral&&oralAir&&s>=81&&dir>0){beginTrip(2,1,1,.315);return}
   if(!comparison&&kind===2&&oralAir&&s<=108&&dir<0){
    beginTrip(1,0,-1,.98);oralAir=true;return
   }
@@ -3454,7 +3462,7 @@ function createPassage(kind){
    portraitView()
    canvas.style.opacity=auto&&!reduced?T.MathUtils.smoothstep(-s,158,220):1
   }else if(!comparison)resetViewCamera()
-  if(!journey)travel+=dt*(oral&&oralAir?way:dir)*(1-(comparison?.narrow||0)*.9)
+  if(!journey)travel+=dt*dir*(1-(comparison?.narrow||0)*.9)
   if(oral){
    const nearMouth=1-T.MathUtils.smoothstep(s,45,85)
    lamp.intensity=105+78*nearMouth
@@ -3503,24 +3511,31 @@ function createPassage(kind){
    mesh.boundingSphere=null
   }
   let n=0
-  const drift=travel*(bloodRoute?14:12)
+  // Give the guides a visible lead on the moving camera, especially through bends.
+  const drift=travel*(bloodRoute?19:12)
   for(let j=-7;j<=7;j++){
    const d=(Math.floor((s-drift)/spacing)+j)*spacing+drift
    if(!loop&&(d<6||d>length-6))continue
    const f=at(d,scratch)
+   at(d+dir*.3,ahead)
    for(const side of [-1,1]){
-    dummy.position.copy(wallPos(f,side<0?3.7:-.56,.52))
+    const angle=side<0?3.7:-.56
+    wallPos(f,angle,.52,dummy.position)
     const squeeze=obstruction(f,dummy.position)
     if(squeeze<.45&&side>0)continue
     eye.subVectors(player,dummy.position)
     const distance=eye.length()
-    if(distance<4)continue
+    if(distance<4||distance>=64)continue
     eye.normalize()
-    forward.copy(f.t).multiplyScalar(oral&&oralAir?way:dir).projectOnPlane(eye)
-    if(forward.lengthSq()<.002)continue
+    // Follow the arrow's own path along the wall, including tapers and lesions.
+    wallPos(ahead,angle,.52,forward)
+    obstruction(ahead,forward)
+    forward.sub(dummy.position).normalize().projectOnPlane(eye)
+    const clarity=T.MathUtils.smoothstep(forward.lengthSq(),.002,.04)*(1-T.MathUtils.smoothstep(distance,32,64))
+    if(!clarity)continue
     forward.normalize();right.crossVectors(forward,eye)
     dummy.quaternion.setFromRotationMatrix(basis.makeBasis(right,forward,eye))
-    dummy.scale.setScalar(Math.min(distance*.065,clamp(f.r/14,.65,1.3)+distance*.013)*(.5+.5*squeeze))
+    dummy.scale.setScalar(Math.min(distance*.065,clamp(f.r/14,.65,1.3)+distance*.013)*(.5+.5*squeeze)*clarity)
     dummy.updateMatrix();arrows.setMatrixAt(n++,dummy.matrix)
    }
   }
@@ -3547,19 +3562,20 @@ function createPassage(kind){
   const u=clamp(((comparison?.f.s??s)-dist[current])/seg[current],0,1)
   const stops=anatomyStops[kind]
   const index=stops&&stopIndex(stops,current,u)
-  const stop=stops?.[index],end=spec.into?.[0]
+  const stop=stops?.[index]
   let name=stop?.[2]??spec.section[current]
-  let next=stops?.[index+dir]?.[2]??spec.section[current+dir]??(loop?'下腔静脉':end!=null?passages[end].section[spec.into[1]]:kind===2&&dir>0?'肺泡换气':'体外')
+  let next=stops?.[index+dir]?.[2]??spec.section[current+dir]??(loop?'下腔静脉':spec.into?spotName(spec.into):kind===2&&dir>0?'肺泡换气':'体外')
   let tip=stop?.[3]??spec.tips[current]
   if(exterior){name='体外';next=oralAir?'口腔 → 咽 → 喉':'口腔 → 咽 → 食管';tip='穿过嘴唇进入口腔，或从鼻孔吸气。'}
   if(exterior&&nasal){next='鼻孔 → 鼻腔 → 鼻咽';tip='沿鼻孔吸气，空气将通过鼻腔进入鼻咽。'}
-  if(oral&&s>=0&&s<95&&oralAir){name=s<80?'口腔':'口咽';next=way<0?'体外':'咽 → 喉 → 气管';tip='用口呼吸时，空气从口腔经咽、喉进入气管。'}
+  if(oral&&s>=0&&s<95&&oralAir){name=s<80?'口腔':'口咽';next=dir<0?'体外':'咽 → 喉 → 气管';tip=dir<0?'呼气时，空气从口腔回到体外。':'用口呼吸时，空气从口腔经咽、喉进入气管。'}
   if(kind===2&&dir<0)tip='呼气时，气流沿呼吸道返回体外。'
   if(kind===2&&current>=4)name=(lung===1?'左':'右')+(name==='肺泡'||name==='肺泡管'||name==='肺泡囊'?'':'肺 · ')+name
   if(kind===2&&current===1&&oralAir&&dir<0&&u<.61)next='口腔'
   if(kind===2&&current===3&&dir>0&&u>=.86)next=lung===1?'左主支气管':'右主支气管'
   const landing=exterior&&!auto
-  const state=[name,next,auto,dir,way,!!comparison,s>=length-10,s>94,landing,magnify].join(':')
+  const upstream=bloodRoute&&!auto&&!comparison&&!journey&&camera.getWorldDirection(forward).dot(at(s,scratch).t)<-.25
+  const state=[name,next,auto,dir,upstream,!!comparison,s>=length-10,s>94,landing,magnify].join(':')
   if(state!==previous){
    previous=state
    document.body.classList.toggle('outside',landing)
@@ -3572,15 +3588,15 @@ function createPassage(kind){
    $('#microbes').textContent=magnify?'收起菌群':'看菌群'
    $('#inspectHint').textContent=micro&&magnify?'点选彩色菌群，观察细菌形态':bloodRoute?'点一下血细胞，查看它的作用':'点选牙齿、舌或上腭，查看结构'
    const oxygen=loop?(current===6||current===14?'换气':current>6&&current<14?'富氧血':'低氧血'):bloodRoute?(current===spec.exchange?'交换区':current<spec.exchange?'富氧血':'低氧血'):exterior?'人体入口':spec.title
-   $('#mode').textContent=oxygen+' · '+(auto?(way<0?'逆向观察':'随流前进'):'自由飞行')
-   $('#localInfo').textContent=(kind===2?(dir===1?'吸气':'呼气'):'去向')+' → '+next
-   $('#advance').textContent=stops?.[index+way*dir]||loop||spec.into?'下一站 ›':kind===2?(dir===1?'开始呼气':'回到体外'):'到达体外'
-   $('#action span').textContent=auto?'手动探索':exterior?'进入口腔':!loop&&s>=length-10&&!spec.into&&kind!==2?'重新出发':way<0?'逆向观察':'随流前进'
+   $('#mode').textContent=(oral&&oralAir?'口呼吸':oxygen)+' · '+(auto?'随流前进':upstream?'面向上游':'自由飞行')
+   $('#localInfo').textContent=(kind===2||oral&&oralAir?(dir===1?'吸气':'呼气'):bloodRoute?'血流':'去向')+' → '+next
+   $('#advance').textContent=stops?.[index+dir]||loop||spec.into?'下一站 ›':dir<0?'回到体外':kind===2?'开始呼气':'到达体外'
+   $('#action span').textContent=auto?'手动探索':exterior?'进入口腔':upstream?'转回顺流':!loop&&s>=length-10&&!spec.into&&kind!==2?'重新出发':'随流前进'
    $('#insideInfo').textContent=tip
    $('#home').hidden=landing
    $('#microbes').hidden=!micro
    $('#advance').hidden=exterior
-   $('#mouthChoice').hidden=!oral||s>94||way<0||landing||nasal
+   $('#mouthChoice').hidden=!oral||s>94||dir<0||landing||nasal
    $('#mouthChoice').textContent=oralAir?'切回吞咽':'用口呼吸'
    $('#lungChoice').hidden=kind!==2||current!==3
    $('#lungChoice').textContent=lung===1?'去右肺':'去左肺'
@@ -3597,26 +3613,23 @@ function createPassage(kind){
   const stops=anatomyStops[kind]
   if(stops){
    const idx=stopIndex(stops,current,(s-dist[current])/seg[current])
-   if(oral&&oralAir&&way>0&&current===1){beginTrip(2,1,1,.61);return}
-   if(oral&&oralAir&&way<0){outside();return}
+   if(oral&&oralAir&&dir>0&&current===1){beginTrip(2,1,1,.61);return}
+   if(oral&&oralAir&&dir<0){outside();return}
    if(kind===2&&oralAir&&dir<0&&current===1&&s<dist[1]+seg[1]*.61){
     beginTrip(1,0,-1,.8);oralAir=true;return
    }
-   const target=stops[idx+way*dir]
+   const target=stops[idx+dir]
    if(target){
     const [i,u]=target
-    const direction=dir
-    enter(i,way*dir,u+.008)
-    if(kind===2){way=1;dir=direction}
+    enter(i,dir,u+.008)
     return
    }
-   if(kind===2&&dir===1){enter(6,-1,.87);way=1;dir=-1;return}
+   if(kind===2&&dir===1){enter(6,-1,.87);return}
    if(!loop){if(kind===2)outside();else finishOutlet();return}
   }
-  const i=current+way*dir
+  const i=current+1
   if(i===seg.length&&spec.into){join(spec.into);return}
-  if(i<0&&spec.from){join(spec.from);return}
-  enter(i<0||i===seg.length?0:i,i<0?1:way)
+  enter(i===seg.length?0:i)
  }
  return {enter,follow,tick,toggle,next,kind,inspect,focus,compare,approach,flora(on){magnify=on},get showingFlora(){return magnify},get index(){return current},stop(){auto=false}}
 }
@@ -3899,6 +3912,8 @@ function makePort(root,f,angle,type,hasBlood=false){
    const a=i*2.4+.19*Math.sin(i+time),r=exchange?.31+.46*(i%4)/3:.46
    const d=(u-.5)*(exchange?.69:1.94)*(inlet||exchange&&i%2?1:-1)
    pose.position.set(r*Math.cos(a),r*Math.sin(a),d)
+   // The opening faces the viewer. Bend exiting cells downstream along local +Y.
+   if(inlet&&d>0)pose.position.y+=1.45*d
    pose.rotation.set(i+time*.83,i*1.67,time*.52)
    pose.scale.setScalar((exchange?.061:.19)*Math.min(1,u*7,(1-u)*7))
    pose.updateMatrix();drops.setMatrixAt(i,pose.matrix)
@@ -4826,7 +4841,7 @@ function port(spot,angle,label,target,type='out',note=''){
 }
 passages.forEach((p,k)=>{
  if(p.from)port(p.from,k===5?2.92:.26,p.section[0], [k,0])
- if(p.into&&k!==10)port(p.into,k===4||k===8?.24:2.85,k===8?'胆胰管开口':p.section.at(-1),[k,p.section.length-1,-1],'in')
+ if(p.into&&k!==10)port(p.into,k===4||k===8?.24:2.85,k===8?'胆胰管开口':p.section.at(-1),[k,p.section.length-1],'in')
 })
 port([1,1,.13],-Math.PI/2,'喉 → 气管',[2,2],'out','呼吸时空气可以从咽进入喉。切换到呼吸路线后，看到的是气流，食物不会跟着进入气道。')
 port([2,1,.69],Math.PI/2,'咽 → 食管',[1,1,1,.26],'out','吞咽时会厌等结构保护气道，食团经咽进入食管。这里切换到吞咽路线。')
@@ -4844,14 +4859,14 @@ barrier([5,4,.55],[8,0,.57],'肝细胞从血液中摄取物质，并向另一侧
 function takePort(p){
  const run=()=>beginTrip(...p.target)
  if(p.target[0]===8&&p.type==='in'){
-  show('十二指肠大乳头','胆胰管开口','<p>这里展示两管汇合再开口的常见情况。可沿其中一条逆向观察，箭头仍指向十二指肠。</p>',[['探看胆总管',run],['探看主胰管',()=>beginTrip(10,1,-1)],['留在这里']])
+  show('十二指肠大乳头','胆胰管开口','<p>这里展示两管汇合后共同开口的情况。选一条管道，跟随胆汁或胰液流入十二指肠。</p>',[['从胆总管出发',run],['从主胰管出发',()=>beginTrip(10,1)],['留在这里']])
  }else if(p.note){
   const membrane=p.type==='exchange'
   show(p.label,membrane?'交换界面 · 两侧不相通':'咽部 · 选择去向','<p>'+p.note+'</p>',[[membrane?'换到另一侧':'进入这条路线',run],['留在这里']])
  }else run()
 }
 function showJunctions(){
- show('器官连接点','第一人称 · J','<p>点选一处定位到入口。蓝色表示汇入，可逆向观察。金色表示隔着组织交换物质。</p><div id="nodeList"></div>',[['返回探索']])
+ show('器官连接点','第一人称 · J','<p>点选一处定位到入口。点蓝色汇入口，可从支路顺流进入主干。金色表示隔着组织交换物质。</p><div id="nodeList"></div>',[['返回探索']])
  const list=$('#nodeList')
  function row(label,fn,cls=''){
   const b=document.createElement('button');b.className=cls;b.textContent=label
