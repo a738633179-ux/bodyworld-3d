@@ -3348,6 +3348,18 @@ function createPassage(kind){
   point.lerp(f.p,narrow*w).addScaledVector(f.a,-shift*w*f.r)
   return 1-narrow*w
  }
+ // A continuous journey stays in one lumen. Only exhalation runs back up a passage.
+ function sail([k,i,u,way=1]){
+  if(k!==kind||way<0&&kind!==2)return false
+  const target=dist[i]+u*seg[i]
+  let distance=(target-s)*way
+  if(loop&&i<current)distance+=length
+  if(distance<65)return false
+  dir=way
+  life.flight={distance,left:distance,speed:Math.min(52,distance/6),paused:false,score:0,clock:elapsed,
+   dest:spotName([kind,i,u])}
+  return true
+ }
  function tick(dt,time){
   const wasOutside=s<0
   if(keys.size||stick.lengthSq()>.001||Math.abs(zoom)>.1)auto=false
@@ -3384,6 +3396,24 @@ function createPassage(kind){
     c.shift=.53*move
     c.reach=.74+1.85*(1-smooth(amount,.1,.63))
    }
+  }else if(life?.flight){
+   const a=life.flight
+   const f=at(s,scratch)
+   // Limit angular velocity at tight bends. The same step transports the flow field.
+   const bend=f.t.angleTo(at(s+dir*6,ahead).t)
+   const step=a.paused?0:Math.min(a.left,dt*a.speed/(1+3.6*bend))
+   a.left-=step
+   s+=dir*step
+   if(loop&&s>=length)s-=length
+   travel+=dir*step/(bloodRoute?11:9)
+   at(s,f)
+   if(!a.paused)a.clock+=dt
+   time=loop?journeyBeat(f.i,(s-dist[f.i])/seg[f.i])/1.14:a.clock
+   const steer=lifeView.position,shift=f.r*.48
+   player.copy(f.p).addScaledVector(f.a,dir*(steer.x-.5)*shift).addScaledVector(f.b,(.5-steer.y)*shift)
+   camera.up.copy(f.b)
+   camera.lookAt(offset.copy(player).addScaledVector(f.t,dir*15))
+   camera.up.set(0,1,0)
   }else if(life){
    // Keep each scene within its chosen landmark until the player makes a choice.
    const f=at(s,scratch)
@@ -3393,7 +3423,9 @@ function createPassage(kind){
     at(s,f)
    }
    player.copy(f.p)
+   camera.up.copy(f.b)
    camera.lookAt(offset.copy(f.p).addScaledVector(f.t,dir*15))
+   camera.up.set(0,1,0)
   }else if(auto){
    s+=dt*dir*(s<0?-s*.82:cruise)
    if(loop)s=(s+length)%length
@@ -3472,7 +3504,7 @@ function createPassage(kind){
    portraitView()
    canvas.style.opacity=auto&&!reduced?T.MathUtils.smoothstep(-s,158,220):1
   }else if(!comparison)resetViewCamera()
-  if(!journey)travel+=dt*dir*(1-(comparison?.narrow||0)*.9)
+  if(!journey&&!life?.flight)travel+=dt*dir*(1-(comparison?.narrow||0)*.9)
   if(oral){
    const nearMouth=1-T.MathUtils.smoothstep(s,45,85)
    lamp.intensity=105+78*nearMouth
@@ -3504,7 +3536,7 @@ function createPassage(kind){
    const squeeze=obstruction(f,ball.center)
    const size=o.size*clamp((f.r-3)/10,.5,1)*(kind===6?Math.sqrt(squeeze):squeeze)
    ball.radius=1.1*size
-   if(!frustum.intersectsSphere(ball)||journey&&Math.abs(shift)<6&&radius*f.r<3.6)continue
+   if(!frustum.intersectsSphere(ball)||journey&&Math.abs(shift)<6&&radius*f.r<3.6||life?.flight&&ball.center.distanceToSquared(player)<size*size*18)continue
    if(comparison&&(comparison.hunt||ball.center.distanceToSquared(player)<size*size*36))continue
    dummy.position.copy(ball.center)
    dummy.rotation.set(angle+time*.35,o.angle*.5+time*.51,i+time*.3)
@@ -3641,7 +3673,7 @@ function createPassage(kind){
   if(i===seg.length&&spec.into){join(spec.into);return}
   enter(i===seg.length?0:i)
  }
- return {enter,follow,tick,toggle,next,kind,inspect,focus,compare,approach,flora(on){magnify=on},get showingFlora(){return magnify},get index(){return current},stop(){auto=false}}
+ return {enter,follow,tick,toggle,next,kind,inspect,focus,compare,approach,sail,flora(on){magnify=on},get showingFlora(){return magnify},get index(){return current},stop(){auto=false}}
 }
 const builtPassages=[]
 function beginTrip(kind,i=0,way=1,u){
@@ -4962,6 +4994,11 @@ function hideBadges(first=0){
 // Keep one identifiable cell on the blood centreline. The surrounding instances
 // recycle with the view, so their indices cannot be used to track a whole lap.
 let journey=null
+// Shared presentation clock keeps the camera inside open valves on both guided routes.
+const journeyBeats=[0,7,12.51,12.99,19.09,19.52,26,36,43,48.51,48.99,55.09,55.52,63,71,81,88]
+function journeyBeat(i,u){
+ return T.MathUtils.lerp(journeyBeats[i],journeyBeats[i+1],u)
+}
 function startJourney(){
  beginTrip(0,0,1,0)
  voyage.follow()
@@ -4983,8 +5020,6 @@ function redCellJourney(inside,at,dist){
  const f=at(0),behind=at(0),point=v(),rotation=new T.Matrix4()
  // Durations are presentation time, independent of real vessel length and transit time.
  const durations=[6,5,3,6,3,6,9,6,5,3,6,3,7,7,9,6]
- // Slow the clock at each valve so the tracked cell crosses the open leaflets.
- const beats=[0,7,12.51,12.99,19.09,19.52,26,36,43,48.51,48.99,55.09,55.52,63,71,81,88]
  const stages=[0,5,6,7,12,14,15]
  const side=lung===1?'左肺':'右肺'
  const titles=['回到右心','前往'+side,side+'换气','回到左心','奔向腿部','为肌肉供氧','静脉回流']
@@ -5100,7 +5135,7 @@ function redCellJourney(inside,at,dist){
    }
   }
   const s=dist[i]+(dist[i+1]-dist[i])*u
-  const beat=beats[i]+(beats[i+1]-beats[i])*u
+  const beat=journeyBeat(i,u)
   const soundStep=Math.floor(beat)+(beat%1>=.46?.5:beat%1>=.06?0:-.5)
   if(audio&&soundStep!==lastBeat&&!paused&&!asking)thump(!Number.isInteger(soundStep))
   lastBeat=soundStep
@@ -5207,6 +5242,48 @@ function makeLifeActor(form){
    globules([[v(-.63),.38,red],[v(),.41,0x324560],[v(.63),.38,red]],32)
   }else globules([[v(-.42),.57,red],[v(.42),.57,red]],32)
   body.rotation.z=form==='water'?-.19:.38
+ }else if(form==='calcium'){
+  // One illustrative hydration shell. Water exchanges and coordination varies.
+  sphere(.44,0x15dbff,.87)
+  sphere(.89,0x63dfff,.105)
+  const water=[]
+  for(let i=0;i<8;i++){
+   const a=i*PI/4,axis=v(cos(a),sin(a),i%2?.59:-.59).normalize()
+   water.push([axis.clone().multiplyScalar(.69),.126,red])
+   for(const s of [-1,1])water.push([axis.clone().multiplyScalar(.81)
+    .addScaledVector(v(-sin(a),cos(a)),s*.155),.08,0xd9f6ff])
+  }
+  globules(water,14)
+ }else if(form==='mineral'){
+  // A stack of thin bone mineral platelets, not an atomic lattice.
+  const plates=[],slice=new T.LatheGeometry([[0,-.06],[.9,-.06],[1,-.025],[1,.025],[.9,.06],[0,.06]]
+   .map(([r,y])=>new T.Vector2(r,y)),6)
+  for(let i=-2;i<=2;i++)plates.push(slice.clone()
+   .scale(.48,1,.84-.02*i*i).rotateY(1.03+.12*i).translate(.072*i,.174*i,.12*sin(i*3.9)))
+  const stack=add(mergeGeometries(plates),0xafd8ed)
+  stack.material.flatShading=true
+  stack.material.specular.set(0xffe09e)
+  stack.geometry.rotateX(.47).rotateZ(.47)
+ }else if(form==='protein'){
+  // A continuous schematic chain folded into a three-helix bundle.
+  const points=[]
+  for(let j=0;j<3;j++){
+   const a=j*2*PI/3
+   for(let i=0;i<=36;i++){
+    const y=(i/36-.5)*1.3*(j===1?-1:1),turn=y*15+j*1.1
+    points.push(v(.43*sin(a)+.23*cos(turn),y,.43*cos(a)-.23*sin(turn)))
+   }
+   if(j<2)points.push(v(.25*sin(a+PI/3),j?-.86:.86,.25*cos(a+PI/3)))
+  }
+  const chain=new T.TubeGeometry(new T.CatmullRomCurve3(points),210,.085,8)
+  const colors=[],uv=chain.attributes.uv,c=new T.Color()
+  for(let i=0;i<uv.count;i++)c.setHSL(.6-.59*uv.getX(i),.93,.42).toArray(colors,3*i)
+  chain.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  const ribbon=add(chain,0xffffff)
+  ribbon.material.vertexColors=true
+  ribbon.material.emissiveIntensity=.01
+  globules([[points[0],.09,0x288bf0],[points.at(-1),.09,0xed4726]],12)
+  body.rotation.z=-.52
  }else if(form==='iron'){
   const iron=sphere(.86,0xc88d69)
   iron.material.specular.set(0xffeca4)
@@ -5236,20 +5313,43 @@ function makeLifeActor(form){
    }
   }
   globules(units,12)
- }else if(form==='glucose'||form==='starch'||form==='lactate'){
-  // Carbon and oxygen skeleton only. The short starch segment omits side groups.
-  const chain=form==='starch',atoms=[],links=[]
+ }else if(['glucose','starch','lactate','amino','urea','bicarb'].includes(form)){
+  const chain=form==='starch',atoms=[],links=[],blue=0x2356e6,h=0xebfbff
   function link(a,b){
    const d=b.clone().sub(a)
    links.push(new T.CylinderGeometry(.053,.053,d.length(),8).rotateZ(PI/2)
     .applyQuaternion(new T.Quaternion().setFromUnitVectors(v(1),d.normalize()))
     .translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2))
   }
-  if(form==='lactate'){
+  if(form==='amino'){
+   // Zwitterionic glycine, NH3+–CH2–COO−. Sticks show connectivity.
+   const pts=[v(-.04,-.16),v(-.53,.18),v(.45,.18),v(.91,-.04,.09),v(.4,.69,-.09),
+    v(-.04,-.42,.36),v(-.04,-.42,-.36),v(-.83,-.02,.17),v(-.46,.51,.21),v(-.64,.26,-.38)]
+   const pose=new T.Euler(.35,.46,0)
+   pts.forEach((p,i)=>atoms.push([p.applyEuler(pose),i<5?.225:.139,i===1?blue:i<3?0x324560:i<5?red:h]))
+   for(const [i,parent] of [0,0,2,2,0,0,1,1,1].entries())link(pts[parent],pts[i+1])
+  }else if(form==='bicarb'){
+   const c=v(),oh=v(0,.68),proton=v(.42,.83)
+   atoms.push([c,.295,0x324560],[oh,.27,red],[proton,.16,h])
+   link(c,oh);link(oh,proton)
+   for(const s of [-1,1]){
+    const o=v(s*.56,-.32)
+    atoms.push([o,.27,red]);link(c,o)
+   }
+  }else if(form==='urea'){
+   atoms.push([v(0,.05),.25,0x324560],[v(0,.62),.232,red])
+   for(const s of [-1,1]){
+    link(v(s*.083,.05),v(s*.083,.62))
+    const n=v(s*.52,-.25)
+    atoms.push([n,.235,blue]);link(atoms[0][0],n)
+    for(const p of [v(s*.52,-.68),v(s*.9,-.03)]){atoms.push([p,.143,h]);link(n,p)}
+   }
+  }else if(form==='lactate'){
    const pts=[v(-.74,-.08),v(-.17,.23),v(.37,-.08),v(-.19,.86,.13),v(.37,-.74),v(.88,.24)]
    pts.forEach((p,i)=>atoms.push([p,.19,i<3?0x247587:red]))
    for(const [a,b] of [[0,1],[1,2],[1,3],[2,4],[2,5]])link(pts[a],pts[b])
   }else for(let j=chain?-1:0;j<=(chain?1:0);j++){
+   // Carbon and oxygen skeleton only. The short starch segment omits side groups.
    const ring=[]
    for(let i=0;i<6;i++){
     const a=i*PI/3,x=cos(a),y=-sin(a)
@@ -5279,7 +5379,7 @@ function makeLifeActor(form){
   body.rotation.z=chain?.42:-.24
   body.scale.setScalar(chain?.45:.86)
  }else{
-  const platelet=form==='platelet'||form==='clot',active=form==='clot',white=form==='white'
+  const platelet=form==='platelet'||form==='clot',active=form==='clot',white=form==='white',mono=form==='monocyte'
   const embryo=form==='morula'||form==='egg'||form==='ovum'
   if(platelet){
    const core=sphere(active?.48:.94,0xffaf39,.84,active?.095:.026)
@@ -5300,8 +5400,17 @@ function makeLifeActor(form){
    }
   }else{
    const macro=form==='macro'
-   sphere(.966,embryo?0xffcea4:macro?0x52ddd3:0x98dfff,embryo?.22:.31,macro?.096:white?.036:.009)
-   if(macro){
+   sphere(.966,embryo?0xffcea4:macro?0x52ddd3:0x98dfff,embryo?.22:.31,macro?.096:white||mono?.036:.009)
+   if(mono){
+    // One indented nucleus, in contrast to the segmented neutrophil nucleus.
+    const nucleus=sphere(.63,0x783cc5,1,.023),p=nucleus.geometry.attributes.position
+    for(let i=0;i<p.count;i++){
+     const x=p.getX(i),y=p.getY(i)
+     p.setY(i,.86*y-.51*Math.exp(-12*x*x)*T.MathUtils.smoothstep(y,-.5,.6))
+    }
+    nucleus.geometry.computeVertexNormals()
+    nucleus.rotation.z=.56
+   }else if(macro){
     const curve=new T.CatmullRomCurve3([v(-.56,.23),v(-.44,-.17),v(-.17,-.48),v(.22,-.56)])
     add(new T.TubeGeometry(curve,24,.213,12),0x5441ac)
    }else if(white){
@@ -5331,7 +5440,7 @@ function makeLifeActor(form){
     const y=sin(i*6.8),r=Math.sqrt(1-y*y),a=i*2.4
     const p=v(r*cos(a),y,r*sin(a)).multiplyScalar(.76+.126*cos(i*4.1))
     if(platelet)p.multiply(v(.84,.31,.57)).applyAxisAngle(v(0,0,1),.34).multiplyScalar(active?.5:1)
-    grains.push([p,(platelet?.049:.024)+.013*sin(i*1.29),i%3?ivory:white?0xcf73ef:0xd14f47])
+    grains.push([p,(platelet?.049:.024)+.013*sin(i*1.29),i%3?ivory:white||mono?0xcf73ef:0xd14f47])
    }
    globules(grains,7)
   }
@@ -5341,12 +5450,46 @@ function makeLifeActor(form){
  return root
 }
 
-function makeAgeActor(form){
+// A quiet horizon behind the object left at the end of each life.
+function makeDusk(){
+ const root=new T.Group(),sky=new T.PlaneGeometry(48,18,1,24)
+ const colors=[],p=sky.attributes.position
+ for(let i=0;i<p.count;i++){
+  const h=p.getY(i)
+  const c=new T.Color(0xffbf81).lerp(new T.Color(0xb06175),Math.min(1,Math.abs(h)*.6))
+  c.lerp(new T.Color(0x1d234d),T.MathUtils.smoothstep(Math.abs(h),.28,3.1))
+  colors.push(c.r,c.g,c.b)
+ }
+ sky.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ const back=new T.Mesh(sky,new T.MeshBasicMaterial({vertexColors:true}))
+ back.position.z=-.8;root.add(back)
+ const sun=new T.Mesh(new T.CircleGeometry(.31,48),new T.MeshBasicMaterial({color:0xffefbc}))
+ sun.position.set(-1.07,.54,-.7);root.add(sun)
+ bloom(root,sun.position,4.5,0xff9c56,.88)
+ for(const [j,color] of [0xb06778,0x75496a,0x45345a,0x242440,0x10192e].entries()){
+  const shape=new T.Shape()
+  shape.moveTo(-24,-12)
+  for(let i=-120;i<=120;i++){
+   const x=i*.2
+   shape.lineTo(x,-.162*j+(.23-.05*j)*(.65*Math.sin(x*2+j)+.34*Math.sin(4.2*x-j)+.15*Math.cos(x*8.3-j)))
+  }
+  shape.lineTo(24,-12)
+  const hill=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshBasicMaterial({color}))
+  hill.position.z=-.6+j*.1;root.add(hill)
+ }
+ const shadow=new T.Sprite(new T.SpriteMaterial({map:glow,color:0x080821,transparent:true,opacity:.94}))
+ root.add(shadow);root.userData.shadow=shadow
+ return root
+}
+function makeAgeActor(form,step){
  const womb=form==='fetus',baby=womb||form==='baby',young=form==='child',old=form==='elder'
+ const running=step==='run',stride=running||step==='walk',piano=step==='music'||step==='teach'
+ const planting=step==='garden'||step==='seed',farewell=['park','song','spring'].includes(step)
  const root=new T.Group(),figure=new T.Group(),parts=[]
  root.add(figure)
  const skin=womb?0xff9376:0xffb586,hair=old?0xb9c8d6:0x342335,ink=0x321f2a,cream=0xfff5df
- const teal=0x12bda9,gold=0xffad38,navy=0x203554,coat=old?0x196480:young?0xff792f:teal
+ const teal=0x12bda9,gold=0xffad38,navy=0x203554
+ const coat=old?0x196480:young?0xff792f:piano?0x5150a9:planting?0x2c986d:teal
  const mat=new T.MeshPhongMaterial({vertexColors:true,specular:0x262b38,shininess:22})
  function add(g,color){
   const c=new T.Color(color),attr=new T.BufferAttribute(new Float32Array(g.attributes.position.count*3),3)
@@ -5354,11 +5497,22 @@ function makeAgeActor(form){
   parts.push(g.setAttribute('color',attr))
   return attr
  }
- // Batch everything that moves together, retaining a separate pivot for each arm.
- function batch(x=0,y=0){
-  const m=new T.Mesh(mergeGeometries(parts).translate(-x,-y,0),mat)
-  parts.length=0;m.position.set(x,y,0);figure.add(m)
+ // One mesh per rigid section, local to its joint.
+ function batch(x=0,y=0,z=0,parent=figure){
+  const m=new T.Mesh(mergeGeometries(parts).translate(-x,-y,-z),mat)
+  parts.length=0;m.position.set(x,y,z).sub(parent.position)
+  parent.add(m)
   return m
+ }
+ function center(){
+  if(parts.length)batch()
+  const bounds=new T.Box3().setFromObject(figure),span=bounds.getSize(v())
+  const scale=2.25/Math.max(span.x,span.y,span.z)
+  figure.scale.setScalar(scale)
+  bounds.getCenter(figure.position).multiplyScalar(-scale)
+ }
+ function box(c,x,y,z,a,b,d,roll=0){
+  add(new T.BoxGeometry(a,b,d).rotateZ(roll).translate(x,y,z),c)
  }
  function oval(c,x,y,z,a,b,d,roll=0){
   add(new T.SphereGeometry(1,16,10).scale(a,b,d).rotateZ(roll).translate(x,y,z),c)
@@ -5375,6 +5529,78 @@ function makeAgeActor(form){
   }
   g.computeVertexNormals();add(g,c)
  }
+ // The last frame keeps an object from the story, after its owner is gone.
+ let sprout,blossom,note,litKey
+ if(step==='park'){
+  const wood=0xdb7436,frame=0x226679
+  for(let i=0;i<3;i++){
+   box(wood,0,-.25,i*.65-.65,6.3,.19,.57)
+   box(wood,0,.45+.55*i,-.86-i*.1,6.3,.47,.17)
+  }
+  for(const s of [-1,1]){
+   const x=s*2.54
+   line(frame,.112,[x,-1.94,.93],[x,-.46,.7],[x,-.46,-.64],[x,-1.94,-.91])
+   line(frame,.113,[x,-.47,.72],[x,.5,.65],[x,.57,-.86],[x,1.78,-1.3])
+  }
+  for(let i=0;i<6;i++)oval(i%2?gold:0xf65328,Math.sin(4*i)*2.3,-.106,Math.cos(i*3)*.45,.27,.064,.15,.28)
+  root.rotation.set(.22,.49,0)
+ }
+ if(piano||step==='song'){
+  const wood=old?0x853943:0x252044
+  for(const s of [-1,1]){
+   box(navy,0,-8,2.22,.25,8.02,.26,.53*s)
+   box(navy,2.11*s,-11.39,2.22,.36,.2,2.29)
+   box(wood,3.32*s,-4.2,2.4,.29,.64,2.09)
+  }
+  box(wood,0,-4.42,2.4,6.4,.33,2.06)
+  box(wood,0,-4.109,3,6.4,.325,.82)
+  box(gold,0,-4.19,3.428,6.4,.073,.041)
+  for(let i=0;i<15;i++){
+   const x=(7-i)*.42
+   box(cream,x,-4.12,1.975,.395,.28,1.22)
+   if(i!==14&&i%7!==2&&i%7!==6)box(0x181525,x-.21,-3.9,2.244,.215,.18,.694)
+  }
+  root.rotation.set(piano?.43:.56,-.29,0)
+  if(piano){
+   batch()
+   box(0xffac2b,0,-3.955,1.953,.394,.08,1.18)
+   box(gold,0,-4.191,3.45,.441,.34,.065)
+   litKey=batch()
+   for(const s of [-1,1]){
+    const x=2.75+s*.417
+    oval(gold,x,-1.61+s*.14,1,.318,.214,.11,.45)
+    box(gold,x+.234,-1.08+s*.14,1,.124,1.12,.12)
+   }
+   box(gold,2.984,-.61,1,.996,.26,.12,.31)
+   note=batch()
+  }
+ }
+ if(planting||step==='spring'){
+  const y=-3.85,z=1.76
+  if(step==='seed'){
+   oval(0xcb7737,0,y-.3,z,.53,.39,.46,-.21)
+   line(cream,.034,[-.38,y-.185,z+.318],[0,y-.335,z+.46],[.22,y-.59,z+.27])
+  }else{
+   sew(0xe7683d,[[y-1.44,.01,.01,0,z],[y-1.43,.624,.624,0,z],[y-.2,.87,.87,0,z]])
+   sew(0xff9951,[[y-.36,.86,.86,0,z],[y-.33,.966,.966,0,z],[y-.084,.966,.966,0,z],[y-.05,.789,.789,0,z]])
+   oval(0x663734,0,y-.12,z,.845,.163,.845)
+  }
+  batch()
+  line(0x54b04b,.078,[0,y-.1,z],[-.091,y+.85,z],[.17,y+1.95,z])
+  oval(0x74cd38,-.54,y+.83,z,.78,.316,.242,-.55)
+  oval(0x3ab744,.633,y+1.24,z,.796,.324,.246,.54)
+  sprout=batch(0,y,z)
+  if(step!=='seed'){
+   for(let j=0;j<10;j++){
+    const a=j*Math.PI/5
+    oval(gold,.17+.616*Math.cos(a),y+1.95+.616*Math.sin(a),z,.422,.22,.141,a)
+   }
+   oval(0x934017,.17,y+1.95,z,.47,.47,.242)
+   blossom=batch(.17,y+1.95,z,sprout)
+  }
+  root.rotation.set(.13,.29,0)
+ }
+ if(farewell){center();return root}
  const w=baby?1.07:young?.99:.87
  const face=new T.SphereGeometry(1,36,24).scale(w,1,.91),p=face.attributes.position
  const blush=new T.Color(0xff7369),tint=new T.Color(),colors=add(face,skin)
@@ -5424,8 +5650,14 @@ function makeAgeActor(form){
   oval(hair,-.24,.765,.569,.69,.335,.35,.39)
   oval(hair,.52,.69,.48,.42,.29,.345,-.69)
  }
+ if(running)sew(0xff6631,[[.27,.95,1.018,0,-.03],[.483,.938,1.048,0,-.03]])
+ if(step==='garden'){
+  oval(0xfbb74e,0,.764,0,1.53,.101,1.443)
+  sew(0xfec868,[[.746,1,1],[1.35,.73,.735],[1.399,.01,.01]])
+  sew(0xe3512e,[[.815,.981,.981],[.99,.903,.913]])
+ }
  const head=womb?null:batch()
- const arms=[]
+ const arms=[],legs=[]
  if(womb){
   for(const g of parts)g.rotateY(.976).rotateZ(-.436).translate(-.45,.93,0)
   oval(skin,-.96,-.68,0,.741,1.345,.687,.366)
@@ -5468,6 +5700,7 @@ function makeAgeActor(form){
   const shoulder=young?-1.44:-1.56,waist=young?-3.95:-5.17,heel=young?-7.83:old?-10.7:-11.4
   const chest=young?1.05:1.27,hip=young?.95:1.075
   const trouser=old?0x465672:navy
+  if(stride)root.rotation.set(running?.083:0,running?.833:.854,0,'YXZ')
   oval(skin,0,-1.115,0,.39,.6,.38)
   sew(coat,[[waist-.09,.02,.02],[waist,hip,.67],[waist+.24,hip+.02,.68],[waist+.87,hip-.007,.68],
    [shoulder-.68,chest,.71],[shoulder-.18,chest,.615],[shoulder+.11,chest*.84,.49],[shoulder+.32,.49,.44],[shoulder+.33,.22,.21]])
@@ -5479,42 +5712,92 @@ function makeAgeActor(form){
     for(let j=0;j<4;j++)oval(gold,0,shoulder-1.36-.61*j,.703,.089,.089,.041)
    }
   }
-  if(!old)line(young?cream:0xb2fefa,.071,[-chest*.94,shoulder-.52,.3],[-.51,shoulder-.76,.656],[0,shoulder-.98,.715],
+  if(!old)line(young||piano?cream:0xb2fefa,.071,[-chest*.94,shoulder-.52,.3],[-.51,shoulder-.76,.656],[0,shoulder-.98,.715],
    [.51,shoulder-.76,.656],[chest*.94,shoulder-.52,.3])
+  if(running){
+   box(cream,0,-3.42,.646,1.335,1.01,.19)
+   for(const x of [-.219,.219])box(navy,x,-3.423,.747,.161,.659,.052)
+  }
   batch()
   for(const s of [-1,1]){
-   const joint=s*chest,elbow=waist+.54,hand=waist-(young?.54:.8),x=joint+s*.36
-   sew(young?skin:coat,[[hand,.21,.218,x,.18],[hand+.17,.283,.285,x,.16],[elbow,.327,.341,x],
+   const joint=s*chest,elbow=young?-2.94:-3.59,hand=waist-(young?.54:.62),x=joint+s*.268
+   sew(young?skin:coat,[[elbow,.329,.343,x],
     [shoulder-.75,.34,.36,joint*1.18],[shoulder-.18,.355,.369,joint],[shoulder+.08,.12,.12,joint*.91]])
    if(young)sew(coat,[[shoulder-1.19,.384,.4,joint*1.24],[shoulder-.56,.41,.42,joint*1.12],[shoulder-.14,.39,.41,joint],[shoulder+.17,.147,.161,joint*.82]])
-   const seam=young?shoulder-1.19:hand+.07,sx=young?joint*1.24:x,sz=young?0:.17,r=young?.41:.286
-   sew(young?cream:navy,[[seam-.06,r,r,sx,sz],[seam+.085,r+.019,r+.019,sx,sz]])
-   oval(skin,x,hand-.163,.222,.25,.373,.276)
-   oval(skin,x-s*.152,hand-.116,.412,.125,.204,.125)
-   arms.push(batch(joint,shoulder))
+   if(young)sew(cream,[[shoulder-1.25,.41,.41,joint*1.24],[shoulder-1.105,.429,.429,joint*1.24]])
+   oval(young?skin:coat,x,elbow,0,.333,.341,.345)
+   const arm=batch(joint,shoulder)
+   sew(young?skin:coat,[[hand,.21,.218,x,.08],[hand+.17,.283,.285,x,.06],[elbow,.327,.341,x]])
+   if(!young)sew(navy,[[hand+.01,.286,.286,x,.08],[hand+.155,.303,.303,x,.06]])
+   oval(skin,x,hand-.163,.096,.25,.373,.276)
+   oval(skin,x-s*.152,hand-.116,.292,.125,.204,.125)
+   const forearm=batch(x,elbow,0,arm)
+   forearm.rotation.order='YXZ'
+   arms.push({arm,forearm,s})
   }
   sew(trouser,[[waist-.42,.02,.02],[waist-.35,.725,.41],[waist-.26,hip,.612],[waist+.107,hip*.92,.63]])
+  if(stride)batch()
   for(const s of [-1,1]){
    const x=s*hip*.68,knee=(waist+heel)*.5
-   sew(trouser,[[heel+.29,.326,.32,x],[heel+.66,.347,.394,x],[knee-.34,.418,.45,x*.94],[knee,.432,.486,x*.94,.078],
+   sew(trouser,[[knee,.432,.486,x*.94,.078],
     [waist-.66,hip*.511,.597,x*.756],[waist-.23,hip*.512,.574,x*.69],[waist+.095,.42,.428,x*.71]])
+   if(stride)oval(trouser,x*.94,knee,.078,.436,.458,.485)
+   const thigh=stride&&batch(x*.71,waist)
+   sew(trouser,[[heel+.29,.326,.32,x],[heel+.66,.347,.394,x],[knee-.34,.418,.45,x*.94],[knee,.432,.486,x*.94,.078]])
    const shoe=old?0x513239:cream
    sew(shoe,[[heel+.045,.018,.018,x,.24],[heel+.07,.422,.775,x,.24],[heel+.27,.405,.76,x,.24],[heel+.47,.346,.557,x,.093],[heel+.64,.34,.368,x]])
    sew(old?navy:teal,[[heel,.42,.779,x,.24],[heel+.125,.436,.8,x,.24]])
    if(!old)oval(young?gold:navy,x,heel+.379,.692,.26,.078,.1)
+   if(stride)legs.push({thigh,shin:batch(x*.94,knee,0,thigh),s})
   }
  }
- batch()
- const bounds=new T.Box3().setFromObject(figure),scale=2.25/(bounds.max.y-bounds.min.y)
- figure.scale.setScalar(scale)
- bounds.getCenter(figure.position).multiplyScalar(-scale)
- root.userData.tick=t=>{
+ center()
+ const rest=figure.position.y
+ root.userData.tick=(t,progress=0)=>{
   if(womb){figure.rotation.z=.043*Math.sin(.87*t);return}
   head.rotation.z=(baby?.115:.026)*Math.sin(t*1.55)
   head.rotation.y=.097*Math.sin(t*.87)
   head.position.y=.028*Math.sin(t*2)
-  for(let j=0;j<arms.length;j++)arms[j].rotation.x=(j?-1:1)*.085*Math.sin(t*1.8)
+  const phase=t*(running?8.8:4.5)+.98,swing=Math.sin(phase)
+  if(stride){
+   // The heel folds back on the return stroke, opposite the swinging arm.
+   for(const {thigh,shin,s} of legs){
+    thigh.rotation.x=(running?.638:.356)*s*swing-(running?.362:.11)
+    shin.rotation.x=(running?.237:.093)+(running?.394:.142)*(1-s*Math.cos(phase))**2
+   }
+   figure.position.y=rest+(running?.066:-.034)*swing*swing
+   head.rotation.y=-.29-.093*swing
+  }
+  if(piano){
+   litKey.visible=old||progress>0
+   litKey.position.x=-.84*(old?Math.floor(t*2)%3:Math.max(0,Math.round(progress*3)-1))
+   note.position.y=.18*Math.sin(3*t)
+   head.rotation.x=.073+.089*Math.sin(t*5)
+  }
+  if(planting){
+   sprout.scale.setScalar(old?.94:.38+.62*progress)
+   sprout.rotation.z=.06*Math.sin(2*t)
+   if(blossom)blossom.scale.setScalar(.32+.68*progress)
+   head.rotation.x=.14
+  }
+  for(const {arm,forearm,s} of arms){
+   if(stride){
+    arm.rotation.x=(running?.392:.113)-(running?.728:.334)*s*swing
+    forearm.rotation.x=running?-1.313+.193*s*swing:-.36+.152*s*swing
+    forearm.rotation.y=-s*.23
+   }else if(piano){
+    forearm.rotation.x=-1.48+.047*Math.sin(8*t+s*2)
+    forearm.rotation.y=s<0?Math.asin((litKey.position.x+1.538)/2.36):-.088+.103*Math.sin(2*t)
+   }else if(planting){
+    forearm.rotation.x=old?-1.31:-1.09
+    forearm.rotation.y=-s*(old?.604:.28)
+   }else if(young&&s===1){
+    arm.rotation.z=1.14
+    forearm.rotation.z=1.597+.35*Math.sin(t*5)
+   }else arm.rotation.x=s*.085*Math.sin(t*1.8)
+  }
  }
+ root.userData.tick(0)
  return root
 }
 
@@ -5586,6 +5869,53 @@ const lives={
   reserve:[4,'iron','储备','安顿在肝细胞','铁蛋白把我储存起来。身体需要时，我还有机会被释放，再次进入血液。'],
   exit:[[1,6,.87],'iron','离开','随残渣走完全程','这次我留在肠腔里，随内容物经过小肠和结肠，最终随粪便离开身体。']
  }},
+ mono:{name:'单核细胞',form:'monocyte',intro:'从血液进入组织，变成巨噬细胞。你要接手一处伤口，还是去肺泡打扫战场？',source:'https://my.clevelandclinic.org/health/body/22110-monocytes',steps:{
+  start:[7,'precursor','造血','从骨髓出发','我在骨髓里逐渐成熟，长出一个弯弯的细胞核。现在，我要作为单核细胞进入血液。',null,{'进入静脉':'patrol'}],
+  patrol:[[0,0,.31],'monocyte','巡逻','听见组织的呼救','我随着血流回心。哪里发出炎症信号，我就可能在哪里离开血管，分化成巨噬细胞。',null,{'手指划伤':'hand','肺里发炎':'lung'}],
+  hand:[12,'macro','分化','穿过血管壁','经过心肺循环，我到达伤口附近，从血管进入组织，逐渐成为巨噬细胞。现场还剩下什么？',null,{'细菌还在':'fight','炎症消退':'skin'}],
+  fight:[12,'macro','吞噬','把细菌包起来','我伸出细胞膜包住细菌，再把装着细菌的小泡和溶酶体融合，分解里面的东西。','germ',{'等待组织修复':'repair'}],
+  skin:[12,'macro','接力清理','接过中性粒细胞的工作','中性粒细胞完成任务后凋亡。我认出它们表面的信号，把残骸收进体内。','white',{'送出修复信号':'resolve'}],
+  lung:[[0,6,.36],'monocyte','抵达肺部','肺泡外的毛细血管','我经过右心，来到发炎的肺泡旁。接下来，我会穿过血管壁进入肺组织。',null,{'进入发炎的肺泡':'air'}],
+  air:[1,'macro','分化','协助肺泡里的伙伴','肺里本来就有驻守的巨噬细胞。我从血液赶来，分化后和它们一起清扫凋亡的中性粒细胞。','white',{'肺泡逐渐恢复':'breathe'}],
+  repair:[12,'macro','修复','留在新生的组织里','细菌逐渐被清除，我释放信号帮助修复。伤口愈合后，我还会在这里停留一段时间。'],
+  resolve:[12,'macro','消退','最后的清扫','残骸清理完毕，炎症逐渐平息。这次，我也进入凋亡，剩下的部分由其他吞噬细胞回收。'],
+  breathe:[1,'macro','恢复','留守肺泡','这次炎症过去后，我留在肺中，继续吞噬随呼吸进入的微小颗粒。']
+ }},
+ co2:{name:'二氧化碳',form:'co2',intro:'跟随肌肉细胞里的一颗碳原子。它可以被呼出去，也可能暂时变成碳酸氢根。',source:'https://www.ncbi.nlm.nih.gov/books/NBK532988/',steps:{
+  start:[24,'co2','生成','肌肉里的碳','细胞分解营养物质时，某些反应释放二氧化碳。我从细胞里扩散出来，进入附近的毛细血管。',null,{'跟随血液':'blood'}],
+  blood:[[0,14,.41],'co2','运输','搭哪一班车？','一部分二氧化碳直接溶在血里。更多会进入红细胞，转成碳酸氢根。有些也能与血红蛋白的蛋白质部分结合。',null,{'直接溶解':'dissolve','进入红细胞':'convert'}],
+  dissolve:[[0,6,.38],'co2','肺循环','抵达肺毛细血管','我随静脉血回到右心，经过肺动脉来到肺部。肺泡内二氧化碳分压更低，我可以向那里扩散。',null,{'扩散进肺泡':'air'}],
+  convert:[[0,15,.28],'bicarb','转化','暂时换了样子','在红细胞内，碳酸酐酶加速我和水的反应。形成的碳酸氢根移入血浆，氯离子反向进入红细胞。','gate',{'在肺部还原':'return','留在血浆中':'buffer'}],
+  return:[[0,6,.32],'co2','逆反应','重新成为二氧化碳','碳酸氢根回到红细胞，经过反应又变成二氧化碳和水。我的碳原子终于可以进入肺泡。',null,{'跟着呼气离开':'breath'}],
+  air:[[2,6,.54,-1],'co2','换气','从肺泡往外走','我穿过气血屏障来到肺泡。呼气时，沿支气管、气管和咽喉返回鼻腔。',null,{'呼出体外':'out'}],
+  breath:[[2,6,.54,-1],'co2','换气','赶上一次呼气','我已经从血液扩散到肺泡。现在跟随呼出的气流，看看空气经过哪些地方。',null,{'呼出体外':'again'}],
+  out:[[2,0,.13,-1],'co2','呼出','从肌肉到空气','这段路上，我以溶解的二氧化碳随血液来到肺部，最后随呼气从鼻孔回到空气中。'],
+  again:[[2,0,.13,-1],'co2','呼出','变回气体的那一刻','旅途中我曾以碳酸氢根的形式运输。现在，我又变成了二氧化碳，和这口气一起离开身体。'],
+  buffer:[[0,7,.45],'bicarb','保留','留在血液里的缓冲剂','经过肺部时，这颗碳原子仍留在血浆的碳酸氢根中。碳酸氢根能结合氢离子，帮助缓冲酸碱变化。']
+ }},
+ calcium:{name:'钙离子',form:'calcium',intro:'从一口牛奶开始。穿过肠壁，参与骨骼矿化，或随身体的废物离开。',source:'https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/',steps:{
+  start:[[1,0,.19],'calcium','食物','一口牛奶里的钙','我和一口牛奶一起进入口腔。吞咽后，经过食管和胃，我随食糜进入小肠。',null,{'穿过幽门':'gut'}],
+  gut:[[1,3,.16],'calcium','吸收','能不能穿过小肠？','小肠可以吸收一部分钙。活性维生素 D 有助于肠道吸收钙，仍会有一部分钙留在肠腔里。',null,{'被吸收':'plasma','留在肠腔':'stool'}],
+  plasma:[[5,1,.4],'calcium','运输','进入血液','穿过肠上皮后，我来到绒毛里的毛细血管。经过门静脉、肝脏和心肺循环，接下来跟我去哪儿？',null,{'参与造骨':'bone','随血流去肾脏':'kidney'}],
+  bone:[7,'calcium','矿化','让骨骼坚硬起来','成骨细胞制造了含胶原的骨基质。把周围的钙离子聚到一起，它们能和磷酸根等共同形成矿物晶体。','calcium',{'加入骨基质':'crystal'}],
+  kidney:[[7,0,.32],'calcium','滤过','从血液进入滤液','我以游离钙离子通过肾小球滤过屏障。多数滤出的钙会被重吸收，这次追踪留在小管内的少数。',null,{'沿肾小管前进':'duct'}],
+  duct:[[7,4,.36],'calcium','排出','来到集合管','我没有被重吸收，跟着尿液经过肾盏、肾盂和输尿管，最后在膀胱等待排尿。',null,{'排尿':'urine'}],
+  crystal:[7,'mineral','储存','骨小梁中的一枚晶体','我成了骨矿物的一部分。未来骨骼重塑时，我仍有机会回到血液。'],
+  urine:[[3,4,.83],'calcium','排出','经过肾脏的旅客','我跟随尿液经尿道排出。肠道吸收、骨骼交换和肾脏调节，共同影响血液中的钙。'],
+  stool:[[1,6,.87],'calcium','未吸收','穿过肠道的钙','这一次，我始终留在肠腔里，经过结肠和直肠，随粪便排出。']
+ }},
+ amino:{name:'甘氨酸',form:'amino',intro:'从食物蛋白里拆出一个氨基酸。是加入新的蛋白质，还是去骨髓参与合成血红素？',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8015690/',steps:{
+  start:[[1,2,.26],'protein','原料','藏在蛋白质里','我是蛋白质长链里的一个甘氨酸残基。胃酸使蛋白质展开，胃蛋白酶开始把长链剪短。',null,{'进入小肠':'absorb'}],
+  absorb:[[1,4,.22],'amino','消化','从长链里释放','胰腺和小肠的消化酶继续分解短肽。现在我是一枚游离的甘氨酸，穿过小肠上皮，进入血液。','gate',{'流入肝门静脉':'liver'}],
+  liver:[[5,3,.32],'amino','分配','来到肝脏前的岔路','肝脏可以利用我。我也可以经过肝脏，随循环到达其他组织，成为合成新物质的原料。',null,{'参与蛋白合成':'build','去骨髓':'marrow','追踪氮原子':'nitrogen'}],
+  build:[3,'amino','合成','寻找氨基酸伙伴','我进入肌肉细胞。核糖体按照信使 RNA 的指令，把各种氨基酸连接成一条新链。','amino',{'看蛋白质折叠':'protein'}],
+  marrow:[7,'precursor','造血','与铁相遇之前','在幼红细胞的线粒体里，甘氨酸和琥珀酰辅酶 A 参与合成血红素的第一步。经过多步反应，还需要铁。','iron',{'跟随新生红细胞':'heme'}],
+  nitrogen:[4,'urea','代谢','只追踪我的氮','甘氨酸分解后，氮可以经肝脏的尿素循环进入尿素。现在跟着这颗氮原子，看看它怎么离开身体。',null,{'经肾脏滤过':'filter'}],
+  filter:[[7,0,.27],'urea','滤过','肾小囊里的尿素','尿素从血液滤入肾小囊。有些尿素会被重吸收，这次我随管内液体继续前进。',null,{'随尿液前进':'waste'}],
+  protein:[3,'protein','合成','成为肌肉的一部分','新生的链折叠成蛋白质。我成为其中的一个残基，直到蛋白质更新，又可能被拆出来。'],
+  heme:[7,'red','造血','把一部分留给血红素','我的部分原子进入血红素。它和珠蛋白一起组成血红蛋白，接下来可以跟着红细胞运氧。'],
+  waste:[[7,4,.72],'urea','排泄','氮原子的归途','我的氮留在集合管里的尿素中。尿液接下来会经过肾盏、肾盂和输尿管，到达膀胱，最终经尿道排出。']
+ }},
  human:{name:'人的一生',form:'adult',intro:'从精子与卵子相遇，到第一口呼吸、成长、老去与告别。选择你想经历的人生片段。',source:'https://medlineplus.gov/ency/article/002398.htm',steps:{
   start:[20,'ovum','生命起点','两个细胞相遇','这次从卵子开始。卵子从卵巢排出后进入输卵管，在这里遇到一枚精子。','sperm',{'形成受精卵':'zygote'}],
   zygote:[20,'egg','受精','从一个细胞开始','精子与卵子结合，形成受精卵。接下来，在向子宫移动的途中，我会一分为二，再分成四个细胞……',null,{'开始分裂':'grow'}],
@@ -5607,9 +5937,12 @@ const lives={
 
 let life=null,lifeView
 const lifeBook={}
-const lifeGoals={iron:'收集铁',oxygen:'收集氧气',red:'靠近红细胞',platelet:'聚集血小板',germ:'吞噬细菌',glucose:'收集葡萄糖',sperm:'与精子相遇',gate:'沿路点前进',notes:'按顺序弹奏'}
+const lifeGoals={iron:'收集铁',oxygen:'收集氧气',red:'靠近红细胞',platelet:'聚集血小板',germ:'吞噬细菌',glucose:'收集葡萄糖',sperm:'与精子相遇',gate:'沿路点前进',notes:'按顺序弹奏',white:'清除凋亡细胞',amino:'收集氨基酸',calcium:'收集钙离子'}
 const handoffs={
  'iron.reborn':['接力红细胞','red','load'],
+ 'amino.heme':['接力红细胞','red','born'],
+ 'glucose.burn':['接力二氧化碳','co2','blood'],
+ 'white.healed':['接力巨噬细胞','mono','skin'],
  'oxygen.muscle':['接力水分子','water','made'],
  'oxygen.heart':['接力水分子','water','made'],
  'red.reuse':['再造红细胞','red','born']
@@ -5625,13 +5958,18 @@ function readLives(){
   const valid=Array.isArray(path)&&path.length<=Object.keys(steps).length&&
    (path[0]==='start'||Object.values(handoffs).some(([,r,k])=>r===id&&k===path[0]))&&
    path.every((k,i)=>!i||Object.values(steps[path[i-1]][6]||{}).includes(k))
-  lifeBook[id]={found,path:valid?path:[]}
+  const best=entry?.best
+  lifeBook[id]={found,path:valid?path:[],ready:valid&&entry.ready===true,best:[1,2,3].includes(best)?best:0}
  }
+}
+function saveLives(){
+ try{localStorage.setItem('bodyLives.v1',JSON.stringify(lifeBook))}catch{}
 }
 function exitLife(){
  life=null
  document.body.classList.remove('living','choosing')
  $('#lifeLayer').hidden=true
+ $('#lifeTrack').hidden=true
  $('#lifeArena').replaceChildren()
 }
 function lifeButton(parent,name,action){
@@ -5644,14 +5982,16 @@ function chooseLife(id='red'){
  if(!Object.hasOwn(lives,id))id='red'
  if(!lifeView){lifeView=lifeStudio();readLives()}
  release()
- life={id,picking:true,turn:0}
+ life={id,picking:true}
+ $('#lifeTrack').hidden=true
  document.body.classList.add('living','choosing')
  $('#lifeLayer').hidden=$('#lifeActions').hidden=$('#lifeNote').hidden=$('#lifeRoster').hidden=false
- $('#lifePick').hidden=$('#lifeLog').hidden=$('#lifeMission').hidden=true
+ $('#lifePick').hidden=$('#lifeMission').hidden=true
+ $('#lifeLog').textContent='结局图鉴'
  $('#lifePanel').classList.remove('ended')
  const role=lives[id],book=lifeBook[id]
  $('#lifeLabel').textContent='生命历程　·　选择角色'
- $('#lifeCount').textContent='结局 '+Object.values(lifeBook).reduce((n,b)=>n+b.found.length,0)+' / 24'
+ $('#lifeCount').textContent='结局 '+Object.values(lifeBook).reduce((n,b)=>n+b.found.length,0)+' / '+Object.keys(lives).length*3
  $('#lifeTitle').textContent=role.name
  $('#lifeText').textContent=role.intro
  $('#lifeRoster').replaceChildren()
@@ -5665,17 +6005,42 @@ function chooseLife(id='red'){
  }
  $('#lifeActions').replaceChildren()
  lifeButton('#lifeActions','从起点出发',()=>lifeStep(id,['start'])).id='lifeBegin'
- if(book.path.length)lifeButton('#lifeActions',role.steps[book.path.at(-1)][6]?'继续上次':'回看结局',()=>lifeStep(id,book.path))
+ if(book.path.length)lifeButton('#lifeActions',role.steps[book.path.at(-1)][6]?'继续上次':'回看结局',()=>lifeStep(id,book.path,book.ready))
  lifeView.set(role.form)
 }
-function lifeStep(id,path){
+function advanceLife(next){
+ const {id,path}=life,role=lives[id],site=role.steps[next][0]
+ const arrive=()=>lifeStep(id,[...path,next])
+ // A branch starts at its junction. Crossing a tissue barrier remains a scene change.
+ const target=Array.isArray(site)&&(voyage?.kind===site[0]?site:passages[site[0]].from)
+ if(reduced||!target||!voyage?.sail(target))return arrive()
+ const a=life.flight
+ a.arrive=arrive
+ $('#lifeLabel').textContent=role.name+'　·　'+(target[3]===-1?'呼气':'随流飞行')
+ $('#lifeTitle').textContent=$('#here').textContent+' → '+a.dest
+ $('#lifeText').textContent='拖动角色或点金环。每段有 3 枚，错过也能抵达。'
+ $('#lifeCount').textContent='金环 0 / 3'
+ $('#lifeTrack').hidden=false
+ $('#lifeTrack i').style.transform='scaleX(0)'
+ $('#lifeActions').replaceChildren()
+ const pause=lifeButton('#lifeActions','暂停',()=>{
+  a.paused=!a.paused
+  a.marker.disabled=a.paused
+  pause.textContent=a.paused?'继续飞行':'暂停'
+  pause.setAttribute('aria-pressed',String(a.paused))
+ })
+ pause.id='lifePause'
+ lifeButton('#lifeActions','直接抵达',arrive).id='lifeSkip'
+ lifeView.startFlight()
+}
+function lifeStep(id,path,ready=false){
  const role=lives[id],book=lifeBook[id],key=path.at(-1)
  const [site,form,phase,title,description,goal,actions]=role.steps[key]
  if(Array.isArray(site)){
   const [kind,index,u,dir=1]=site
   beginTrip(kind,index,dir,u);voyage.stop()
  }else warp(site)
- life={id,path,goal,turn:0,remaining:0}
+ life={id,path,goal,remaining:0,memorial:id==='human'&&!actions}
  if(voyage){
   // Stop short of the next named landmark, including when travelling out on exhalation.
   const [k,i,u,dir=1]=site,stops=anatomyStops[k]
@@ -5688,6 +6053,7 @@ function lifeStep(id,path){
  }
  document.body.classList.add('living')
  $('#lifeLayer').hidden=$('#lifePick').hidden=$('#lifeLog').hidden=false
+ $('#lifeLog').textContent='足迹'
  $('#lifeNote').hidden=$('#lifeRoster').hidden=true
  $('#lifePanel').classList.toggle('ended',!actions)
  $('#lifeLabel').textContent=role.name+'　·　'+phase
@@ -5699,36 +6065,56 @@ function lifeStep(id,path){
  $('#lifeActions').replaceChildren()
  if(actions){
   for(const [name,next] of Object.entries(actions)){
-   const b=lifeButton('#lifeActions',name,()=>lifeStep(id,[...path,next]))
-   if(Object.keys(actions).length>1&&book.found.includes(next))b.textContent+=' ✓'
+   const b=lifeButton('#lifeActions',name,()=>advanceLife(next))
+   if(Object.keys(actions).length>1&&complete(next))b.textContent+=' ✓'
+  }
+  function complete(k){
+   const choices=role.steps[k][6]
+   return choices?Object.values(choices).every(complete):book.found.includes(k)
   }
  }else{
   const forks=path.filter(k=>Object.keys(role.steps[k][6]||{}).length>1)
   const last=forks.at(-1)
-  lifeButton('#lifeActions','重选分支',()=>lifeStep(id,path.slice(0,path.indexOf(last)+1)))
+  if(last)lifeButton('#lifeActions','重选分支',()=>lifeStep(id,path.slice(0,path.indexOf(last)+1),true))
+  else lifeButton('#lifeActions','体验完整故事',()=>lifeStep(id,['start']))
   const handoff=handoffs[id+'.'+key]
   if(handoff)lifeButton('#lifeActions',handoff[0],()=>lifeStep(handoff[1],[handoff[2]]))
   else if(key==='blocked'||key==='clear')lifeButton('#lifeActions','看疾病演变',()=>openCase(cases3D[key==='blocked'?0:1]))
-  else lifeButton('#lifeActions','从头再来',()=>lifeStep(id,['start']))
+  else if(last)lifeButton('#lifeActions','从头再来',()=>lifeStep(id,['start']))
   lifeButton('#lifeActions','换个角色',()=>chooseLife(id))
  }
- book.path=path
- try{localStorage.setItem('bodyLives.v1',JSON.stringify(lifeBook))}catch{}
- lifeView.set(form,goal,['old','early','healed','clear','quiet','aged'].includes(key))
- if(fresh)flash()
+ book.path=path;book.ready=ready
+ saveLives()
+ lifeView.set(form,ready?null:goal,['old','early','healed','clear','quiet','aged'].includes(key),key)
+ if(fresh&&!life.memorial)flash()
 }
 function lifeLog(){
  const {id,path}=life,role=lives[id],book=lifeBook[id]
- const titles=book.found.map(k=>role.steps[k][3])
- show('我的足迹',role.name+' · '+titles.length+' / 3 个结局',
-  '<p>点选走过的一幕，可以从那里重新选择。</p><div id="lifeTrail"></div><p>'+(titles.length?'已解锁「'+titles.join('」「')+'」':'还没有解锁结局')+
-  '</p><small>场景展示可能的经历，时间、大小和路线经过简化，糖分子仅示意部分骨架。人的一生为虚构故事。<a href="'+role.source+'" target="_blank" rel="noopener">科普资料 ↗</a></small>',
-  [['继续扮演'],['在这里自由探索',()=>{exitLife();lastLabel='';voyage?.stop()}]])
- path.forEach((k,i)=>lifeButton('#lifeTrail',role.steps[k][3],()=>{panel.close();lifeStep(id,path.slice(0,i+1))}))
+ // Show one possible route per ending, even for stories with converging branches.
+ const routes=new Map()
+ function trace(k,choices){
+  const actions=role.steps[k][6]
+  if(!actions){
+   if(!routes.has(k))routes.set(k,choices.join(' → '))
+   return
+  }
+  for(const [name,next] of Object.entries(actions))trace(next,Object.keys(actions).length>1?[...choices,name]:choices)
+ }
+ trace('start',[])
+ let endings=''
+ for(const [k,hint] of routes){
+  const done=book.found.includes(k),step=role.steps[k]
+  endings+='<details><summary>'+(done?'✦　'+step[3]:'◇　未解锁 · 查看提示')+'</summary><small>'+hint+'</small>'+(done?'<p>'+step[4]+'</p>':'')+'</details>'
+ }
+ show(path?'我的足迹':'结局图鉴',role.name+' · '+book.found.length+' / 3 个结局',
+  (path?'<p>点选走过的一幕，可以从那里重新选择。</p><div id="lifeTrail"></div>':'')+
+  '<div id="lifeEnds">'+endings+'</div>'+(book.best?'<p>单段飞行最佳成绩　'+book.best+' / 3 枚金环</p>':'')+
+  '<small>金环是游戏路标。时间、大小与路线经过简化，分子模型仅示意结构。人的一生为虚构故事。<a href="'+role.source+'" target="_blank" rel="noopener">科普资料 ↗</a></small>',
+  path?[['继续扮演'],[life.memorial?'探索心脏':'在这里自由探索',()=>{exitLife();lastLabel='';voyage?.stop()}]]:[['返回选角']])
+ path?.forEach((k,i)=>lifeButton('#lifeTrail',role.steps[k][3],()=>{panel.close();lifeStep(id,path.slice(0,i+1),i<path.length-1||book.ready)}))
 }
 function lifeFrame(dt,time){
- if(life.id==='human'&&$('#lifePanel').classList.contains('ended'))time=0
- if(!life.picking){
+ if(!life.picking&&!life.memorial){
   if(voyage)voyage.tick(dt,time)
   else{
    const pos=rooms[region].pos,a=.26*Math.sin(time*.19)
@@ -5738,7 +6124,17 @@ function lifeFrame(dt,time){
    renderer.render(scene,camera)
   }
  }
- lifeView.draw(dt,time)
+ const a=life.flight
+ if(a){
+  if(!a.left)return a.arrive()
+  const here=$('#here').textContent
+  if(a.here!==here){
+   a.here=here
+   $('#lifeTitle').textContent=here===a.dest?'即将抵达 · '+here:here+' → '+a.dest
+  }
+  $('#lifeTrack i').style.transform='scaleX('+(1-a.left/a.distance)+')'
+ }
+ lifeView.draw(a?.paused?0:dt,a?a.clock:time)
 }
 // The playable actor is magnified in a separate depth layer. Keep one WebGL context.
 function lifeStudio(){
@@ -5763,9 +6159,15 @@ function lifeStudio(){
  for(let i=0;i<550;i++)dust.push(6*Math.sin(17.3*i),4*Math.sin(.73*i),-3)
  orbit.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(dust,3)),new T.PointsMaterial({size:1.8,sizeAttenuation:false,color:0x85e6ff,transparent:true,opacity:.55})))
  const arena=$('#lifeArena'),avatar=new T.Group(),items=[]
+ // Keep the player legible among the other red cells, with one draw call for the trail.
+ const halo=bloom(stage,v(),1,0x36ffec,.8)
+ const trail=new T.InstancedMesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:0x9bffee}),10)
+ const tail=Array.from({length:trail.count},()=>v())
+ trail.frustumCulled=false
+ stage.add(trail)
  stage.add(avatar)
  const pos=new T.Vector2(),aim=new T.Vector2()
- let box,actor,drag,angle,started,macro,total,ordered,audio
+ let box,actor,drag,angle,started,macro,total,ordered,audio,dusk
  function enableNotes(){
   if(life.goal!=='notes'||!window.AudioContext)return
   try{
@@ -5777,10 +6179,12 @@ function lifeStudio(){
   lens.right=innerWidth;lens.top=innerHeight;lens.updateProjectionMatrix()
  }
  new ResizeObserver(resize).observe(arena)
- function model(form){
-  if(!cast.has(form)){
+ function model(form,step){
+  const human=['fetus','baby','child','adult','elder'].includes(form)
+  const key=human&&step?form+step:form
+  if(!cast.has(key)){
    let m
-   if(['fetus','baby','child','adult','elder'].includes(form))m=makeAgeActor(form)
+   if(human)m=makeAgeActor(form,step)
    else if(form==='germ'){
     m=new T.Group()
     for(const side of [-1,1]){
@@ -5788,9 +6192,9 @@ function lifeStudio(){
      cell.position.x=.42*side;m.add(cell)
     }
    }else m=makeLifeActor(form)
-   cast.set(form,m)
+   cast.set(key,m)
   }
-  return cast.get(form)
+  return cast.get(key)
  }
  function status(){
   $('#lifeActions').hidden=!!items.length
@@ -5801,18 +6205,26 @@ function lifeStudio(){
   }
  }
  const tokens=new Map()
- function set(form,goal,clearance=false){
+ function set(form,goal,clearance=false,step){
   arena.replaceChildren();avatar.clear();loot.clear();items.length=0
-  actor=model(form);avatar.add(actor)
+  total=0
+  actor=model(form,step);avatar.add(actor)
   actor.position.set(0,0,0);actor.scale.setScalar(1)
   macro=clearance?model('macro'):null
   if(macro)avatar.add(macro)
   pos.set(.5,.5);aim.copy(pos);drag=null;angle=0;started=0
   orbit.visible=!!life.picking
-  stage.background=life.picking?night:null
+  if(life.memorial){
+   if(!dusk){dusk=makeDusk();stage.add(dusk)}
+   const bounds=new T.Box3().setFromObject(actor)
+   dusk.userData.shadow.position.y=bounds.min.y
+   dusk.userData.shadow.scale.set((bounds.max.x-bounds.min.x)*2,.42,1)
+  }
+  if(dusk)dusk.visible=!!life.memorial
+  stage.background=life.picking||life.memorial?night:null
   ordered=goal==='gate'||goal==='notes'
   if(goal){
-   const marks=goal==='sperm'||goal==='red'?[[.22,.25]]:[[.2,.24],[.75,.57],[.29,.78]]
+   const marks=goal==='sperm'||goal==='red'?[[.22,.25]]:[[.2,.24],[.72,.59],[.29,.78]]
    total=marks.length
    for(const [i,[x,y]] of marks.entries()){
     const b=lifeButton('#lifeArena','',()=>{enableNotes();aim.set(x,y)})
@@ -5833,8 +6245,39 @@ function lifeStudio(){
   }
   status();resize()
  }
+ // Gold rings are navigational targets, independent of blood cells and tissue.
+ const hoops=[[.23,.33],[.72,.57],[.31,.75]]
+ function startFlight(){
+  const a=life.flight
+  pos.set(.5,.5);aim.copy(pos)
+  for(const point of tail)point.set(.5,.5,0)
+  a.marker=lifeButton('#lifeArena','',()=>aim.set(...hoops[a.index]))
+  a.marker.className='lifePickup flyRing'
+  resize()
+  steerFlight(a)
+ }
+ function steerFlight(a){
+  const part=3*(1-a.left/a.distance),i=Math.min(2,Math.floor(part))
+  const b=a.marker,[x,y]=hoops[i]
+  if(i!==a.index){
+   a.index=i;b.hidden=false
+   b.style.left=100*x+'%';b.style.top=100*y+'%'
+   b.textContent=i+1;b.setAttribute('aria-label','飞向第 '+(i+1)+' 个金环')
+   b.animate?.([{opacity:.35,scale:.78},{opacity:1,scale:1}],{duration:240})
+  }
+  if(b.hidden||a.paused)return
+  b.style.setProperty('--arc',360*(part-i)+'deg')
+  if(Math.hypot((pos.x-x)*box.width,(pos.y-y)*box.height)<30){
+   b.hidden=true;a.score++
+   const book=lifeBook[life.id]
+   if(a.score>book.best){book.best=a.score;saveLives()}
+   $('#lifeCount').textContent='金环 '+a.score+' / 3'
+   $('#lifeText').textContent=a.score===3?'三环全中！最佳成绩已记入足迹。':i===2?'已通过最后一枚金环，即将抵达。':'穿环成功！沿途跟着下一个金环移动。'
+   if(!drag)aim.set(.5,.5)
+  }
+ }
  function steer(e){
-  if(items.length)aim.set(clamp((e.clientX-box.left)/box.width,.05,.95),clamp((e.clientY-box.top)/box.height,.05,.95))
+  if(items.length||life.flight)aim.set(clamp((e.clientX-box.left)/box.width,.05,.95),clamp((e.clientY-box.top)/box.height,.05,.95))
   else angle=drag.angle+(e.clientX-drag.x)*.014
  }
  arena.onpointerdown=e=>{
@@ -5848,14 +6291,40 @@ function lifeStudio(){
  function draw(dt,t){
   const {width:w,height:h,left,top}=box
   const span=Math.min(w,h),cx=left+w/2,cy=innerHeight-top-h/2
-  const r=Math.min(life.picking?172:109,span*(life.picking?.33:items.length?.115:.27))
+  const a=life.flight
+  if(a)steerFlight(a)
+  if(a&&keys.size){
+   const down=(k,c)=>Number(keys.has('Arrow'+k)||keys.has('Key'+c))
+   aim.x=clamp(aim.x+(down('Right','D')-down('Left','A'))*dt,.07,.93)
+   aim.y=clamp(aim.y+(down('Down','S')-down('Up','W'))*dt,.07,.93)
+  }
+  const r=Math.min(life.picking?172:a?65:121,span*(life.picking?.33:a?.113:items.length?life.id==='human'?.169:.115:.27))
   started+=dt
+  if(life.memorial){
+   dusk.position.set(cx,cy,-290);dusk.scale.setScalar(r)
+  }
   orbit.position.set(cx,cy,-270);orbit.scale.setScalar(r);orbit.rotation.z=t*.08
   pos.lerp(aim,reduced?1:1-Math.exp(-dt*15))
   avatar.position.set(left+w*pos.x,innerHeight-top-h*pos.y,0)
-  avatar.rotation.y=angle+.18*Math.sin(t*.67)
+  halo.visible=trail.visible=!!a
+  if(a){
+   halo.position.copy(avatar.position);halo.position.z=-100
+   halo.scale.setScalar(5.4*r)
+   const follow=1-Math.exp(-dt*28)
+   for(let i=0;i<tail.length;i++){
+    const point=tail[i],target=tail[i-1]||pos
+    point.x+=(target.x-point.x)*follow
+    point.y+=(target.y-point.y)*follow
+    dummy.position.set(left+w*point.x,innerHeight-top-h*point.y,-95)
+    dummy.scale.setScalar(r*.12*(1-i/tail.length));dummy.updateMatrix()
+    trail.setMatrixAt(i,dummy.matrix)
+   }
+   trail.instanceMatrix.needsUpdate=true
+  }
+  avatar.rotation.y=(a?(aim.x-pos.x)*.76:angle)+.18*Math.sin(t*.67)
+  avatar.rotation.z=a?(pos.x-aim.x)*.8:0
   avatar.scale.setScalar(r*(reduced?1:.7+.3*T.MathUtils.smoothstep(started,0,.35)))
-  actor.userData.tick?.(t)
+  actor.userData.tick?.(t,total?1-items.length/total:life.goal?1:0)
   if(macro){
    // The spent cell shrinks inside the engulfing macrophage.
    const u=reduced?1:T.MathUtils.smoothstep(started,.55,3.2)
@@ -5882,15 +6351,18 @@ function lifeStudio(){
     }
     b.remove();if(token)loot.remove(token)
     items.splice(i,1);status()
-    if(!items.length){aim.set(.5,.5);started=0;flash()}
+    if(!items.length){
+     lifeBook[life.id].ready=true;saveLives()
+     aim.set(.5,.5);started=0;flash()
+    }
     break
    }
   }
-  if(!life.picking){renderer.autoClear=false;renderer.clearDepth()}
+  if(!stage.background){renderer.autoClear=false;renderer.clearDepth()}
   renderer.render(stage,lens)
   renderer.autoClear=true
  }
- return {set,draw}
+ return {set,draw,startFlight,position:pos}
 }
 
 const $=selector=>document.querySelector(selector)
@@ -6077,6 +6549,9 @@ addEventListener('keydown',e=>{
   return
  }
  if(life){
+  if(life.flight&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)){
+   e.preventDefault();keys.add(e.code)
+  }
   if(e.code==='Escape')life.picking?$('#lifeExit').click():$('#lifePick').click()
   if(!e.repeat&&e.code==='KeyM'&&!life.picking)openMap()
   return

@@ -444,6 +444,9 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 .lifePickup:after{content:"";position:absolute;width:62px;height:62px;border-radius:50%;border:1px dashed #ffebb272;pointer-events:none}
 .lifePickup:not(:empty){background:#123644ed!important;font-weight:bold;color:var(--gold)}
 .lifePickup:disabled{opacity:.55;box-shadow:none;border-color:var(--line);color:#dae7f9}
+.lifePickup.flyRing{background:radial-gradient(#342418e8 56%,transparent 58%),conic-gradient(#ffa63e30 var(--arc),#ffe59d 0)!important;color:#fff7d6;font:700 19px var(--mono);box-shadow:0 0 15px 4px #ffad5075}
+#lifeTrack{margin-top:9px;background:#344153;height:4px;border-radius:4px}
+#lifeTrack i{display:block;height:100%;background:var(--a);box-shadow:0 0 10px #69eede;transform-origin:left}
 #lifePanel{width:min(100%,520px);border-radius:22px;background:linear-gradient(120deg,#0d2033fa,#081426f2);border:1px solid #aae0ea44;box-shadow:0 12px 35px #030b1c55;padding:18px 20px}
 #lifeLine,#lifeActions{display:flex;align-items:center;gap:8px}
 #lifeLine{color:var(--a);font-size:13px;font-weight:650;letter-spacing:.06em}
@@ -467,6 +470,11 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 #lifeNote{margin-top:10px;color:#93adc5;font-size:12px;text-align:center}
 #lifeTrail{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
 #lifeTrail button{font-size:13px;height:36px;padding:0 9px}
+#lifeEnds{margin-bottom:15px}
+#lifeEnds details{border-top:1px solid var(--line);padding-bottom:4px}
+#lifeEnds summary{cursor:pointer;color:var(--gold);padding:12px 0;font-size:15px}
+#lifeEnds small{color:var(--a);padding-bottom:6px}
+#lifeEnds p{margin-bottom:10px}
 @media(max-width:520px),(max-height:600px){
  #lifeTop button{font-size:13px;height:36px;padding:0 11px}
  #lifePanel{padding:13px;border-radius:17px}
@@ -493,6 +501,16 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  .choosing #lifeTitle{font-size:21px}
  .choosing #lifeText{font-size:13px}
  #lifeNote{font-size:11px;margin-top:6px}
+ #lifeTrack{grid-column:1/-1;margin-top:2px}
+ #lifeRoster button{height:37px}
+ #lifeRoster,#lifeActions{margin-top:7px}
+ .choosing #lifeNote{display:none}
+}
+@media(orientation:landscape) and (max-height:355px){
+ .choosing #lifePanel{padding:7px 10px}
+ .choosing #lifeTitle{font-size:17px;margin:2px 0}
+ .choosing #lifeText{font-size:12px;min-height:0}
+ #lifeRoster button{height:34px;gap:2px}
 }
 </style>
 </head>
@@ -506,7 +524,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=42bb73499551" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=e782f4f30e89" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -598,8 +616,9 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
    <h2 id="lifeTitle" aria-live="polite"></h2><p id="lifeText"></p>
    <div id="lifeRoster" aria-label="选择角色"></div>
    <div id="lifeMission" role="status"></div>
+   <div id="lifeTrack" hidden><i></i></div>
    <div id="lifeActions"></div>
-   <p id="lifeNote">形态、时间与距离为示意，场景间会跳过部分路程。</p>
+   <p id="lifeNote">拖动可旋转角色。形态、路线与时间为示意。</p>
   </div>
  </div>
 </section>
