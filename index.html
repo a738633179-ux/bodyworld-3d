@@ -60,6 +60,8 @@ kbd{display:inline-grid;place-items:center;padding:0 5px;min-width:21px;height:2
 #message{position:fixed;left:50%;transform:translateX(-50%);top:14%;max-width:90vw;white-space:nowrap;text-align:center;color:#ccfff7;padding:10px 20px;border-radius:32px;background:#081627ed;font-size:15px;pointer-events:none}
 #center{position:fixed;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);background:white;border-radius:50%;pointer-events:none;box-shadow:0 0 6px #001015,0 0 0 4px #04152c45}
 #loading,dialog{font-weight:500}
+dialog:not([open]){display:none}
+dialog.legacy{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;overflow:auto;max-height:92vh;margin:0;box-shadow:0 0 0 150vmax #030918ac}
 dialog{background:linear-gradient(140deg,#112538fa,#091424fd 65%);padding:28px 32px;color:inherit;border:1px solid #86efef45;width:min(92vw,460px);border-radius:23px;max-height:92dvh;box-shadow:0 22px 100px #0009;touch-action:pan-y;scrollbar-width:thin;overscroll-behavior:contain}
 dialog::backdrop{background:#030918ac;backdrop-filter:blur(10px)}
 dialog[open]{animation:appear .2s ease-out}
@@ -524,44 +526,55 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=e782f4f30e89" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button></div>
+<div id="loading" data-game="game.js?v=ff017f711251" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
  const status=layer.querySelector('span'),button=layer.querySelector('button')
- let slow
- function retry(message,action=()=>location.reload()){
+ const separate=file&&!layer.hasAttribute('data-inline')
+ let failed=false
+ function direct(){
+  failed=true // WebKit may fire script.onerror when navigation cancels the pending download.
+  location.replace('play.html?'+file.split('?')[1]+location.hash)
+ }
+ function retry(message,action=()=>location.reload(),label='重新加载'){
   clearTimeout(slow)
   layer.hidden=false
   status.textContent=message
   button.onclick=action
+  button.textContent=label
   button.hidden=false
  }
+ const slow=setTimeout(()=>{
+  if(layer.hidden)return
+  if(separate)retry('下载较慢，可以等候或切换到单文件版。',direct,'打开单文件版')
+  else retry('游戏还没加载完成。可以继续等候或重新加载。')
+ },8000)
  function download(){
   status.textContent='正在下载游戏…'
-  button.hidden=true
   const script=document.createElement('script')
   script.src=file
-  script.onerror=()=>{
-   script.remove()
-   retry('下载中断，请检查网络后重试。',download)
+  // A failed request and an empty HTTP 200 both need a fresh document.
+  script.onload=script.onerror=()=>{
+   clearTimeout(slow)
+   if(layer.hidden||failed)return
+   retry('正在切换到单文件版…',direct,'重新打开')
+   direct()
   }
-  slow=setTimeout(()=>{
-   if(!layer.hidden)retry('下载较慢，可等待或换网络重试。')
-  },10000)
-  script.onload=()=>clearTimeout(slow)
   document.body.appendChild(script)
  }
- if(file)window.addEventListener('load',download,{once:true})
+ if(separate)document.addEventListener('DOMContentLoaded',download,{once:true})
+ else if(file)status.textContent='正在打开单文件版…'
  document.addEventListener('webglcontextlost',e=>{
-  if(e.target.id==='view')retry('3D 画面已暂停，正在尝试恢复。')
+  if(e.target.id==='view'){failed=true;retry('3D 画面已暂停，正在尝试恢复。')}
  },true)
  document.addEventListener('webglcontextrestored',e=>{
-  if(e.target.id==='view')layer.hidden=true
+  if(e.target.id==='view'){failed=false;layer.hidden=true}
  },true)
  window.addEventListener('error',e=>{
-  if(e.filename&&e.filename!==location.href&&(!file||e.filename!==new URL(file,document.baseURI).href))return
-  retry(/WebGL/i.test(e.message)?'无法启动 3D 画面，请用 Safari 或 Chrome 打开。':'游戏加载中断，请重新加载。')
+  if(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]&&(!file||e.filename!==new URL(file,document.baseURI).href))return
+  failed=true
+  retry(/WebGL/i.test(e.message)?'浏览器无法启动 3D。请点右上角菜单，选择在 Safari 或 Chrome 中打开。':'游戏启动中断，请重新加载或用系统浏览器打开。')
  })
 }
 </script>
