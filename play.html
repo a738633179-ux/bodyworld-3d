@@ -15,7 +15,7 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 [hidden]{display:none!important}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 b,strong,h1,h2,p,h3{margin:0}
-#view,#shade,#loading,#sweep{position:fixed;inset:0;width:100%;height:100%}
+#view,#shade,#loading,#sweep{position:fixed;top:0;left:0;width:100%;height:100%}
 #view{touch-action:none;cursor:grab;outline:0}
 #view:active{cursor:grabbing}
 #shade,#sweep{pointer-events:none}
@@ -25,7 +25,9 @@ b,strong,h1,h2,p,h3{margin:0}
 #loading strong{color:#f2fbff;font-size:24px}
 #loading span{text-wrap:balance;max-width:24em;letter-spacing:.04em}
 #loading button{color:#f2fbff;letter-spacing:0}
+#loading a{color:#04263a;background:var(--a);padding:12px 22px;border-radius:12px;font-weight:700;letter-spacing:0;text-decoration:none}
 #loading svg{width:64px;height:64px;animation:pulse 1.4s infinite alternate}
+@media(max-height:420px){#loading{padding:8px;gap:9px}#loading svg{display:none}}
 @keyframes pulse{to{opacity:.3}}
 header{position:fixed;left:var(--g);right:var(--g);top:max(22px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 header nav,header button{pointer-events:auto}
@@ -435,6 +437,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 .living #miniMap{z-index:2}
 .living #shade{background:linear-gradient(#030c1bbb,transparent 30%,#030e1a55 54%,#030c1be6)}
 #lifeLayer{position:fixed;inset:max(12px,env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left));display:flex;flex-direction:column}
+@supports not (inset:0){#lifeLayer{top:12px;right:12px;bottom:14px;left:12px}}
 #lifeTop{display:flex;align-items:center;gap:7px}
 #lifeTop button{font-size:14px;background:#071629c9;padding:0 13px;height:40px;border-radius:24px}
 #lifeTop #lifeExit{margin-right:auto}
@@ -526,12 +529,17 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-inline data-game="game.js?v=ff017f711251" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-inline data-game="game.js?v=2d32a75e23b6" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
  const status=layer.querySelector('span'),button=layer.querySelector('button')
  const separate=file&&!layer.hasAttribute('data-inline')
+ const link=layer.querySelector('a'),light=layer.hasAttribute('data-lite')
+ if(file&&!light){
+  link.href='lite.html?'+file.split('?')[1]+(location.hash.startsWith('#life/')?location.hash:'#life')
+  link.onclick=()=>{failed=true}
+ }
  let failed=false
  function direct(){
   failed=true // WebKit may fire script.onerror when navigation cancels the pending download.
@@ -541,6 +549,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   clearTimeout(slow)
   layer.hidden=false
   status.textContent=message
+  link.hidden=!file||light
   button.onclick=action
   button.textContent=label
   button.hidden=false
@@ -564,7 +573,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   document.body.appendChild(script)
  }
  if(separate)document.addEventListener('DOMContentLoaded',download,{once:true})
- else if(file)status.textContent='正在打开单文件版…'
+ else if(file)status.textContent=light?'正在打开轻量版…':'正在打开单文件版…'
  document.addEventListener('webglcontextlost',e=>{
   if(e.target.id==='view'){failed=true;retry('3D 画面已暂停，正在尝试恢复。')}
  },true)
@@ -572,9 +581,14 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   if(e.target.id==='view'){failed=false;layer.hidden=true}
  },true)
  window.addEventListener('error',e=>{
+  if(layer.hidden||failed)return
   if(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]&&(!file||e.filename!==new URL(file,document.baseURI).href))return
+  if(separate&&e.error instanceof SyntaxError)return direct()
   failed=true
-  retry(/WebGL/i.test(e.message)?'浏览器无法启动 3D。请点右上角菜单，选择在 Safari 或 Chrome 中打开。':'游戏启动中断，请重新加载或用系统浏览器打开。')
+  if(file&&!light&&/WebGL/i.test(e.message)){
+   retry('3D 暂时不可用。轻量版可继续玩 12 个角色。',()=>location.reload(),'重试 3D')
+   if(!location.search.includes('try3d'))location.replace(link.href)
+  }else retry('游戏启动中断，请重新加载。')
  })
 }
 </script>
@@ -707,11 +721,89 @@ if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{configurable:
  const n=Math.trunc(i)||0
  return this[n<0?this.length+n:n]
 }})
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){
+ this.textContent=''
+ this.append(...nodes)
+}
+const lite=document.querySelector('#loading').hasAttribute('data-lite')
+const $=selector=>document.querySelector(selector)
+const atlas=$('#atlas'),panel=$('#panel'),keys=new Set()
+for(const dialog of [atlas,panel])if(!dialog.showModal){
+ dialog.classList.add('legacy')
+ dialog.showModal=()=>{dialog.open=true;dialog.setAttribute('open','');dialog.querySelector('.close').focus()}
+ dialog.close=()=>{if(dialog.open){dialog.open=false;dialog.removeAttribute('open');dialog.onclose?.()}}
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const touch=matchMedia('(pointer: coarse)').matches
+let toastTimer,region=0
+function say(text){
+ const el=$('#message');el.textContent=text;el.hidden=false
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2400)
+}
+function flash(){
+ if(reduced)return
+ $('#sweep').animate?.([{opacity:0},{opacity:.57,offset:.24},{opacity:0}],{duration:700})
+}
+function show(title,category,content,buttons){
+ release()
+ $('#body').innerHTML='<div class="readout">'+category+'</div><h2>'+title+'</h2>'+content+'<div class="line"></div>'
+ for(const [text,run] of buttons){
+  const el=document.createElement('button')
+  el.textContent=text;el.onclick=()=>{panel.close();run?.()}
+  if(!$('#body .line').children.length)el.className='primary'
+  $('#body .line').append(el)
+ }
+ panel.showModal()
+}
+async function shareLink(hash,title,notice){
+ const url=location.origin+location.pathname+'?'+$('#loading').dataset.game.split('?')[1]+hash
+ if(navigator.share)try{
+  await navigator.share({title:'人体世界 3D · '+title,url})
+  return
+ }catch(e){if(e.name==='AbortError')return}
+ try{
+  await navigator.clipboard.writeText(url)
+  say(notice)
+ }catch{
+  show('分享链接','人体世界 3D','<p>长按下方链接复制，发给朋友即可打开。</p><input id="caseUrl" readonly aria-label="游戏链接">',[['返回']])
+  const input=$('#caseUrl')
+  input.value=url;input.select()
+ }
+}
+document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
+$('#lifePick').onclick=()=>chooseLife(life.id)
+$('#lifeLog').onclick=lifeLog
+$('#lifeShare').hidden=!$('#loading').dataset.game||!/^https?:$/.test(location.protocol)
+$('#lifeShare').onclick=()=>shareLink('#life/'+life.id,'生命历程 · '+lives[life.id].name,'角色入口已复制')
+
 const T = THREE
 const v = (x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 const clamp = T.MathUtils.clamp
 let seed=33889
 function rand(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
+function mergeGeometries(geos){
+ const out=new T.BufferGeometry()
+ for(const [name,attr] of Object.entries(geos[0].attributes)){
+  const length=geos.reduce((s,g)=>s+g.attributes[name].array.length,0)
+  const data=new attr.array.constructor(length)
+  let i=0
+  for(const g of geos){const a=g.attributes[name].array;data.set(a,i);i+=a.length}
+  out.setAttribute(name,new T.BufferAttribute(data,attr.itemSize,attr.normalized))
+ }
+ if(geos[0].index){
+  const Index=out.attributes.position.count>65535?Uint32Array:Uint16Array
+  const indices=new Index(geos.reduce((n,g)=>n+g.index.count,0))
+  let start=0,at=0
+  for(const g of geos){
+   const data=g.index.array
+   for(let i=0;i<data.length;i++)indices[at++]=data[i]+start
+   start+=g.attributes.position.count
+  }
+  out.setIndex(new T.BufferAttribute(indices,1))
+ }
+ return out
+}
+
 const rooms=[
  ['heart','心脏','循环系统',0,0,0,0xfa4658,0x390d24,'心脏收缩时，血液被推向肺和全身。舒张时，心腔重新充盈。','绕到心脏背面，找一找贴着心肌分叉的冠状血管。'],
  ['alveoli','肺泡','呼吸系统',-142,98,-64,0xff7392,0x251737,'肺泡像一串串小气囊，周围布满毛细血管。氧气进入血液，二氧化碳沿相反方向进入肺泡。','飞近气囊之间的空隙，观察包绕肺泡的血管。'],
@@ -738,28 +830,861 @@ const rooms=[
  ['thyroid','甲状腺','内分泌系统',145,214,111,0xe6864d,0x38192a,'甲状腺位于颈部气管的前方和两侧。甲状腺激素参与调节代谢，甲状旁腺则参与血钙调节。','转到双叶背面寻找甲状旁腺，注意两叶之间的峡部。'],
  ['lymph','淋巴结','淋巴与免疫',300,0,-50,0x46c895,0x042b32,'淋巴液由输入淋巴管进入淋巴结。免疫细胞在这里识别抗原，淋巴液再经输出淋巴管离开。','观察切面外侧的皮质滤泡和淋巴结门处的血管。'],
  ['cell','细胞内部','细胞生物学',-298,-367,6,0x5178e5,0x100e34,'细胞膜围成细胞的边界。细胞核储存遗传信息，线粒体参与供能，内质网和高尔基体参与蛋白质的加工和运输。','穿过细胞膜，寻找细胞核、线粒体、内质网和高尔基体。']
-].map(([kind,name,system,x,y,z,tint,fog,info,tip],i)=>({i,kind,name,system,pos:v(x,y,z),tint:new T.Color(tint),fog:new T.Color(fog),info,tip}))
-function mergeGeometries(geos){
- const out=new T.BufferGeometry()
- for(const [name,attr] of Object.entries(geos[0].attributes)){
-  const length=geos.reduce((s,g)=>s+g.attributes[name].array.length,0)
-  const data=new attr.array.constructor(length)
-  let i=0
-  for(const g of geos){const a=g.attributes[name].array;data.set(a,i);i+=a.length}
-  out.setAttribute(name,new T.BufferAttribute(data,attr.itemSize,attr.normalized))
+].map(([kind,name,system,x,y,z,tint,fog,info,tip],i)=>lite?{kind,name}:({i,kind,name,system,pos:v(x,y,z),tint:new T.Color(tint),fog:new T.Color(fog),info,tip}))
+const passages=[
+ {title:'血液循环',section:['下腔静脉','右心房','三尖瓣','右心室','肺动脉瓣','肺动脉','肺毛细血管','肺静脉','左心房','二尖瓣','左心室','主动脉瓣','主动脉','体循环动脉','组织毛细血管','体循环静脉'],
+  sizes:[145,90,32,120,32,162,115,136,90,32,120,32,145,168,120,145],radii:[16,26,13,29,13,17,8,15,25,13,32,13,19,15,8,15],
+  tips:['来自下半身的静脉血流向右心房。','上、下腔静脉将低氧血送进右心房。','血液通过三尖瓣进入右心室。','右心室收缩，血液流向肺动脉瓣。','肺动脉瓣打开时，血液从右心室流向肺动脉。','肺动脉把低氧血送到肺部。','氧气进入血液，二氧化碳进入肺泡。','肺静脉把富氧血带回左心房。','肺静脉的血液汇入左心房。','血液通过二尖瓣从左心房进入左心室。','左心室收缩，把富氧血泵入主动脉。','血液通过打开的主动脉瓣流入主动脉。','血液沿主动脉和各级分支输送到全身。','这次沿通往下半身的动脉前进。','氧进入组织，二氧化碳进入血液。','血液在静脉中汇集，向下腔静脉流去。'],
+  link:[0,0,0,0,0,17,1,17,0,0,0,0,0,3,3,0]},
+ {title:'消化道',section:['口腔','食管','胃腔','十二指肠','小肠','结肠','直肠'],sizes:[80,130,148,135,442,675,100],radii:[22,12,34,14,16,21,15],
+  tips:['舌头把咀嚼后的食团送向咽部。','食管通过蠕动将食团送入胃。','食物和胃液在这里混合，沿胃皱襞前往幽门。','胰液和胆汁在这里参与消化。','绒毛增大吸收面积。小肠末端连接盲肠。','结肠吸收水和电解质，内容物逐渐成形。','直肠暂存粪便，排便时经肛管排出。'],link:[13,14,14,16,6,15,15]},
+ {title:'呼吸道',section:['鼻腔','咽','喉','气管','支气管','细支气管','肺泡囊'],sizes:[90,55,55,160,100,105,100],radii:[18,16,15,16,14,11,25],
+  tips:['空气经过鼻腔时被加温、湿润和过滤。','空气经咽流向喉。','声带之间的空间叫声门裂，呼吸时气流从这里通过。','软骨环支撑气管。纤毛把黏液推向咽部。','沿一侧支气管飞入肺叶。','细支气管继续分支，向肺泡输送气体。','肺泡与毛细血管交换氧和二氧化碳。'],link:[13,13,17,17,17,17,1]},
+ {title:'泌尿道',section:['肾盏','肾盂','输尿管','膀胱','尿道'],sizes:[65,75,195,155,95],radii:[14,22,11,39,13],
+  tips:['尿液从肾乳头流入肾盏。','肾盏汇集到肾盂。','输尿管壁的蠕动推动尿液进入膀胱。','膀胱储存尿液，排尿时膀胱壁收缩。','排尿时尿液从膀胱经尿道排出体外。'],link:[5,19,19,19,19]}
+]
+// Branches share the same passage engine. "from" and "into" are positions on the parent route.
+passages.push(
+ {title:'肾脏血流',section:['肾动脉','入球小动脉','肾小球毛细血管','出球小动脉','管周毛细血管','肾静脉'],
+  sizes:[105,78,115,76,102,106],radii:[16,12,11,10,11,17],link:[19,5,5,5,5,19],
+  from:[0,12,.82],into:[0,0,.36],exchange:4,
+  tips:['腹主动脉分出肾动脉，向肾脏送血。','肾内动脉逐级分支，血液经入球小动脉流入肾小球。','青色小点表示水等小分子滤入肾小囊，血细胞仍在血管内。','血液经过出球小动脉继续流动。','部分水和溶质从肾小管重吸收，回到周围的毛细血管。','静脉血逐级汇集，经肾静脉回到下腔静脉。']},
+ {title:'肠肝血流',section:['肠系膜上动脉','小肠毛细血管','肠系膜上静脉','肝门静脉','肝血窦','中央静脉','肝静脉'],
+  sizes:[99,108,82,86,119,76,86],radii:[15,10,13,17,13,11,16],link:[6,6,6,4,4,4,4],
+  from:[0,12,.58],into:[0,0,.69],exchange:1,
+  tips:['腹主动脉分出的肠系膜上动脉供应大部分小肠。','许多水溶性营养物质穿过绒毛上皮进入血液。','血液汇入肠系膜上静脉，它通常与脾静脉汇合形成门静脉。','门静脉血经肝内分支进入肝血窦。','这里还有肝动脉供血。肝细胞与血液交换物质。','肝血窦的血液向中央静脉汇集。','血液经肝静脉进入下腔静脉。']},
+ {title:'心肌供血',section:['冠状动脉','心肌毛细血管','心大静脉','冠状窦'],
+  sizes:[128,126,92,78],radii:[16,11,13,16],link:[0,0,0,0],
+  from:[0,12,.13],into:[0,1,.59],exchange:1,
+  tips:['左右冠状动脉起自主动脉根部。这里沿左冠状动脉的一支前进。','淡蓝色小点表示氧从血液扩散到心肌。','这一部分心肌的静脉血流入心大静脉。','冠状窦将大部分心肌的静脉血送回右心房。']},
+ {title:'滤液与尿液',section:['肾小囊腔','近端小管','髓袢','远端小管','集合管'],
+  sizes:[85,116,106,90,98],radii:[22,14,10,12,16],link:[5,5,5,5,19],into:[3,0,.18],
+  tips:['滤过屏障的另一侧是肾小囊腔，滤液从这里流入近端小管。','刷状缘增大表面积。大量水和有用物质在这里被重吸收。','滤液沿降支深入肾髓质，再沿升支返回。','肾小管继续调节盐和水的平衡。','尿液经集合管和乳头管到达肾乳头，再流入肾小盏。']},
+ {title:'肝脏与胆管',section:['肝内胆管','肝总管','胆总管'],
+  sizes:[96,88,121],radii:[11,13,14],link:[4,4,16],into:[1,3,.44],
+  tips:['肝细胞产生的胆汁经毛细胆管汇入肝内胆管。','左右肝管汇成肝总管。这里沿向十二指肠排出的方向观察。','肝总管与胆囊管汇合形成胆总管。胆汁通常与胰液经共同开口排入十二指肠。']},
+ {title:'胆囊排空',section:['胆囊','胆囊管'],sizes:[104,85],radii:[23,11],link:[16,16],into:[8,2,.05],
+  tips:['胆囊储存并浓缩胆汁。这里演示进食后胆囊排空。','胆汁经胆囊管流向胆总管。储存胆汁时，胆囊管内的流向相反。']},
+ {title:'胰液通道',section:['胰腺小导管','主胰管'],sizes:[83,112],radii:[10,13],link:[16,16],into:[1,3,.44],
+  tips:['胰腺的外分泌部分产生消化液，流入细小导管。','小导管汇入主胰管。这里演示它和胆总管共同开口于十二指肠的情形。']}
+)
+function spotName([k,i,u]){
+ const stops=anatomyStops[k]
+ return stops?.[stopIndex(stops,i,u)]?.[2]??passages[k].section[i]
+}
+// Shared by the HUD, next-stop control and junction labels, including older mobile browsers.
+function stopIndex(stops,segment,u){
+ for(let i=stops.length-1;i>=0;i--){
+  const [part,start]=stops[i]
+  if(part<segment||part===segment&&start<=u)return i
  }
- if(geos[0].index){
-  const Index=out.attributes.position.count>65535?Uint32Array:Uint16Array
-  const indices=new Index(geos.reduce((n,g)=>n+g.index.count,0))
-  let start=0,at=0
-  for(const g of geos){
-   const data=g.index.array
-   for(let i=0;i<data.length;i++)indices[at++]=data[i]+start
-   start+=g.attributes.position.count
+ return -1
+}
+const anatomyStops=[
+ [
+  [0,0,'下腔静脉','下半身的静脉血沿此上行，途中接收肾静脉、肝静脉的血，回到右心房。'],
+  [1,0,'右心房','上、下腔静脉和冠状窦汇入右心房。血液接着流向三尖瓣。'],
+  [2,0,'三尖瓣','右心室舒张时，血液通过三尖瓣从右心房进入右心室。'],
+  [3,0,'右心室','右心室收缩，把低氧血经肺动脉瓣泵入肺动脉干。'],
+  [4,0,'肺动脉瓣','瓣叶顺着射血方向打开，关闭时防止血液倒流回右心室。'],
+  [5,0,'肺动脉干','肺动脉干离开右心室后，分为左、右肺动脉。'],
+  [5,.28,'肺动脉','沿其中一侧进入肺，动脉在肺内逐级分支。'],
+  [5,.78,'肺小动脉','低氧血经过更细的动脉，进入包绕肺泡的毛细血管网。'],
+  [6,0,'肺毛细血管','氧从肺泡扩散进血液，二氧化碳反向扩散进肺泡。'],
+  [7,0,'肺小静脉','经过气体交换的血液从毛细血管汇入小静脉。'],
+  [7,.3,'肺静脉','肺静脉把富氧血送回左心房。'],
+  [8,0,'左心房','来自双肺的富氧血在这里汇合，接着流向二尖瓣。'],
+  [9,0,'二尖瓣','左心室舒张时，血液从左心房通过二尖瓣流入左心室。'],
+  [10,0,'左心室','左心室的肌壁收缩，把血液经主动脉瓣泵入主动脉。'],
+  [11,0,'主动脉瓣','射血时打开，关闭时防止主动脉内的血液倒流回左心室。'],
+  [12,0,'主动脉根部','左、右冠状动脉从主动脉根部发出，向心肌供血。'],
+  [12,.17,'升主动脉','血液从主动脉根部向上流，进入主动脉弓。'],
+  [12,.27,'主动脉弓','弓上的分支通向头颈和上肢。主路向后转弯，沿胸部下降。'],
+  [12,.39,'胸降主动脉','沿胸部下行，穿过膈肌的主动脉裂孔后续为腹主动脉。'],
+  [12,.51,'腹主动脉','向下经过肠系膜上动脉和肾动脉等分支，最后分成左右髂总动脉。'],
+  [13,0,'髂总动脉','沿一侧髂总动脉下行，在髂内、髂外动脉的分叉处转向髂外动脉。'],
+  [13,.18,'髂外动脉','向下经过腹股沟韧带深面后，延续为股动脉。'],
+  [13,.37,'股动脉','这里沿供应大腿肌肉的股深动脉分支前进。'],
+  [13,.55,'股深动脉','股深动脉的分支把血液送入大腿肌肉内的小动脉。'],
+  [13,.79,'小动脉与微动脉','管径逐渐变小，血液流进肌肉中的毛细血管网。'],
+  [14,0,'组织毛细血管','血液向肌肉组织供应氧和营养物质，接收二氧化碳。'],
+  [15,0,'微静脉与小静脉','毛细血管内的血液逐级汇集，沿大腿深部静脉回流。'],
+  [15,.24,'股深静脉','大腿深部的部分静脉血经股深静脉汇入股静脉。'],
+  [15,.43,'股静脉','向上经过腹股沟韧带深面后，延续为髂外静脉。'],
+  [15,.64,'髂外静脉','髂外静脉与髂内静脉汇合，形成同侧髂总静脉。'],
+  [15,.83,'髂总静脉','左右髂总静脉汇成下腔静脉，血液沿下腔静脉回心。']
+ ],
+ [
+  [0,0,'口腔','牙齿咀嚼食物，舌把混合了唾液的食团向后推入口咽。'],
+  [1,0,'口咽','食团从口腔经过口咽，继续向下到达喉咽。'],
+  [1,.12,'喉咽','前方是喉口。吞咽时气道受到保护，食团从后方进入食管。'],
+  [1,.25,'食管','食管在气管后方下行，穿过膈肌，靠蠕动把食团送向胃。'],
+  [2,0,'贲门','食管与胃在这里相接，食团进入胃腔。'],
+  [2,.14,'胃','胃壁收缩使食物和胃液混合，形成食糜，向胃窦移动。'],
+  [2,.68,'胃窦','胃窦在胃的出口附近，收缩时帮助进一步研磨和混合食糜。'],
+  [2,.87,'幽门','幽门括约肌调节胃排空，食糜分批进入十二指肠。'],
+  [3,0,'十二指肠','小肠的第一段，沿胰头周围弯成近似 C 形。'],
+  [3,.29,'十二指肠降部','胆汁和胰液通常经十二指肠大乳头进入肠腔，参与消化。'],
+  [3,.62,'十二指肠水平部','肠管从身体右侧横向左侧，随后向上弯。'],
+  [3,.81,'十二指肠升部','沿脊柱左侧向上，到十二指肠空肠曲转入空肠。'],
+  [4,0,'空肠','空肠有丰富的环形皱襞和绒毛，许多营养物质在这里被吸收。'],
+  [4,.45,'回肠','小肠的末段继续消化和吸收，末端通常在右下腹接入大肠。'],
+  [4,.93,'回盲瓣','肠内容物从回肠进入盲肠，回盲瓣有助于限制反流。'],
+  [5,0,'盲肠','大肠起始于右下腹。阑尾连在盲肠上，主路向上进入升结肠。'],
+  [5,.105,'升结肠','沿身体右侧向上，到肝脏下方的结肠右曲转向左侧。'],
+  [5,.32,'横结肠','从身体右侧横向左侧，靠近脾脏时在结肠左曲向下转弯。'],
+  [5,.58,'降结肠','沿身体左侧向下，接入乙状结肠。'],
+  [5,.77,'乙状结肠','弯曲成近似 S 形，向盆腔内延伸并接入直肠。'],
+  [6,0,'直肠','直肠暂存粪便，排便时将内容物推向肛管。'],
+  [6,.68,'肛管','消化道末端的短管，肛门内、外括约肌参与控制排便。'],
+  [6,.86,'肛门','排便时，粪便通过肛门排出体外。']
+ ],
+ [
+  [0,0,'鼻孔','吸气时，外界空气经鼻孔进入鼻前庭，再进入鼻腔深部。'],
+  [0,.18,'鼻腔','鼻甲周围的黏膜帮助温暖和湿润空气，气流经后鼻孔进入鼻咽。'],
+  [1,0,'鼻咽','鼻腔后方的气流沿咽部向下进入口咽。'],
+  [1,.31,'口咽','口咽与口腔相通，来自鼻腔或口腔的气流都可经这里进入喉咽。'],
+  [1,.61,'喉咽','吸气时空气向前进入喉。吞咽时食团沿后方通道进入食管。'],
+  [2,0,'喉','空气从喉口进入喉腔，继续向下通过声门。'],
+  [2,.57,'声门裂','两侧声带之间的开口，呼吸时空气由此通过。'],
+  [3,0,'气管','气管由 C 形软骨环支撑，在食管前方通往胸腔。'],
+  [3,.86,'气管分叉','气管在这里分成左、右主支气管。沿其中一侧进入肺。'],
+  [4,0,'主支气管','左右主支气管分别通往左右肺，再分出供应各肺叶的支气管。'],
+  [4,.32,'叶支气管','右肺通常有三条叶支气管，左肺有两条。每条再分出段支气管。'],
+  [4,.62,'段支气管','段支气管通向各肺段，继续分支成更细的小支气管和细支气管。'],
+  [5,0,'细支气管','细支气管管壁不再有软骨，空气沿细小的分支继续前进。'],
+  [5,.39,'终末细支气管','这里是单纯传导空气的最后一级，接下来进入呼吸性细支气管。'],
+  [5,.66,'呼吸性细支气管','管壁上已经出现肺泡，可以交换气体。前方通向肺泡管。'],
+  [6,0,'肺泡管','管壁布满肺泡开口，末端通向肺泡囊。'],
+  [6,.28,'肺泡囊','多个肺泡共同开口于一个空间，像一簇小气囊。'],
+  [6,.5,'肺泡','氧穿过薄薄的气血屏障进入血液，二氧化碳从血液进入肺泡。']
+ ],
+ [
+  [0,0,'小肾盏','尿液经肾乳头上的乳头管开口流入小肾盏。'],
+  [0,.54,'大肾盏','几个小肾盏汇成大肾盏，尿液继续流向肾盂。'],
+  [1,0,'肾盂','大肾盏汇入漏斗形的肾盂，肾盂下方逐渐收窄并接入输尿管。'],
+  [2,0,'输尿管','输尿管向下通入盆腔，管壁蠕动把尿液推向膀胱。'],
+  [2,.85,'输尿管膀胱连接处','输尿管末段斜穿膀胱壁，有助于防止尿液反流。'],
+  [3,0,'膀胱','左右输尿管分别开口于膀胱，尿液在这里暂时储存。'],
+  [3,.76,'膀胱颈','排尿时，尿液通过膀胱颈处的尿道内口进入尿道。'],
+  [4,0,'尿道','排尿时，尿液从膀胱沿尿道流向尿道外口。'],
+  [4,.81,'尿道外口','尿液经尿道外口排出体外。']
+ ]
+]
+// Landmarks in a front view (+x subject's left, +y down, +z anterior).
+// Magnify bends so the camera can pass. X rotation keeps the view stable during vertical travel.
+function bodyVector(x,down,front){
+ return v(x,-.839*down-.544*front,-.544*down+.839*front)
+}
+function lumenPath(kind,dist){
+ const routes={
+  // Approximate centre lines in body axes. Chambers and bends are enlarged for flight.
+  0:[[[ -34,188,3],[-43,107,3],[-69,20,2]],
+     [[-76,-18,19],[-73,-12,52],[-62,9,75]], [[-52,35,90]],
+     [[-43,77,98],[-18,86,115],[-1,66,119],[0,24,110]], [[-4,-9,104]],
+     [[1,-52,95],[43,-91,62],[136,-83,13]],
+     [[186,-58,-13],[196,-7,-44],[166,24,-51]],
+     [[126,19,-49],[80,9,-40],[44,-4,-21]],
+     [[44,-1,9],[65,14,36]], [[75,34,48]],
+     [[94,70,60],[88,104,68],[57,120,67],[24,93,56],[16,41,49]], [[11,10,47]],
+     [[13,-24,39],[44,-60,8],[66,-55,-69],[53,55,-111],[26,186,-82]],
+     [[33,234,-58],[83,320,-23],[107,428,3]],
+     [[122,465,7],[112,499,22],[76,506,26],[48,468,25]],
+     [[44,380,13],[32,294,14],[-14,232,8],[-34,188,3]]],
+  4:[[[0,0,0],[55,2,-7],[102,9,-29]],[[152,-24,-28],[182,-18,-17]],
+     [[209,6,6],[197,47,27],[164,47,23]],[[139,34,16],[105,55,7]],
+     [[88,83,24],[59,86,47],[45,63,61]],[[13,35,67],[-56,25,42]]],
+  5:[[[0,0,0],[4,40,42],[-9,99,67]],[[21,144,76],[9,164,119],[-35,146,109]],
+     [[-49,110,86],[-36,53,63]],[[-48,-27,48],[-82,-57,27]],
+     [[-135,-56,23],[-170,-89,15],[-148,-124,6]],[[-104,-132,-16],[-75,-150,-33]],
+     [[-51,-170,-26],[-27,-198,-15]]],
+  6:[[[0,0,0],[58,18,30],[76,88,61]],[[62,143,79],[24,150,114],[8,105,129]],
+     [[5,59,113],[14,14,89]],[[-31,-15,62],[-58,-6,-13]]],
+  7:[[[0,0,0],[37,-10,11],[69,13,37]],[[53,57,60],[16,45,78],[-27,55,67]],
+     [[-53,111,47],[-81,130,33],[-105,90,31]], [[-113,49,50],[-149,33,75]],
+     [[-182,63,57],[-210,135,19]]],
+  8:[[[0,0,0],[53,14,-6],[90,46,-8]],[[97,88,-6],[95,133,4]],[[91,187,-18],[65,243,-7]]],
+  9:[[[0,0,0],[34,-50,-24],[69,-59,-61]],[[98,-35,-92],[144,4,-117]]],
+  10:[[[0,0,0],[-36,4,18],[-84,-6,25]],[[-142,0,21],[-187,37,41]]],
+  1:[[[0,0,0],[0,0,-43],[0,5,-80]],
+     [[0,34,-106],[0,92,-110],[7,142,-102]],
+     [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
+     [[-39,247,-63],[-45,288,-86],[-6,311,-90],[29,304,-85]],
+     [[70,327,-56],[48,361,-42],[-46,369,-52],[-74,397,-54],[-37,422,-54],[57,424,-56],[63,471,-46],[6,492,-47],[-65,487,-50],[-132,475,-41]],
+     [[-147,407,-46],[-147,324,-48],[-117,286,-22],[-29,297,-1],[64,291,3],[121,271,-19],[139,311,-53],[132,422,-74],[111,482,-81],[63,509,-73],[8,526,-96]],
+     [[0,569,-113],[0,617,-91]]],
+  2:[[[0,0,0],[0,-7,-44],[0,6,-88]],[[0,30,-105],[0,59,-93]],[[0,86,-80],[0,111,-79]],
+     [[0,202,-83],[0,267,-82]],[[lung*46,302,-86],[lung*82,352,-85]],[[lung*103,397,-92],[lung*125,441,-65]],[[lung*154,485,-39],[lung*158,537,-17]]],
+  3:[[[0,0,0],[-36,34,5],[-56,49,10]],[[-90,69,8],[-97,104,6]],[[-94,202,4],[-111,294,13]],
+     [[-132,346,38],[-147,427,51]],[[-147,470,53],[-147,516,105]]]
+ }
+ if(kind===0&&lung===-1)routes[0].splice(5,3,
+  [[-12,-61,90],[-66,-89,54],[-136,-82,15]],
+  [[-184,-58,-12],[-187,-5,-48],[-155,22,-61]],
+  [[-90,20,-78],[-21,-6,-71],[31,-7,-26]])
+ const path=routes[kind],knots=[path[0][0]],ends=[0]
+ for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
+ if(kind===0)knots.pop()
+ const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>bodyVector(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
+ const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
+ curve.arcLengthDivisions=arcs.length-1
+ const samples=[]
+ for(let i=0;i<path.length;i++){
+  const a=arcs[ends[i]*scale],b=arcs[ends[i+1]*scale]
+  for(let j=0;j<dist[i+1]-dist[i];j++)samples.push(curve.getPointAt((a+(b-a)*j/(dist[i+1]-dist[i]))/arcs.at(-1)))
+ }
+ samples.push(curve.getPoint(1))
+ // Smooth abrupt curvature changes over a short distance without moving the endpoints.
+ const last=samples.length-1
+ const at=(i)=>samples[kind===0?(last+i)%last:clamp(i,0,last)]
+ const center=samples.map((p,i)=>{
+  const reach=kind===0?13:Math.min(9,i,last-i)
+  const q=p.clone().multiplyScalar(reach+1)
+  for(let j=1;j<=reach;j++)q.addScaledVector(at(i-j),reach+1-j).addScaledVector(at(i+j),reach+1-j)
+  return q.divideScalar((reach+1)**2)
+ })
+ const tangent=center.map((p,i)=>center[Math.min(i+1,last)].clone().sub(center[Math.max(i-1,0)]).normalize())
+ if(kind===0)tangent[0]=tangent[last]=center[1].clone().sub(center[last-1]).normalize()
+ // Transport the section around bends. A fresh cross with world up would flip a vertical section.
+ const axis=[],turn=new T.Quaternion()
+ for(const [i,t] of tangent.entries()){
+  if(!i||kind===2||kind===1&&i<dist[2])axis.push(v(-t.z,0,t.x).normalize())
+  else axis.push(axis[i-1].clone().applyQuaternion(turn.setFromUnitVectors(tangent[i-1],t)))
+ }
+ if(kind===0){
+  const angle=axis[last].angleTo(axis[0])*Math.sign(tangent[0].dot(v().crossVectors(axis[last],axis[0])))
+  axis.forEach((a,i)=>a.applyAxisAngle(tangent[i],angle*i/last))
+ }
+ return (s,out)=>{
+  const i=clamp(Math.floor(s),0,last-1),u=clamp(s-i,0,1)
+  out.p.lerpVectors(center[i],center[i+1],u)
+  out.t.lerpVectors(tangent[i],tangent[i+1],u).normalize()
+  out.a.lerpVectors(axis[i],axis[i+1],u).projectOnPlane(out.t).normalize()
+  out.b.crossVectors(out.a,out.t)
+  out.speed=center[i].distanceTo(center[i+1])
+ }
+}
+
+// Anterior, head to proximal thighs. Screen left is the person's right.
+// Each pair list continues from the last point of the preceding passage segment.
+const locatorTracks=[
+ [[69,178],[69,134,68,109,66,102],[66,98,69,99],[71,104],[73,109,76,104,75,99],[75,95],
+  [75,89,83,87,93,89],[99,87,103,91,102,97,96,100],[86,97,81,98],[82,102],[84,105],
+  [88,112,82,109,79,103],[79,97],[78,89,82,84,86,86,85,93,79,102,79,166],
+  [80,178,96,198,98,228],[100,237,94,241,88,234],[87,204,76,184,69,178]],
+ [[75,35],[75,41],[75,55,75,92,79,119],[83,125,91,123,96,128,95,137,87,144,77,145,70,142],
+  [65,142,63,145,64,152,70,156,80,154],
+  [90,162,88,167,65,165,58,169,60,173,90,174,92,180,63,180,58,184,84,187,80,191,64,191,55,186,48,188],
+  [47,178,47,158,50,154,72,159,90,156,100,151,103,155,103,182,100,190,91,194,82,193,76,198],
+  [73,203,75,216]],
+ [[75,29],[75,37],[75,50],[75,61],[75,82],[86,89,93,92],[99,98,97,106],[102,108,100,112]],
+ [[94,153],[90,151],[87,155],[89,169,89,184,82,198],[77,201,75,207],[75,219]],
+ [[79,147],[90,147],[98,141],[102,143,101,146,97,147],[94,150],[100,152,101,157,94,159],[89,153,69,153]],
+ [[79,144],[77,154,72,167],[60,172,66,180,78,176],[73,163,71,143],[66,136,59,133],
+  [48,134,45,129,51,125],[57,127,62,124],[68,119]],
+ [[79,97],[86,96,90,103,88,112],[83,115,77,109],[82,103,85,99,79,96],[72,96,67,100]],
+ [[98,141],[102,143,101,146],[97,146,99,149],[91,149,90,153,99,153],[102,156,98,159],[94,153]],
+ [[46,127],[58,130,67,132],[67,138],[68,145,64,148]],
+ [[56,141],[58,137,61,135],[64,135,67,138]],
+ [[97,139],[92,143,87,142],[76,145,68,145,64,148]]
+]
+// Representative sites on this anterior diagram, independent of the exhibit scene layout.
+const exhibitPins={
+ heart:[78,102],alveoli:[54,99],neuron:[70,18],muscle:[123,92],liver:[57,126],
+ kidney:[100,146],gut:[73,174],bone:[95,232],brain:[75,15],eye:[66,28],
+ ear:[92,29],skin:[137,153],mouth:[75,36],stomach:[90,133],colon:[51,167],
+ pancreas:[78,144],airway:[75,80],spleen:[105,128],urinary:[86,167],pelvis:[75,194],
+ prostate:[75,211],thyroid:[75,54],lymph:[51,67]
+}
+function drawLocator(name,kind=-1,index,u,dir=1,lung=1){
+ const label=$('#here'),canvas=$('#locator'),track=locatorTracks[kind]??[]
+ if(label.textContent!==name)label.textContent=name
+ const c=canvas.getContext('2d'),exhale=kind===2&&dir<0
+ c.save();c.setTransform(canvas.width/150,0,0,canvas.height/250,0,0)
+ c.clearRect(0,0,150,250);c.lineJoin=c.lineCap='round'
+ function silhouette(d,fill,stroke='#9dd7ff82',width=1.2){
+  const p=new Path2D(d)
+  c.fillStyle=fill;c.fill(p);c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)
+ }
+ function mark(x,y){
+  c.beginPath();c.arc(x,y,13,0,Math.PI*2)
+  c.fillStyle='#ffcb4340';c.fill();c.strokeStyle='#ffe991c9';c.lineWidth=1.6;c.stroke()
+  c.beginPath();c.arc(x,y,7,0,Math.PI*2)
+  c.strokeStyle='#091422';c.lineWidth=6;c.stroke()
+  c.fillStyle='#ffcc48';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()
+ }
+ if(!track.length&&name!=='体外'&&!exhibitPins[rooms[region].kind]){
+  // A cell and its DNA have no unique body location.
+  silhouette('M12 112C7 39 126 27 140 110C149 197 24 212 12 112Z','#164763','#84ede4',2)
+  silhouette('M47 109C48 67 109 77 108 113C106 159 45 151 47 109Z','#6976b7','#a4cfff',2)
+  c.font='bold 22px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#c5ecff'
+  c.fillText('细胞示意',75,220)
+  mark(rooms[region].kind==='dna'?76:30,110)
+  c.restore();return
+ }
+ silhouette('M75 3C57 3 52 18 57 32Q58 39 64 45L63 54Q58 58 34 65Q19 69 18 89L10 131L3 185Q8 190 15 186L30 134L38 98C40 113 45 124 42 148Q36 169 34 186Q32 198 39 247H69L75 215L81 247H111Q118 198 116 186Q114 169 108 148C105 124 110 113 112 98L120 134L135 186Q142 190 147 185L140 131L132 89Q131 69 116 65Q92 58 87 54L86 45Q92 39 93 32C98 18 93 3 75 3Z','#194260df','#9fe8ffcb',2.1)
+ c.font='bold 17px system-ui,sans-serif';c.textAlign='center'
+ c.fillStyle='#c5ecff';c.fillText('右',27,45);c.fillText('左',123,45)
+ c.strokeStyle='#b7e0ff43';c.lineWidth=1.3
+ c.stroke(new Path2D('M67 28h2M81 28h2M75 29v3M71 35q4 2 8 0M66 46q9 7 18 0M38 70Q60 64 74 73Q90 64 112 70M45 183Q65 188 75 206Q85 188 105 183'))
+ const blood=kind===0,air=kind===2,kidney=[3,4,7].includes(kind),bile=kind>=8
+ for(const side of [-1,1]){
+  c.save()
+  if(side<0){c.translate(150,0);c.scale(-1,1)}
+  const lit=(air||blood)&&lung===side
+  silhouette('M82 77Q83 62 93 68Q109 79 108 113Q108 120 100 116Q91 112 83 115Q76 106 82 77Z',lit?'#358987aa':'#2f637679')
+  c.strokeStyle=lit?'#9efef65c':'#a9ddff35'
+  c.stroke(new Path2D('M75 54V82L93 92L99 98L97 106M92 92L96 81M96 100L104 101M93 92L89 104'))
+  c.restore()
+ }
+ silhouette('M66 91Q69 84 78 89C90 90 94 102 89 116Q79 117 69 111Q60 105 66 91Z',blood||kind===6?'#bf405ab8':'#8c3c5e7d')
+ silhouette('M42 130Q42 115 65 117L84 121Q78 130 68 135L47 144Q40 145 42 130Z',bile||kind===5?'#aa673aab':'#87514a78')
+ silhouette('M79 118Q81 125 89 121C103 116 103 142 90 146Q83 149 70 143L73 140Q85 140 76 119Z',kind===1?'#cf765f99':'#92566676')
+ if(bile||kind===1||kind<0){
+  silhouette('M62 134Q61 144 54 144Q50 137 62 134Z','#9eaf47c4')
+  silhouette('M65 146Q70 140 87 141L100 137Q95 147 78 147Q65 154 65 146Z','#df945e9e')
+ }
+ for(const side of [-1,1]){
+  c.save()
+  if(side<0){c.translate(150,5);c.scale(-1,1)}
+  silhouette('M88 145C90 134 103 131 106 143Q111 162 101 165Q91 168 89 158Q96 151 88 145Z',kidney&&side>0?'#a35371c9':'#86455969')
+  c.restore()
+ }
+ c.strokeStyle=kind===1||kind===5?'#ef936e8b':'#ac879751';c.lineWidth=5
+ c.stroke(new Path2D('M48 189V158Q47 153 54 155Q76 164 99 151Q104 150 103 159V182Q101 194 91 194H82Q75 194 75 205'))
+ c.lineWidth=2.6;c.stroke(new Path2D('M58 169Q72 163 90 169L60 176L89 182L60 187'))
+ if(kidney||kind<0){
+  c.lineWidth=1;c.strokeStyle='#f6d983a1';c.stroke(new Path2D('M61 158Q60 185 68 198M88 154Q92 185 82 198'))
+  silhouette('M65 201C65 192 85 192 85 201Q84 208 75 209Q66 208 65 201Z','#dca8567a')
+ }
+ if(bile){
+  c.lineWidth=1.6;c.strokeStyle='#b2efaa91'
+  c.stroke(new Path2D('M46 127L67 132V138L68 145L64 148M56 141L61 135L67 138M97 139L68 145'))
+ }
+ const blue='#49c4ff',red='#ff7271',gold='#ffd771',mixed='#c2a1fd'
+ function tint(i){
+  if(blood)return i===6||i===14?mixed:i<6||i===15?blue:red
+  if(kind===4||kind===5||kind===6){
+   const exchange=kind===4?4:1
+   return i<exchange?red:i===exchange?mixed:blue
   }
-  out.setIndex(new T.BufferAttribute(indices,1))
+  return [null,'#ffba71',exhale?'#ffce7d':'#69ffdb',gold,null,null,null,'#91f3ff','#a7fc8c','#a7fc8c','#ffa5df'][kind]
  }
- return out
+ function arrow(x,y,a,size){
+  c.save();c.translate(x,y);c.rotate(a+(exhale?Math.PI:0));c.scale(size,size)
+  c.beginPath();c.moveTo(1,0);c.lineTo(-.85,-.78);c.lineTo(-.4,0);c.lineTo(-.85,.78);c.closePath()
+  c.lineWidth=.32;c.strokeStyle='#05192e';c.stroke();c.fillStyle='#fff';c.fill();c.restore()
+ }
+ let pin=name==='体外'?[46,32]:exhibitPins[rooms[region].kind]
+ for(let j=1;j<track.length;j++){
+  const i=j-1,pts=track[j].slice(),live=i===index
+  if(lung===-1&&air)for(let k=0;k<pts.length;k+=2)pts[k]=150-pts[k]
+  if(lung===-1&&blood&&i>=5&&i<=7)for(let k=0;k<pts.length-(i===7?2:0);k+=2)pts[k]=150-pts[k]
+  const prev=track[j-1]
+  let x=prev.at(-2),y=prev.at(-1),len=0
+  if(lung===-1&&(air||blood&&(i===6||i===7)))x=150-x
+  const edges=[]
+  c.beginPath();c.moveTo(x,y)
+  for(let k=0;k<pts.length;k+=2){
+   const dx=pts[k]-x,dy=pts[k+1]-y,d=Math.hypot(dx,dy)
+   edges.push({x,y,dx,dy,d,start:len,angle:Math.atan2(dy,dx)})
+   x+=dx;y+=dy;len+=d;c.lineTo(x,y)
+  }
+  if(journey)c.globalAlpha=i>index?.45:1
+  c.strokeStyle='#061529ae';c.lineWidth=live?4.7:3.6;c.stroke()
+  c.strokeStyle=tint(i);c.lineWidth=live?4:2.4;c.stroke()
+  function locate(t){
+   const e=edges.find(p=>p.start+p.d>=t)||edges.at(-1),v=(t-e.start)/e.d
+   return [e.x+e.dx*v,e.y+e.dy*v,e.angle]
+  }
+  const n=Math.round(len/29)
+  for(let k=0;k<n;k++)arrow(...locate(len*(k+.5)/n),2.95)
+  if(live){
+   let d=len*Math.max(0,Math.min(1,u))
+   if(kind===1&&i===1)d=u<.25?14*u/.25:14+(len-14)*(u-.25)/.75
+   pin=locate(d)
+  }
+ }
+ c.globalAlpha=1
+ mark(...pin)
+ if(journey)arrow(...pin,5)
+ c.restore()
+}
+
+// Each stop is an organ exhibit or a [passage, section, position] close-up.
+// The choices select possible events, not conscious decisions by cells or predictions.
+const lives={
+ red:{name:'红细胞',form:'red',intro:'从一小份铁开始，亲历造血、送氧和衰老。红细胞被清除后，铁还能去哪？',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4045156/',steps:{
+  start:[7,'precursor','造血原料','我还没有变成红细胞','我是红骨髓里的幼红细胞。把铁送来，我就能用它和其他原料合成血红蛋白。','iron',{'排出细胞核':'born'}],
+  born:[[0,0,.25],'red','诞生','第一次进入血流','脱核后，我从网织红细胞逐渐成熟。现在我是一枚双凹圆盘，正从下半身随静脉血回到右心。',null,{'经右心前往肺':'load'}],
+  load:[[0,6,.25],'red','携氧','肺泡就在薄壁的另一边','氧气穿过肺泡壁和毛细血管壁，和我体内的血红蛋白结合。我会经肺静脉回到左心。','oxygen',{'给腿部送氧':'leg','给心肌送氧':'heart'}],
+  leg:[[0,14,.35],'red','工作','长跑的最后一公里','我沿主动脉和腿部动脉来到肌肉旁，放出氧气。这样的往返会重复许多次。',null,{'继续循环到衰老':'old','遇到提前受损':'early'}],
+  heart:[[6,1,.25],'red','工作','给心脏自己供氧','从主动脉根部转入冠状动脉，我把氧交给心肌。有一天，我变得不再柔软。',null,{'走完约 120 天':'old','遇到提前受损':'early'}],
+  old:[18,'red','衰老','过不了脾脏的窄缝','约 120 天后，我不像年轻时那样容易变形。脾脏红髓里的巨噬细胞吞下并拆解了我。接下来跟着铁走。',null,{'再去造血':'reuse','送去储存':'store'}],
+  reuse:[7,'iron','回收','下一枚红细胞的起点','这枚红细胞的一生结束了。回收的铁搭上转铁蛋白，又被骨髓里的幼红细胞利用。'],
+  store:[4,'iron','储备','留在肝脏的铁','红细胞已经被清除。铁可以由铁蛋白储存起来，等身体以后需要时再动用。'],
+  early:[18,'red','提前退场','没走满一生','这次，我的细胞膜提前受损，很快被脾脏里的巨噬细胞清除。约 120 天是平均寿命，每一枚都可能不同。']
+ }},
+ white:{name:'中性粒细胞',form:'white',intro:'从骨髓出发，扮演一种白细胞。巡逻、追踪炎症信号，或迎战细菌。',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10050134/',steps:{
+  start:[7,'precursor','骨髓造血','长出分叶的核','我来自造血干细胞。经过多次分裂和成熟，细胞核逐渐分叶，胞质里装满了颗粒。',null,{'成熟后进入血液':'patrol'}],
+  patrol:[[0,0,.34],'white','巡逻','血液里传来信号','平时我在血管里巡逻。如果组织发出炎症信号，我可以贴近血管壁，再穿过内皮细胞之间的缝隙。',null,{'皮肤有伤口':'skin','肺里有感染':'lung','今天很平静':'quiet'}],
+  skin:[12,'white','离开血管','循着信号来到伤口','我从附近的小静脉穿出，沿化学信号爬到皮肤受损处。把细菌包进细胞里，再用颗粒中的物质分解它们。','germ',{'等待清理':'healed'}],
+  lung:[1,'white','进入肺泡','在肺里迎战细菌','我经过肺部毛细血管，从血液进入发炎的肺组织，再来到肺泡腔。周围还有许多同伴。','germ',{'炎症逐渐消退':'clear'}],
+  healed:[12,'white','伤口清理','把现场交给巨噬细胞','战斗后我进入凋亡。巨噬细胞收走我的残骸，周围组织继续修复。'],
+  clear:[1,'white','肺泡清理','最后一次交接','我完成任务后凋亡。肺泡里的巨噬细胞清除我和其他残骸，炎症逐渐消退。'],
+  quiet:[18,'white','自然更新','没有遇见敌人','这次没有感染。我衰老后在脾脏被清除，骨髓还会不断补充新的中性粒细胞。']
+ }},
+ platelet:{name:'血小板',form:'platelet',intro:'从巨核细胞分出，接到血管破损的信号。相同的聚集反应，也可能堵塞血管。',source:'https://my.clevelandclinic.org/health/body/22879-platelets',steps:{
+  start:[7,'precursor','诞生之前','一小片细胞质','骨髓里的巨核细胞伸出长长的突起。我从突起上分离出来，成了一片没有细胞核的血小板。',null,{'进入循环':'patrol'}],
+  patrol:[[0,12,.14],'platelet','巡行','血管壁还完整吗？','我穿过左心进入主动脉。完整的血管内壁让我保持静息。换一种遭遇，看我的命运如何变化。',null,{'手指擦伤':'cut','冠脉斑块破裂':'risk','平稳循环':'aged'}],
+  cut:[12,'platelet','止血','抓住破口','我在伤口附近黏住暴露的结构，伸出突起，招呼其他血小板赶来。','platelet',{'一起封住破口':'repair'}],
+  risk:[[6,0,.32],'platelet','意外激活','冠状动脉里的裂口','冠脉斑块破裂，内部物质暴露在血液中。我和伙伴开始在管腔里聚集。','platelet',{'看血栓形成':'blocked'}],
+  repair:[12,'clot','止血完成','临时的补丁','纤维蛋白网加固了血小板栓。伤口修复后，凝块逐渐被分解，我也被清除。'],
+  blocked:[[6,0,.54],'clot','血栓','堵在了不该堵的地方','我被消耗在血栓里，失去了自由流动的能力。如果血栓挡住冠脉，心肌可能缺氧。'],
+  aged:[4,'platelet','自然清除','安静的七到十天','我没有遇到伤口。衰老的血小板会被肝脏或脾脏清除，新的血小板接着巡行。']
+ }},
+ oxygen:{name:'氧气',form:'oxygen',intro:'你是一对相连的氧原子。从鼻腔到肺泡，有机会搭上红细胞，也可能原路呼出。',source:'https://www.nhlbi.nih.gov/health/lungs/breathing-benefits',steps:{
+  start:[[2,0,.25],'oxygen','吸气','一次深呼吸','我是空气中的一个氧分子。跟着这口气，我从鼻腔经过咽、喉和气管，再走进越来越细的支气管。',null,{'抵达肺泡':'air'}],
+  air:[[2,6,.59],'oxygen','交换','隔着一层薄壁','不是所有吸入的氧都会进入血液。看看这次我是在呼气时离开，还是扩散到肺毛细血管里。',null,{'穿过薄壁':'blood','留在气腔':'exhaled'}],
+  blood:[[0,6,.39],'oxygen','运输','寻找血红蛋白','我在肺毛细血管里寻找一枚红细胞，与其中的血红蛋白结合，再经肺静脉和左心进入体循环。','red',{'送往骨骼肌':'muscle','送往心肌':'heart'}],
+  muscle:[3,'water','肌肉供能','我成了水的一部分','我离开血液进入肌肉细胞。在许多线粒体反应的末端，氧接受电子并与氢离子结合成水，帮助细胞制造 ATP。'],
+  heart:[0,'water','心脏供能','陪伴一次心跳','从冠脉进入心肌后，我在线粒体中被还原成水。这个过程帮助心肌获得持续跳动所需的能量。'],
+  exhaled:[[2,0,.31,-1],'oxygen','呼气','下一口空气','我从肺泡沿支气管、气管、喉和咽回到鼻腔，随呼气离开身体。我的两个氧原子仍连在一起。']
+ }},
+ water:{name:'水分子',form:'water',intro:'两个氢原子和一个氧原子的旅程。从一口水开始，看看肾脏与皮肤怎样调节水分。',source:'https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work',steps:{
+  start:[[1,0,.18],'water','喝水','我在杯子里就已经是水','我随一口水来到了嘴里。吞咽后，我会依次经过咽、食管和胃，进入小肠。',null,{'咽下这口水':'absorb'}],
+  made:[24,'water','接力 · 代谢水','在细胞里诞生','我是氧参与细胞呼吸后生成的水分子。离开细胞后，我能与体液中的水交换，接下来跟我去哪里？',null,{'随血流去肾脏':'filter','来到汗腺':'sweat'}],
+  absorb:[[1,4,.25],'water','吸收','穿过绒毛表面','我穿过肠壁，随门静脉经过肝脏，又经过心肺循环来到全身。带我穿过标记的三个路点。','gate',{'流向肾脏':'filter','来到汗腺':'sweat'}],
+  filter:[[4,2,.33],'water','滤过','离开肾小球','我穿过滤过屏障进入肾小囊。血细胞留在血管内，我和其他小分子一起进入肾小管。',null,{'沿肾小管前进':'tubule'}],
+  tubule:[[7,1,.35],'water','重吸收','回到血里，还是继续走？','大部分滤出的水都会回到血中。跟着一个分子走，看看两种可能。',null,{'被重吸收':'back','留在管内':'urine'}],
+  urine:[[3,2,.31],'water','输送','顺着输尿管向下','我随尿液经集合管、肾盏和肾盂来到输尿管。管壁的蠕动把我送进膀胱。','gate',{'等到排尿':'out'}],
+  out:[[3,4,.83],'water','排尿','从尿道离开身体','我在膀胱里暂时停留。排尿时，膀胱收缩，我跟着尿液从尿道外口离开身体。'],
+  back:[[4,4,.28],'water','回到循环','被身体留了下来','我穿过肾小管壁，被周围的毛细血管收回。旅程暂时结束，水分子还会在体内流动。'],
+  sweat:[12,'water','散热','从皮肤表面蒸发','我从血液来到汗腺，经汗管到达皮肤表面。蒸发带走热量，水分子进入了空气。']
+ }},
+ glucose:{name:'葡萄糖',form:'glucose',intro:'从一口米饭里的淀粉出发。成为肌肉的燃料，或暂时留在肝脏。',source:'https://www.ncbi.nlm.nih.gov/books/NBK545201/',steps:{
+  start:[[1,0,.2],'starch','食物原料','藏在淀粉链里','我还是淀粉链上的一个葡萄糖单元。咀嚼时唾液淀粉酶开始拆链，食团随后经过食管和胃。',null,{'进入小肠':'sugar'}],
+  sugar:[[1,4,.22],'glucose','消化与吸收','终于独立了','胰淀粉酶和小肠表面的酶接力，释放出葡萄糖。我穿过小肠上皮进入绒毛里的毛细血管。',null,{'沿门静脉去肝脏':'liver'}],
+  liver:[[5,4,.23],'glucose','分配','一顿饭后的岔路','经过肠系膜静脉和肝门静脉，我来到肝血窦。肝细胞可以摄取我，我也可能随血液离开。','gate',{'留下来储存':'store','送往肌肉':'work'}],
+  work:[3,'glucose','肌肉活动','冲刺还是慢跑？','肌肉细胞摄取了我。多种供能方式能同时发生，选择一次要追踪的代谢去向。',null,{'追踪有氧氧化':'burn','追踪乳酸生成':'lactate'}],
+  store:[4,'glycogen','储存','加入肝糖原','我的葡萄糖单元被接入有许多分支的糖原分子。两餐之间，肝脏还可以分解糖原来维持血糖。'],
+  burn:[24,'co2','氧化','变成了二氧化碳','经过一系列反应，我的碳原子最终进入二氧化碳。细胞获得 ATP，二氧化碳由血液送往肺部呼出。'],
+  lactate:[3,'lactate','转化','碳原子还有下一站','这次糖酵解产生的丙酮酸被转成乳酸。乳酸还能被其他组织利用，或经血液回到肝脏，再转成葡萄糖。']
+ }},
+ iron:{name:'铁元素',form:'iron',intro:'扮演食物里的一份铁。跟着运输蛋白找到骨髓，或加入肝脏的储备。',source:'https://www.ncbi.nlm.nih.gov/books/NBK448204/',steps:{
+  start:[[1,3,.1],'iron','食物原料','离开食物','我是一份膳食铁。食物经过胃的消化，我来到十二指肠，面前是小肠上皮。',null,{'被肠道吸收':'transfer','没有被吸收':'exit'}],
+  transfer:[[5,3,.35],'iron','运输','搭上转铁蛋白','我从肠上皮细胞进入血浆，与转铁蛋白结合。它能把我带到需要铁的细胞。',null,{'骨髓需要铁':'marrow','肝脏储存铁':'reserve'}],
+  marrow:[7,'precursor','合成','成为血红蛋白的一部分','幼红细胞接收了我，把我装进血红素。血红素与珠蛋白组成血红蛋白。','iron',{'跟随新红细胞':'reborn'}],
+  reborn:[[0,6,.28],'red','再出发','从食物到运氧','现在我在一枚红细胞的血红蛋白里，可以与氧暂时结合。即使将来红细胞被清除，铁也可能再次被利用。'],
+  reserve:[4,'iron','储备','安顿在肝细胞','铁蛋白把我储存起来。身体需要时，我还有机会被释放，再次进入血液。'],
+  exit:[[1,6,.87],'iron','离开','随残渣走完全程','这次我留在肠腔里，随内容物经过小肠和结肠，最终随粪便离开身体。']
+ }},
+ mono:{name:'单核细胞',form:'monocyte',intro:'从血液进入组织，变成巨噬细胞。你要接手一处伤口，还是去肺泡打扫战场？',source:'https://my.clevelandclinic.org/health/body/22110-monocytes',steps:{
+  start:[7,'precursor','造血','从骨髓出发','我在骨髓里逐渐成熟，长出一个弯弯的细胞核。现在，我要作为单核细胞进入血液。',null,{'进入静脉':'patrol'}],
+  patrol:[[0,0,.31],'monocyte','巡逻','听见组织的呼救','我随着血流回心。哪里发出炎症信号，我就可能在哪里离开血管，分化成巨噬细胞。',null,{'手指划伤':'hand','肺里发炎':'lung'}],
+  hand:[12,'macro','分化','穿过血管壁','经过心肺循环，我到达伤口附近，从血管进入组织，逐渐成为巨噬细胞。现场还剩下什么？',null,{'细菌还在':'fight','炎症消退':'skin'}],
+  fight:[12,'macro','吞噬','把细菌包起来','我伸出细胞膜包住细菌，再把装着细菌的小泡和溶酶体融合，分解里面的东西。','germ',{'等待组织修复':'repair'}],
+  skin:[12,'macro','接力清理','接过中性粒细胞的工作','中性粒细胞完成任务后凋亡。我认出它们表面的信号，把残骸收进体内。','white',{'送出修复信号':'resolve'}],
+  lung:[[0,6,.36],'monocyte','抵达肺部','肺泡外的毛细血管','我经过右心，来到发炎的肺泡旁。接下来，我会穿过血管壁进入肺组织。',null,{'进入发炎的肺泡':'air'}],
+  air:[1,'macro','分化','协助肺泡里的伙伴','肺里本来就有驻守的巨噬细胞。我从血液赶来，分化后和它们一起清扫凋亡的中性粒细胞。','white',{'肺泡逐渐恢复':'breathe'}],
+  repair:[12,'macro','修复','留在新生的组织里','细菌逐渐被清除，我释放信号帮助修复。伤口愈合后，我还会在这里停留一段时间。'],
+  resolve:[12,'macro','消退','最后的清扫','残骸清理完毕，炎症逐渐平息。这次，我也进入凋亡，剩下的部分由其他吞噬细胞回收。'],
+  breathe:[1,'macro','恢复','留守肺泡','这次炎症过去后，我留在肺中，继续吞噬随呼吸进入的微小颗粒。']
+ }},
+ co2:{name:'二氧化碳',form:'co2',intro:'跟随肌肉细胞里的一颗碳原子。它可以被呼出去，也可能暂时变成碳酸氢根。',source:'https://www.ncbi.nlm.nih.gov/books/NBK532988/',steps:{
+  start:[24,'co2','生成','肌肉里的碳','细胞分解营养物质时，某些反应释放二氧化碳。我从细胞里扩散出来，进入附近的毛细血管。',null,{'跟随血液':'blood'}],
+  blood:[[0,14,.41],'co2','运输','搭哪一班车？','一部分二氧化碳直接溶在血里。更多会进入红细胞，转成碳酸氢根。有些也能与血红蛋白的蛋白质部分结合。',null,{'直接溶解':'dissolve','进入红细胞':'convert'}],
+  dissolve:[[0,6,.38],'co2','肺循环','抵达肺毛细血管','我随静脉血回到右心，经过肺动脉来到肺部。肺泡内二氧化碳分压更低，我可以向那里扩散。',null,{'扩散进肺泡':'air'}],
+  convert:[[0,15,.28],'bicarb','转化','暂时换了样子','在红细胞内，碳酸酐酶加速我和水的反应。形成的碳酸氢根移入血浆，氯离子反向进入红细胞。','gate',{'在肺部还原':'return','留在血浆中':'buffer'}],
+  return:[[0,6,.32],'co2','逆反应','重新成为二氧化碳','碳酸氢根回到红细胞，经过反应又变成二氧化碳和水。我的碳原子终于可以进入肺泡。',null,{'跟着呼气离开':'breath'}],
+  air:[[2,6,.54,-1],'co2','换气','从肺泡往外走','我穿过气血屏障来到肺泡。呼气时，沿支气管、气管和咽喉返回鼻腔。',null,{'呼出体外':'out'}],
+  breath:[[2,6,.54,-1],'co2','换气','赶上一次呼气','我已经从血液扩散到肺泡。现在跟随呼出的气流，看看空气经过哪些地方。',null,{'呼出体外':'again'}],
+  out:[[2,0,.13,-1],'co2','呼出','从肌肉到空气','这段路上，我以溶解的二氧化碳随血液来到肺部，最后随呼气从鼻孔回到空气中。'],
+  again:[[2,0,.13,-1],'co2','呼出','变回气体的那一刻','旅途中我曾以碳酸氢根的形式运输。现在，我又变成了二氧化碳，和这口气一起离开身体。'],
+  buffer:[[0,7,.45],'bicarb','保留','留在血液里的缓冲剂','经过肺部时，这颗碳原子仍留在血浆的碳酸氢根中。碳酸氢根能结合氢离子，帮助缓冲酸碱变化。']
+ }},
+ calcium:{name:'钙离子',form:'calcium',intro:'从一口牛奶开始。穿过肠壁，参与骨骼矿化，或随身体的废物离开。',source:'https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/',steps:{
+  start:[[1,0,.19],'calcium','食物','一口牛奶里的钙','我和一口牛奶一起进入口腔。吞咽后，经过食管和胃，我随食糜进入小肠。',null,{'穿过幽门':'gut'}],
+  gut:[[1,3,.16],'calcium','吸收','能不能穿过小肠？','小肠可以吸收一部分钙。活性维生素 D 有助于肠道吸收钙，仍会有一部分钙留在肠腔里。',null,{'被吸收':'plasma','留在肠腔':'stool'}],
+  plasma:[[5,1,.4],'calcium','运输','进入血液','穿过肠上皮后，我来到绒毛里的毛细血管。经过门静脉、肝脏和心肺循环，接下来跟我去哪儿？',null,{'参与造骨':'bone','随血流去肾脏':'kidney'}],
+  bone:[7,'calcium','矿化','让骨骼坚硬起来','成骨细胞制造了含胶原的骨基质。把周围的钙离子聚到一起，它们能和磷酸根等共同形成矿物晶体。','calcium',{'加入骨基质':'crystal'}],
+  kidney:[[7,0,.32],'calcium','滤过','从血液进入滤液','我以游离钙离子通过肾小球滤过屏障。多数滤出的钙会被重吸收，这次追踪留在小管内的少数。',null,{'沿肾小管前进':'duct'}],
+  duct:[[7,4,.36],'calcium','排出','来到集合管','我没有被重吸收，跟着尿液经过肾盏、肾盂和输尿管，最后在膀胱等待排尿。',null,{'排尿':'urine'}],
+  crystal:[7,'mineral','储存','骨小梁中的一枚晶体','我成了骨矿物的一部分。未来骨骼重塑时，我仍有机会回到血液。'],
+  urine:[[3,4,.83],'calcium','排出','经过肾脏的旅客','我跟随尿液经尿道排出。肠道吸收、骨骼交换和肾脏调节，共同影响血液中的钙。'],
+  stool:[[1,6,.87],'calcium','未吸收','穿过肠道的钙','这一次，我始终留在肠腔里，经过结肠和直肠，随粪便排出。']
+ }},
+ amino:{name:'甘氨酸',form:'amino',intro:'从食物蛋白里拆出一个氨基酸。是加入新的蛋白质，还是去骨髓参与合成血红素？',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8015690/',steps:{
+  start:[[1,2,.26],'protein','原料','藏在蛋白质里','我是蛋白质长链里的一个甘氨酸残基。胃酸使蛋白质展开，胃蛋白酶开始把长链剪短。',null,{'进入小肠':'absorb'}],
+  absorb:[[1,4,.22],'amino','消化','从长链里释放','胰腺和小肠的消化酶继续分解短肽。现在我是一枚游离的甘氨酸，穿过小肠上皮，进入血液。','gate',{'流入肝门静脉':'liver'}],
+  liver:[[5,3,.32],'amino','分配','来到肝脏前的岔路','肝脏可以利用我。我也可以经过肝脏，随循环到达其他组织，成为合成新物质的原料。',null,{'参与蛋白合成':'build','去骨髓':'marrow','追踪氮原子':'nitrogen'}],
+  build:[3,'amino','合成','寻找氨基酸伙伴','我进入肌肉细胞。核糖体按照信使 RNA 的指令，把各种氨基酸连接成一条新链。','amino',{'看蛋白质折叠':'protein'}],
+  marrow:[7,'precursor','造血','与铁相遇之前','在幼红细胞的线粒体里，甘氨酸和琥珀酰辅酶 A 参与合成血红素的第一步。经过多步反应，还需要铁。','iron',{'跟随新生红细胞':'heme'}],
+  nitrogen:[4,'urea','代谢','只追踪我的氮','甘氨酸分解后，氮可以经肝脏的尿素循环进入尿素。现在跟着这颗氮原子，看看它怎么离开身体。',null,{'经肾脏滤过':'filter'}],
+  filter:[[7,0,.27],'urea','滤过','肾小囊里的尿素','尿素从血液滤入肾小囊。有些尿素会被重吸收，这次我随管内液体继续前进。',null,{'随尿液前进':'waste'}],
+  protein:[3,'protein','合成','成为肌肉的一部分','新生的链折叠成蛋白质。我成为其中的一个残基，直到蛋白质更新，又可能被拆出来。'],
+  heme:[7,'red','造血','把一部分留给血红素','我的部分原子进入血红素。它和珠蛋白一起组成血红蛋白，接下来可以跟着红细胞运氧。'],
+  waste:[[7,4,.72],'urea','排泄','氮原子的归途','我的氮留在集合管里的尿素中。尿液接下来会经过肾盏、肾盂和输尿管，到达膀胱，最终经尿道排出。']
+ }},
+ human:{name:'人的一生',form:'adult',intro:'从精子与卵子相遇，到第一口呼吸、成长、老去与告别。选择你想经历的人生片段。',source:'https://medlineplus.gov/ency/article/002398.htm',steps:{
+  start:[20,'ovum','生命起点','两个细胞相遇','这次从卵子开始。卵子从卵巢排出后进入输卵管，在这里遇到一枚精子。','sperm',{'形成受精卵':'zygote'}],
+  zygote:[20,'egg','受精','从一个细胞开始','精子与卵子结合，形成受精卵。接下来，在向子宫移动的途中，我会一分为二，再分成四个细胞……',null,{'开始分裂':'grow'}],
+  grow:[20,'morula','发育','从一个细胞到许多个','我分裂成了一团细胞。接下来会形成囊胚，在子宫内膜着床。随着胚胎发育，器官逐渐形成。',null,{'在子宫中长大':'womb'}],
+  womb:[20,'fetus','胎儿期','出生之前','羊水环绕着我。现在我通过胎盘和脐带获得氧和营养，还没有用肺来呼吸空气。',null,{'迎接出生':'birth'}],
+  birth:[1,'baby','出生','第一口呼吸','出生前，我通过胎盘获得氧。出生后，随着最初几次呼吸，肺逐渐充气，开始承担气体交换。','oxygen',{'长大一点':'child'}],
+  child:[9,'child','童年','今天想学点什么？','大脑在成长。练习新技能时，神经细胞之间的连接也在改变。选择一段想带进成年生活的记忆。',null,{'学会跑步':'run','学会弹琴':'music','认识自然':'garden'}],
+  run:[3,'adult','成年','从第一步到马拉松','我和朋友一起训练。跑起来时，心跳加快，血液把更多氧送到正在工作的肌肉。老了以后，我想……','oxygen',{'和老友散步':'walk','开辟一片菜园':'seed'}],
+  music:[2,'adult','成年','我的第一场演出','跟着亮圈弹一段旋律。反复练习让手指动作和听觉配合得更好。多年后，离开舞台的我想……','notes',{'教学生弹琴':'teach','和老友散步':'walk'}],
+  garden:[6,'adult','成年','收获一个小菜园','从认识一粒种子，到给家人做一顿饭。我吃下的谷物提供淀粉，消化后释放葡萄糖。老了以后，我想……','glucose',{'留种给邻居':'seed','和老友散步':'walk'}],
+  walk:[3,'elder','老年','清晨的散步','肌肉力量随年龄改变。我慢了下来，依旧和老朋友结伴走过清晨的公园。',null,{'走到生命终点':'park'}],
+  teach:[2,'elder','老年','最后一堂钢琴课','手指不再像年轻时那样灵活。我把练了几十年的曲子，一小节一小节地教给学生。',null,{'走到生命终点':'song'}],
+  seed:[12,'elder','老年','手心里的种子','手上的皮肤薄了，掌纹更深了。春天，我把留了许多年的种子送给邻居。',null,{'走到生命终点':'spring'}],
+  park:[0,'elder','告别','公园的小路','多年后，我的心跳与呼吸永久停止，生命结束。老朋友还会沿着那条小路散步，讲起我们第一次见面的事。'],
+  song:[0,'elder','告别','还在响的琴声','多年后，我的心跳与呼吸永久停止，生命结束。学生们在一场音乐会上，再次弹起那首曲子。'],
+  spring:[0,'elder','告别','第二年的春天','多年后，我的心跳与呼吸永久停止，生命结束。邻居把种子播进土里，第二年春天又长出了新芽。']
+ }}
+}
+
+let life=null,lifeView
+const lifeBook={}
+const lifeGoals={iron:'收集铁',oxygen:'收集氧气',red:'靠近红细胞',platelet:'聚集血小板',germ:'吞噬细菌',glucose:'收集葡萄糖',sperm:'与精子相遇',gate:'沿路点前进',notes:'按顺序弹奏',white:'清除凋亡细胞',amino:'收集氨基酸',calcium:'收集钙离子'}
+const handoffs={
+ 'iron.reborn':['接力红细胞','red','load'],
+ 'amino.heme':['接力红细胞','red','born'],
+ 'glucose.burn':['接力二氧化碳','co2','blood'],
+ 'white.healed':['接力巨噬细胞','mono','skin'],
+ 'oxygen.muscle':['接力水分子','water','made'],
+ 'oxygen.heart':['接力水分子','water','made'],
+ 'red.reuse':['再造红细胞','red','born']
+}
+function readLives(){
+ let saved
+ try{saved=JSON.parse(localStorage.getItem('bodyLives.v1'))}catch{}
+ for(const [id,role] of Object.entries(lives)){
+  const entry=saved?.[id],steps=role.steps
+  const ends=Object.keys(steps).filter(k=>!steps[k][6])
+  const found=ends.filter(k=>Array.isArray(entry?.found)&&entry.found.includes(k))
+  const path=entry?.path
+  const valid=Array.isArray(path)&&path.length<=Object.keys(steps).length&&
+   (path[0]==='start'||Object.values(handoffs).some(([,r,k])=>r===id&&k===path[0]))&&
+   path.every((k,i)=>!i||Object.values(steps[path[i-1]][6]||{}).includes(k))
+  const best=entry?.best
+  lifeBook[id]={found,path:valid?path:[],ready:valid&&entry.ready===true,best:[1,2,3].includes(best)?best:0}
+ }
+}
+function saveLives(){
+ try{localStorage.setItem('bodyLives.v1',JSON.stringify(lifeBook))}catch{}
+}
+function exitLife(){
+ life=null
+ document.body.classList.remove('living','choosing')
+ $('#lifeLayer').hidden=true
+ $('#lifeTrack').hidden=true
+ $('#lifeArena').replaceChildren()
+}
+function lifeButton(parent,name,action){
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=action
+ $(parent).append(b)
+ return b
+}
+function chooseLife(id='red'){
+ if(!Object.prototype.hasOwnProperty.call(lives,id))id='red'
+ if(!lifeView){lifeView=lifeStudio();readLives()}
+ release()
+ life={id,picking:true}
+ $('#lifeTrack').hidden=true
+ document.body.classList.add('living','choosing')
+ $('#lifeLayer').hidden=$('#lifeActions').hidden=$('#lifeNote').hidden=$('#lifeRoster').hidden=false
+ $('#lifePick').hidden=$('#lifeMission').hidden=true
+ $('#lifeLog').textContent='结局图鉴'
+ $('#lifePanel').classList.remove('ended')
+ const role=lives[id],book=lifeBook[id]
+ $('#lifeLabel').textContent=lite?'轻量版　·　选择角色':'生命历程　·　选择角色'
+ $('#lifeCount').textContent='结局 '+Object.values(lifeBook).reduce((n,b)=>n+b.found.length,0)+' / '+Object.keys(lives).length*3
+ $('#lifeTitle').textContent=role.name
+ $('#lifeText').textContent=role.intro
+ $('#lifeRoster').replaceChildren()
+ for(const [key,r] of Object.entries(lives)){
+  const b=lifeButton('#lifeRoster',r.name,()=>chooseLife(key))
+  b.setAttribute('aria-pressed',key===id)
+  b.setAttribute('aria-label',r.name+'，已解锁 '+lifeBook[key].found.length+' 个结局')
+  const dots=document.createElement('i')
+  for(let i=0;i<3;i++)dots.appendChild(document.createElement('b')).classList.toggle('got',i<lifeBook[key].found.length)
+  b.append(dots)
+ }
+ $('#lifeActions').replaceChildren()
+ lifeButton('#lifeActions','从起点出发',()=>lifeStep(id,['start'])).id='lifeBegin'
+ if(book.path.length)lifeButton('#lifeActions',role.steps[book.path.at(-1)][6]?'继续上次':'回看结局',()=>lifeStep(id,book.path,book.ready))
+ lifeView.set(role.form)
+}
+function advanceLife(next){
+ const {id,path}=life,role=lives[id],site=role.steps[next][0]
+ const arrive=()=>lifeStep(id,[...path,next])
+ if(lite)return arrive()
+ // A branch starts at its junction. Crossing a tissue barrier remains a scene change.
+ const target=Array.isArray(site)&&(voyage?.kind===site[0]?site:passages[site[0]].from)
+ if(reduced||!target||!voyage?.sail(target))return arrive()
+ const a=life.flight
+ a.arrive=arrive
+ $('#lifeLabel').textContent=role.name+'　·　'+(target[3]===-1?'呼气':'随流飞行')
+ $('#lifeTitle').textContent=$('#here').textContent+' → '+a.dest
+ $('#lifeText').textContent='拖动角色或点金环。每段有 3 枚，错过也能抵达。'
+ $('#lifeCount').textContent='金环 0 / 3'
+ $('#lifeTrack').hidden=false
+ $('#lifeTrack i').style.transform='scaleX(0)'
+ $('#lifeActions').replaceChildren()
+ const pause=lifeButton('#lifeActions','暂停',()=>{
+  a.paused=!a.paused
+  a.marker.disabled=a.paused
+  pause.textContent=a.paused?'继续飞行':'暂停'
+  pause.setAttribute('aria-pressed',String(a.paused))
+ })
+ pause.id='lifePause'
+ lifeButton('#lifeActions','直接抵达',arrive).id='lifeSkip'
+ lifeView.startFlight()
+}
+function lifeStep(id,path,ready=false){
+ const role=lives[id],book=lifeBook[id],key=path.at(-1)
+ const [site,form,phase,title,description,goal,actions]=role.steps[key]
+ if(lite){
+  document.body.classList.remove('choosing')
+  if(Array.isArray(site))drawLocator(spotName(site),...site)
+  else{region=site;drawLocator(rooms[site].name)}
+ }else if(Array.isArray(site)){
+  const [kind,index,u,dir=1]=site
+  beginTrip(kind,index,dir,u);voyage.stop()
+ }else warp(site)
+ life={id,path,goal,remaining:0,memorial:id==='human'&&!actions}
+ if(!lite&&voyage){
+  // Stop short of the next named landmark, including when travelling out on exhalation.
+  const [k,i,u,dir=1]=site,stops=anatomyStops[k]
+  const bound=dir<0?.19:stops?.find(([j,t])=>i===j&&t>u)?.[1]??.85
+  life.remaining=clamp(dir*(bound-u)*passages[k].sizes[i]*.86,0,48)
+  voyage.tick(0,elapsed)
+ }else if(!lite){
+  $('#name').textContent=rooms[site].name
+  drawLocator(rooms[site].name)
+ }
+ document.body.classList.add('living')
+ $('#lifeLayer').hidden=$('#lifePick').hidden=$('#lifeLog').hidden=false
+ $('#lifeLog').textContent='足迹'
+ $('#lifeNote').hidden=$('#lifeRoster').hidden=true
+ $('#lifePanel').classList.toggle('ended',!actions)
+ $('#lifeLabel').textContent=role.name+'　·　'+phase
+ $('#lifeTitle').textContent=title
+ $('#lifeText').textContent=description
+ const fresh=!actions&&!book.found.includes(key)
+ if(fresh)book.found.push(key)
+ $('#lifeCount').textContent=actions?'第 '+path.length+' 幕':(fresh?'新结局 ':'结局 ')+book.found.length+' / 3'
+ $('#lifeActions').replaceChildren()
+ if(actions){
+  for(const [name,next] of Object.entries(actions)){
+   const b=lifeButton('#lifeActions',name,()=>advanceLife(next))
+   if(Object.keys(actions).length>1&&complete(next))b.textContent+=' ✓'
+  }
+  function complete(k){
+   const choices=role.steps[k][6]
+   return choices?Object.values(choices).every(complete):book.found.includes(k)
+  }
+ }else{
+  const forks=path.filter(k=>Object.keys(role.steps[k][6]||{}).length>1)
+  const last=forks.at(-1)
+  if(last)lifeButton('#lifeActions','重选分支',()=>lifeStep(id,path.slice(0,path.indexOf(last)+1),true))
+  else lifeButton('#lifeActions','体验完整故事',()=>lifeStep(id,['start']))
+  const handoff=handoffs[id+'.'+key]
+  if(handoff)lifeButton('#lifeActions',handoff[0],()=>lifeStep(handoff[1],[handoff[2]]))
+  else if(!lite&&(key==='blocked'||key==='clear'))lifeButton('#lifeActions','看疾病演变',()=>openCase(cases3D[key==='blocked'?0:1]))
+  else if(last)lifeButton('#lifeActions','从头再来',()=>lifeStep(id,['start']))
+  lifeButton('#lifeActions','换个角色',()=>chooseLife(id))
+ }
+ book.path=path;book.ready=ready
+ saveLives()
+ lifeView.set(form,ready?null:goal,['old','early','healed','clear','quiet','aged'].includes(key),key)
+ if(fresh&&!life.memorial)flash()
+}
+function lifeLog(){
+ const {id,path}=life,role=lives[id],book=lifeBook[id]
+ // Show one possible route per ending, even for stories with converging branches.
+ const routes=new Map()
+ function trace(k,choices){
+  const actions=role.steps[k][6]
+  if(!actions){
+   if(!routes.has(k))routes.set(k,choices.join(' → '))
+   return
+  }
+  for(const [name,next] of Object.entries(actions))trace(next,Object.keys(actions).length>1?[...choices,name]:choices)
+ }
+ trace('start',[])
+ let endings=''
+ for(const [k,hint] of routes){
+  const done=book.found.includes(k),step=role.steps[k]
+  endings+='<details><summary>'+(done?'✦　'+step[3]:'◇　未解锁 · 查看提示')+'</summary><small>'+hint+'</small>'+(done?'<p>'+step[4]+'</p>':'')+'</details>'
+ }
+ show(path?'我的足迹':'结局图鉴',role.name+' · '+book.found.length+' / 3 个结局',
+  (path?'<p>点选走过的一幕，可以从那里重新选择。</p><div id="lifeTrail"></div>':'')+
+  '<div id="lifeEnds">'+endings+'</div>'+(book.best?'<p>单段飞行最佳成绩　'+book.best+' / 3 枚金环</p>':'')+
+  '<small>金环是游戏路标。时间、大小与路线经过简化，分子模型仅示意结构。人的一生为虚构故事。<a href="'+role.source+'" target="_blank" rel="noopener">科普资料 ↗</a></small>',
+  path&&!lite?[['继续扮演'],[life.memorial?'探索心脏':'在这里自由探索',()=>{exitLife();lastLabel='';voyage?.stop()}]]:[[path?'继续扮演':'返回选角']])
+ path?.forEach((k,i)=>lifeButton('#lifeTrail',role.steps[k][3],()=>{panel.close();lifeStep(id,path.slice(0,i+1),i<path.length-1||book.ready)}))
+}
+function lifeFrame(dt,time){
+ if(!lite&&!life.picking&&!life.memorial){
+  if(voyage)voyage.tick(dt,time)
+  else{
+   const pos=rooms[region].pos,a=.26*Math.sin(time*.19)
+   player.copy(pos).add(v(44*Math.sin(a),3,44*Math.cos(a)))
+   camera.lookAt(pos)
+   tickScene(time,dt)
+   renderer.render(scene,camera)
+  }
+ }
+ const a=life.flight
+ if(a){
+  if(!a.left)return a.arrive()
+  const here=$('#here').textContent
+  if(a.here!==here){
+   a.here=here
+   $('#lifeTitle').textContent=here===a.dest?'即将抵达 · '+here:here+' → '+a.dest
+  }
+  $('#lifeTrack i').style.transform='scaleX('+(1-a.left/a.distance)+')'
+ }
+ lifeView.draw(a?.paused?0:dt,a?a.clock:time)
+}
+function lifeStudio(){
+ const arena=$('#lifeArena'),items=[]
+ const pos={x:.5,y:.5},aim={x:.5,y:.5}
+ const art=lifeArt(items,pos,aim)
+ let box,drag,angle,started,total,ordered,audio
+ function target(x,y){aim.x=x;aim.y=y}
+ function enableNotes(){
+  if(life.goal!=='notes'||!window.AudioContext)return
+  try{
+   if(!audio)audio=new AudioContext()
+   if(audio.state==='suspended')audio.resume().catch(()=>{})
+  }catch{} // The numbered sequence also works without sound.
+ }
+ const resize=()=>{box=arena.getBoundingClientRect()
+  art.resize()
+ }
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(arena)
+ else addEventListener('resize',resize)
+ function status(){
+  $('#lifeActions').hidden=!!items.length
+  $('#lifeMission').hidden=!items.length
+  if(items.length){
+   if(ordered)items[0].b.disabled=false
+   $('#lifeMission').innerHTML='<span>'+(ordered?'依次点亮圆圈，':'拖动角色或点亮圈，')+lifeGoals[life.goal]+'</span><b>'+(total-items.length)+' / '+total+'</b>'
+  }
+ }
+ function set(form,goal,clearance=false,step){
+  if(!lite)$('#loading a').hash='#life/'+life.id
+  arena.replaceChildren();items.length=0
+  total=0
+  pos.x=pos.y=.5;target(.5,.5);drag=null;angle=0;started=0
+  ordered=goal==='gate'||goal==='notes'
+  if(goal){
+   const marks=goal==='sperm'||goal==='red'?[[.22,.25]]:[[.2,.24],[.72,.59],[.29,.78]]
+   total=marks.length
+   for(const [i,[x,y]] of marks.entries()){
+    const b=lifeButton('#lifeArena','',()=>{enableNotes();target(x,y)})
+    b.className='lifePickup'
+    b.setAttribute('aria-label',lifeGoals[goal]+' '+(i+1))
+    b.style.left=x*100+'%';b.style.top=y*100+'%'
+    if(ordered){
+     b.textContent=goal==='notes'?['Do','Mi','Sol'][i]:i+1
+     b.disabled=true
+    }
+    items.push({x,y,b})
+   }
+  }
+  art.set(form,ordered?null:goal,clearance,step)
+  status();resize()
+ }
+ // Gold rings are navigational targets, independent of blood cells and tissue.
+ const hoops=[[.23,.33],[.72,.57],[.31,.75]]
+ function startFlight(){
+  const a=life.flight
+  pos.x=pos.y=.5;target(.5,.5)
+  art.resetTrail()
+  a.marker=lifeButton('#lifeArena','',()=>target(...hoops[a.index]))
+  a.marker.className='lifePickup flyRing'
+  resize()
+  steerFlight(a)
+ }
+ function steerFlight(a){
+  const part=3*(1-a.left/a.distance),i=Math.min(2,Math.floor(part))
+  const b=a.marker,[x,y]=hoops[i]
+  if(i!==a.index){
+   a.index=i;b.hidden=false
+   b.style.left=100*x+'%';b.style.top=100*y+'%'
+   b.textContent=i+1;b.setAttribute('aria-label','飞向第 '+(i+1)+' 个金环')
+   b.animate?.([{opacity:.35,scale:.78},{opacity:1,scale:1}],{duration:240})
+  }
+  if(b.hidden||a.paused)return
+  b.style.setProperty('--arc',360*(part-i)+'deg')
+  if(Math.hypot((pos.x-x)*box.width,(pos.y-y)*box.height)<30){
+   b.hidden=true;a.score++
+   const book=lifeBook[life.id]
+   if(a.score>book.best){book.best=a.score;saveLives()}
+   $('#lifeCount').textContent='金环 '+a.score+' / 3'
+   $('#lifeText').textContent=a.score===3?'三环全中！最佳成绩已记入足迹。':i===2?'已通过最后一枚金环，即将抵达。':'穿环成功！沿途跟着下一个金环移动。'
+   if(!drag)target(.5,.5)
+  }
+ }
+ function steer(e){
+  if(items.length||life.flight)target(clamp((e.clientX-box.left)/box.width,.05,.95),clamp((e.clientY-box.top)/box.height,.05,.95))
+  else angle=drag.angle+(e.clientX-drag.x)*.014
+ }
+ arena.onpointerdown=e=>{
+  if(e.button||e.target!==arena)return
+  enableNotes()
+  arena.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,angle};steer(e)
+ }
+ arena.onpointermove=e=>{if(e.pointerId===drag?.id)steer(e)}
+ arena.onlostpointercapture=()=>{drag=null}
+ function draw(dt,t){
+  const {width:w,height:h}=box
+  const span=Math.min(w,h)
+  const a=life.flight
+  if(a)steerFlight(a)
+  if(a&&keys.size){
+   const down=(k,c)=>Number(keys.has('Arrow'+k)||keys.has('Key'+c))
+   aim.x=clamp(aim.x+(down('Right','D')-down('Left','A'))*dt,.07,.93)
+   aim.y=clamp(aim.y+(down('Down','S')-down('Up','W'))*dt,.07,.93)
+  }
+  const r=Math.min(life.picking?172:a?65:121,span*(life.picking?.33:a?.113:items.length?life.id==='human'?.169:.115:.27))
+  started+=dt
+  const follow=reduced?1:1-Math.exp(-dt*15)
+  pos.x+=(aim.x-pos.x)*follow
+  pos.y+=(aim.y-pos.y)*follow
+  for(const [i,item] of items.entries()){
+   const {x,y,token,b}=item
+   if(b.disabled)continue
+   if(Math.hypot((pos.x-x)*w,(pos.y-y)*h)<Math.max(16,r*.65)){
+    if(life.goal==='notes'&&audio?.state==='running'){
+     const note=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime
+     note.frequency.value=[261.63,329.63,392][total-items.length]
+     gain.gain.setValueAtTime(0,now)
+     gain.gain.linearRampToValueAtTime(.12,now+.01)
+     gain.gain.exponentialRampToValueAtTime(.001,now+.6)
+     note.connect(gain).connect(audio.destination)
+     note.start();note.stop(now+.62)
+    }
+    b.remove();if(token)token.removeFromParent()
+    items.splice(i,1);status()
+    if(!items.length){
+     lifeBook[life.id].ready=true;saveLives()
+     target(.5,.5);started=0;flash()
+     if(!window.ResizeObserver)resize()
+    }
+    break
+   }
+  }
+  art.draw(box,r,angle,dt,t,started,total)
+ }
+ return {set,draw,startFlight,position:pos}
 }
 
 // Anterior view along -Z. Surface coordinates keep the coronaries in their grooves.
@@ -2093,7 +3018,16 @@ function makeSystems(root,kind,rand){
 }
 
 const canvas=document.querySelector('#view')
-const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
+function gameRenderer(canvas,alpha=false){
+ // Some mobile browsers accept only their default context attributes.
+ for(const type of ['webgl2','webgl','experimental-webgl']){
+  const context=canvas.getContext(type,{alpha,antialias:alpha&&!touch,stencil:false})||canvas.getContext(type)
+  if(context)return new T.WebGLRenderer({canvas,context,alpha})
+ }
+ return null
+}
+const renderer=gameRenderer(canvas)
+if(!renderer)throw Error('WebGL unavailable')
 const grayFormat=renderer.capabilities.isWebGL2?T.RedFormat:T.LuminanceFormat
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(68,1,.085,175)
 const player=camera.position
@@ -2551,12 +3485,14 @@ function atlasReference(){
 function openMap(mode='regions'){
  release()
  if(!openMap.viewer)openMap.viewer=bodyAtlas()
+ if(!openMap.viewer)return say('全身图暂时无法打开，可继续用右上角小地图定位。')
  atlas.showModal()
  openMap.viewer.open(mode)
 }
 function bodyAtlas(){
  const el=$('#anatomy'),overlay=$('#arrows'),ctx=overlay.getContext('2d')
- const render=new T.WebGLRenderer({canvas:el,alpha:true,antialias:true})
+ const render=gameRenderer(el,true)
+ if(!render)return
  const model=new T.Scene(),cam=new T.OrthographicCamera(-500,500,900,-900,1,7000)
  const key=new T.DirectionalLight(0xffefde,2.15),rim=new T.DirectionalLight(0x85daff,2)
  key.position.set(5,7,5);rim.position.set(-6,3,-6)
@@ -3682,18 +4618,6 @@ function mucosaShader(shader){
  }
 
 // Cross sections are a continuous centreline with magnification for the small vessels.
-const passages=[
- {title:'血液循环',section:['下腔静脉','右心房','三尖瓣','右心室','肺动脉瓣','肺动脉','肺毛细血管','肺静脉','左心房','二尖瓣','左心室','主动脉瓣','主动脉','体循环动脉','组织毛细血管','体循环静脉'],
-  sizes:[145,90,32,120,32,162,115,136,90,32,120,32,145,168,120,145],radii:[16,26,13,29,13,17,8,15,25,13,32,13,19,15,8,15],
-  tips:['来自下半身的静脉血流向右心房。','上、下腔静脉将低氧血送进右心房。','血液通过三尖瓣进入右心室。','右心室收缩，血液流向肺动脉瓣。','肺动脉瓣打开时，血液从右心室流向肺动脉。','肺动脉把低氧血送到肺部。','氧气进入血液，二氧化碳进入肺泡。','肺静脉把富氧血带回左心房。','肺静脉的血液汇入左心房。','血液通过二尖瓣从左心房进入左心室。','左心室收缩，把富氧血泵入主动脉。','血液通过打开的主动脉瓣流入主动脉。','血液沿主动脉和各级分支输送到全身。','这次沿通往下半身的动脉前进。','氧进入组织，二氧化碳进入血液。','血液在静脉中汇集，向下腔静脉流去。'],
-  link:[0,0,0,0,0,17,1,17,0,0,0,0,0,3,3,0]},
- {title:'消化道',section:['口腔','食管','胃腔','十二指肠','小肠','结肠','直肠'],sizes:[80,130,148,135,442,675,100],radii:[22,12,34,14,16,21,15],
-  tips:['舌头把咀嚼后的食团送向咽部。','食管通过蠕动将食团送入胃。','食物和胃液在这里混合，沿胃皱襞前往幽门。','胰液和胆汁在这里参与消化。','绒毛增大吸收面积。小肠末端连接盲肠。','结肠吸收水和电解质，内容物逐渐成形。','直肠暂存粪便，排便时经肛管排出。'],link:[13,14,14,16,6,15,15]},
- {title:'呼吸道',section:['鼻腔','咽','喉','气管','支气管','细支气管','肺泡囊'],sizes:[90,55,55,160,100,105,100],radii:[18,16,15,16,14,11,25],
-  tips:['空气经过鼻腔时被加温、湿润和过滤。','空气经咽流向喉。','声带之间的空间叫声门裂，呼吸时气流从这里通过。','软骨环支撑气管。纤毛把黏液推向咽部。','沿一侧支气管飞入肺叶。','细支气管继续分支，向肺泡输送气体。','肺泡与毛细血管交换氧和二氧化碳。'],link:[13,13,17,17,17,17,1]},
- {title:'泌尿道',section:['肾盏','肾盂','输尿管','膀胱','尿道'],sizes:[65,75,195,155,95],radii:[14,22,11,39,13],
-  tips:['尿液从肾乳头流入肾盏。','肾盏汇集到肾盂。','输尿管壁的蠕动推动尿液进入膀胱。','膀胱储存尿液，排尿时膀胱壁收缩。','排尿时尿液从膀胱经尿道排出体外。'],link:[5,19,19,19,19]}
-]
 let voyage=null
 function createPassage(kind){
  const spec=passages[kind],seg=spec.sizes,rs=spec.radii
@@ -5180,386 +6104,7 @@ function shareCase(){
  const hash=hunt?'#hunt':'#case/'+c[0]+'/'+c[1]+'/'+(normal?0:Math.ceil(amount*100-1e-7))+'/'+(lung===1?'L':'R')
  return shareLink(hash,hunt?'观察挑战':c[2],hunt?'挑战链接已复制':'当前进度的链接已复制')
 }
-async function shareLink(hash,title,notice){
- const url=location.origin+location.pathname+'?'+$('#loading').dataset.game.split('?')[1]+hash
- if(navigator.share)try{
-  await navigator.share({title:'人体世界 3D · '+title,url})
-  return
- }catch(e){if(e.name==='AbortError')return}
- try{
-  await navigator.clipboard.writeText(url)
-  say(notice)
- }catch{
-  show('分享链接','人体世界 3D','<p>长按下方链接复制，发给朋友即可打开。</p><input id="caseUrl" readonly aria-label="游戏链接">',[['返回']])
-  const input=$('#caseUrl')
-  input.value=url;input.select()
- }
-}
 
-// Shared by the HUD, next-stop control and junction labels, including older mobile browsers.
-function stopIndex(stops,segment,u){
- for(let i=stops.length-1;i>=0;i--){
-  const [part,start]=stops[i]
-  if(part<segment||part===segment&&start<=u)return i
- }
- return -1
-}
-const anatomyStops=[
- [
-  [0,0,'下腔静脉','下半身的静脉血沿此上行，途中接收肾静脉、肝静脉的血，回到右心房。'],
-  [1,0,'右心房','上、下腔静脉和冠状窦汇入右心房。血液接着流向三尖瓣。'],
-  [2,0,'三尖瓣','右心室舒张时，血液通过三尖瓣从右心房进入右心室。'],
-  [3,0,'右心室','右心室收缩，把低氧血经肺动脉瓣泵入肺动脉干。'],
-  [4,0,'肺动脉瓣','瓣叶顺着射血方向打开，关闭时防止血液倒流回右心室。'],
-  [5,0,'肺动脉干','肺动脉干离开右心室后，分为左、右肺动脉。'],
-  [5,.28,'肺动脉','沿其中一侧进入肺，动脉在肺内逐级分支。'],
-  [5,.78,'肺小动脉','低氧血经过更细的动脉，进入包绕肺泡的毛细血管网。'],
-  [6,0,'肺毛细血管','氧从肺泡扩散进血液，二氧化碳反向扩散进肺泡。'],
-  [7,0,'肺小静脉','经过气体交换的血液从毛细血管汇入小静脉。'],
-  [7,.3,'肺静脉','肺静脉把富氧血送回左心房。'],
-  [8,0,'左心房','来自双肺的富氧血在这里汇合，接着流向二尖瓣。'],
-  [9,0,'二尖瓣','左心室舒张时，血液从左心房通过二尖瓣流入左心室。'],
-  [10,0,'左心室','左心室的肌壁收缩，把血液经主动脉瓣泵入主动脉。'],
-  [11,0,'主动脉瓣','射血时打开，关闭时防止主动脉内的血液倒流回左心室。'],
-  [12,0,'主动脉根部','左、右冠状动脉从主动脉根部发出，向心肌供血。'],
-  [12,.17,'升主动脉','血液从主动脉根部向上流，进入主动脉弓。'],
-  [12,.27,'主动脉弓','弓上的分支通向头颈和上肢。主路向后转弯，沿胸部下降。'],
-  [12,.39,'胸降主动脉','沿胸部下行，穿过膈肌的主动脉裂孔后续为腹主动脉。'],
-  [12,.51,'腹主动脉','向下经过肠系膜上动脉和肾动脉等分支，最后分成左右髂总动脉。'],
-  [13,0,'髂总动脉','沿一侧髂总动脉下行，在髂内、髂外动脉的分叉处转向髂外动脉。'],
-  [13,.18,'髂外动脉','向下经过腹股沟韧带深面后，延续为股动脉。'],
-  [13,.37,'股动脉','这里沿供应大腿肌肉的股深动脉分支前进。'],
-  [13,.55,'股深动脉','股深动脉的分支把血液送入大腿肌肉内的小动脉。'],
-  [13,.79,'小动脉与微动脉','管径逐渐变小，血液流进肌肉中的毛细血管网。'],
-  [14,0,'组织毛细血管','血液向肌肉组织供应氧和营养物质，接收二氧化碳。'],
-  [15,0,'微静脉与小静脉','毛细血管内的血液逐级汇集，沿大腿深部静脉回流。'],
-  [15,.24,'股深静脉','大腿深部的部分静脉血经股深静脉汇入股静脉。'],
-  [15,.43,'股静脉','向上经过腹股沟韧带深面后，延续为髂外静脉。'],
-  [15,.64,'髂外静脉','髂外静脉与髂内静脉汇合，形成同侧髂总静脉。'],
-  [15,.83,'髂总静脉','左右髂总静脉汇成下腔静脉，血液沿下腔静脉回心。']
- ],
- [
-  [0,0,'口腔','牙齿咀嚼食物，舌把混合了唾液的食团向后推入口咽。'],
-  [1,0,'口咽','食团从口腔经过口咽，继续向下到达喉咽。'],
-  [1,.12,'喉咽','前方是喉口。吞咽时气道受到保护，食团从后方进入食管。'],
-  [1,.25,'食管','食管在气管后方下行，穿过膈肌，靠蠕动把食团送向胃。'],
-  [2,0,'贲门','食管与胃在这里相接，食团进入胃腔。'],
-  [2,.14,'胃','胃壁收缩使食物和胃液混合，形成食糜，向胃窦移动。'],
-  [2,.68,'胃窦','胃窦在胃的出口附近，收缩时帮助进一步研磨和混合食糜。'],
-  [2,.87,'幽门','幽门括约肌调节胃排空，食糜分批进入十二指肠。'],
-  [3,0,'十二指肠','小肠的第一段，沿胰头周围弯成近似 C 形。'],
-  [3,.29,'十二指肠降部','胆汁和胰液通常经十二指肠大乳头进入肠腔，参与消化。'],
-  [3,.62,'十二指肠水平部','肠管从身体右侧横向左侧，随后向上弯。'],
-  [3,.81,'十二指肠升部','沿脊柱左侧向上，到十二指肠空肠曲转入空肠。'],
-  [4,0,'空肠','空肠有丰富的环形皱襞和绒毛，许多营养物质在这里被吸收。'],
-  [4,.45,'回肠','小肠的末段继续消化和吸收，末端通常在右下腹接入大肠。'],
-  [4,.93,'回盲瓣','肠内容物从回肠进入盲肠，回盲瓣有助于限制反流。'],
-  [5,0,'盲肠','大肠起始于右下腹。阑尾连在盲肠上，主路向上进入升结肠。'],
-  [5,.105,'升结肠','沿身体右侧向上，到肝脏下方的结肠右曲转向左侧。'],
-  [5,.32,'横结肠','从身体右侧横向左侧，靠近脾脏时在结肠左曲向下转弯。'],
-  [5,.58,'降结肠','沿身体左侧向下，接入乙状结肠。'],
-  [5,.77,'乙状结肠','弯曲成近似 S 形，向盆腔内延伸并接入直肠。'],
-  [6,0,'直肠','直肠暂存粪便，排便时将内容物推向肛管。'],
-  [6,.68,'肛管','消化道末端的短管，肛门内、外括约肌参与控制排便。'],
-  [6,.86,'肛门','排便时，粪便通过肛门排出体外。']
- ],
- [
-  [0,0,'鼻孔','吸气时，外界空气经鼻孔进入鼻前庭，再进入鼻腔深部。'],
-  [0,.18,'鼻腔','鼻甲周围的黏膜帮助温暖和湿润空气，气流经后鼻孔进入鼻咽。'],
-  [1,0,'鼻咽','鼻腔后方的气流沿咽部向下进入口咽。'],
-  [1,.31,'口咽','口咽与口腔相通，来自鼻腔或口腔的气流都可经这里进入喉咽。'],
-  [1,.61,'喉咽','吸气时空气向前进入喉。吞咽时食团沿后方通道进入食管。'],
-  [2,0,'喉','空气从喉口进入喉腔，继续向下通过声门。'],
-  [2,.57,'声门裂','两侧声带之间的开口，呼吸时空气由此通过。'],
-  [3,0,'气管','气管由 C 形软骨环支撑，在食管前方通往胸腔。'],
-  [3,.86,'气管分叉','气管在这里分成左、右主支气管。沿其中一侧进入肺。'],
-  [4,0,'主支气管','左右主支气管分别通往左右肺，再分出供应各肺叶的支气管。'],
-  [4,.32,'叶支气管','右肺通常有三条叶支气管，左肺有两条。每条再分出段支气管。'],
-  [4,.62,'段支气管','段支气管通向各肺段，继续分支成更细的小支气管和细支气管。'],
-  [5,0,'细支气管','细支气管管壁不再有软骨，空气沿细小的分支继续前进。'],
-  [5,.39,'终末细支气管','这里是单纯传导空气的最后一级，接下来进入呼吸性细支气管。'],
-  [5,.66,'呼吸性细支气管','管壁上已经出现肺泡，可以交换气体。前方通向肺泡管。'],
-  [6,0,'肺泡管','管壁布满肺泡开口，末端通向肺泡囊。'],
-  [6,.28,'肺泡囊','多个肺泡共同开口于一个空间，像一簇小气囊。'],
-  [6,.5,'肺泡','氧穿过薄薄的气血屏障进入血液，二氧化碳从血液进入肺泡。']
- ],
- [
-  [0,0,'小肾盏','尿液经肾乳头上的乳头管开口流入小肾盏。'],
-  [0,.54,'大肾盏','几个小肾盏汇成大肾盏，尿液继续流向肾盂。'],
-  [1,0,'肾盂','大肾盏汇入漏斗形的肾盂，肾盂下方逐渐收窄并接入输尿管。'],
-  [2,0,'输尿管','输尿管向下通入盆腔，管壁蠕动把尿液推向膀胱。'],
-  [2,.85,'输尿管膀胱连接处','输尿管末段斜穿膀胱壁，有助于防止尿液反流。'],
-  [3,0,'膀胱','左右输尿管分别开口于膀胱，尿液在这里暂时储存。'],
-  [3,.76,'膀胱颈','排尿时，尿液通过膀胱颈处的尿道内口进入尿道。'],
-  [4,0,'尿道','排尿时，尿液从膀胱沿尿道流向尿道外口。'],
-  [4,.81,'尿道外口','尿液经尿道外口排出体外。']
- ]
-]
-// Landmarks in a front view (+x subject's left, +y down, +z anterior).
-// Magnify bends so the camera can pass. X rotation keeps the view stable during vertical travel.
-function bodyVector(x,down,front){
- return v(x,-.839*down-.544*front,-.544*down+.839*front)
-}
-function lumenPath(kind,dist){
- const routes={
-  // Approximate centre lines in body axes. Chambers and bends are enlarged for flight.
-  0:[[[ -34,188,3],[-43,107,3],[-69,20,2]],
-     [[-76,-18,19],[-73,-12,52],[-62,9,75]], [[-52,35,90]],
-     [[-43,77,98],[-18,86,115],[-1,66,119],[0,24,110]], [[-4,-9,104]],
-     [[1,-52,95],[43,-91,62],[136,-83,13]],
-     [[186,-58,-13],[196,-7,-44],[166,24,-51]],
-     [[126,19,-49],[80,9,-40],[44,-4,-21]],
-     [[44,-1,9],[65,14,36]], [[75,34,48]],
-     [[94,70,60],[88,104,68],[57,120,67],[24,93,56],[16,41,49]], [[11,10,47]],
-     [[13,-24,39],[44,-60,8],[66,-55,-69],[53,55,-111],[26,186,-82]],
-     [[33,234,-58],[83,320,-23],[107,428,3]],
-     [[122,465,7],[112,499,22],[76,506,26],[48,468,25]],
-     [[44,380,13],[32,294,14],[-14,232,8],[-34,188,3]]],
-  4:[[[0,0,0],[55,2,-7],[102,9,-29]],[[152,-24,-28],[182,-18,-17]],
-     [[209,6,6],[197,47,27],[164,47,23]],[[139,34,16],[105,55,7]],
-     [[88,83,24],[59,86,47],[45,63,61]],[[13,35,67],[-56,25,42]]],
-  5:[[[0,0,0],[4,40,42],[-9,99,67]],[[21,144,76],[9,164,119],[-35,146,109]],
-     [[-49,110,86],[-36,53,63]],[[-48,-27,48],[-82,-57,27]],
-     [[-135,-56,23],[-170,-89,15],[-148,-124,6]],[[-104,-132,-16],[-75,-150,-33]],
-     [[-51,-170,-26],[-27,-198,-15]]],
-  6:[[[0,0,0],[58,18,30],[76,88,61]],[[62,143,79],[24,150,114],[8,105,129]],
-     [[5,59,113],[14,14,89]],[[-31,-15,62],[-58,-6,-13]]],
-  7:[[[0,0,0],[37,-10,11],[69,13,37]],[[53,57,60],[16,45,78],[-27,55,67]],
-     [[-53,111,47],[-81,130,33],[-105,90,31]], [[-113,49,50],[-149,33,75]],
-     [[-182,63,57],[-210,135,19]]],
-  8:[[[0,0,0],[53,14,-6],[90,46,-8]],[[97,88,-6],[95,133,4]],[[91,187,-18],[65,243,-7]]],
-  9:[[[0,0,0],[34,-50,-24],[69,-59,-61]],[[98,-35,-92],[144,4,-117]]],
-  10:[[[0,0,0],[-36,4,18],[-84,-6,25]],[[-142,0,21],[-187,37,41]]],
-  1:[[[0,0,0],[0,0,-43],[0,5,-80]],
-     [[0,34,-106],[0,92,-110],[7,142,-102]],
-     [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
-     [[-39,247,-63],[-45,288,-86],[-6,311,-90],[29,304,-85]],
-     [[70,327,-56],[48,361,-42],[-46,369,-52],[-74,397,-54],[-37,422,-54],[57,424,-56],[63,471,-46],[6,492,-47],[-65,487,-50],[-132,475,-41]],
-     [[-147,407,-46],[-147,324,-48],[-117,286,-22],[-29,297,-1],[64,291,3],[121,271,-19],[139,311,-53],[132,422,-74],[111,482,-81],[63,509,-73],[8,526,-96]],
-     [[0,569,-113],[0,617,-91]]],
-  2:[[[0,0,0],[0,-7,-44],[0,6,-88]],[[0,30,-105],[0,59,-93]],[[0,86,-80],[0,111,-79]],
-     [[0,202,-83],[0,267,-82]],[[lung*46,302,-86],[lung*82,352,-85]],[[lung*103,397,-92],[lung*125,441,-65]],[[lung*154,485,-39],[lung*158,537,-17]]],
-  3:[[[0,0,0],[-36,34,5],[-56,49,10]],[[-90,69,8],[-97,104,6]],[[-94,202,4],[-111,294,13]],
-     [[-132,346,38],[-147,427,51]],[[-147,470,53],[-147,516,105]]]
- }
- if(kind===0&&lung===-1)routes[0].splice(5,3,
-  [[-12,-61,90],[-66,-89,54],[-136,-82,15]],
-  [[-184,-58,-12],[-187,-5,-48],[-155,22,-61]],
-  [[-90,20,-78],[-21,-6,-71],[31,-7,-26]])
- const path=routes[kind],knots=[path[0][0]],ends=[0]
- for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
- if(kind===0)knots.pop()
- const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>bodyVector(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
- const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
- curve.arcLengthDivisions=arcs.length-1
- const samples=[]
- for(let i=0;i<path.length;i++){
-  const a=arcs[ends[i]*scale],b=arcs[ends[i+1]*scale]
-  for(let j=0;j<dist[i+1]-dist[i];j++)samples.push(curve.getPointAt((a+(b-a)*j/(dist[i+1]-dist[i]))/arcs.at(-1)))
- }
- samples.push(curve.getPoint(1))
- // Smooth abrupt curvature changes over a short distance without moving the endpoints.
- const last=samples.length-1
- const at=(i)=>samples[kind===0?(last+i)%last:clamp(i,0,last)]
- const center=samples.map((p,i)=>{
-  const reach=kind===0?13:Math.min(9,i,last-i)
-  const q=p.clone().multiplyScalar(reach+1)
-  for(let j=1;j<=reach;j++)q.addScaledVector(at(i-j),reach+1-j).addScaledVector(at(i+j),reach+1-j)
-  return q.divideScalar((reach+1)**2)
- })
- const tangent=center.map((p,i)=>center[Math.min(i+1,last)].clone().sub(center[Math.max(i-1,0)]).normalize())
- if(kind===0)tangent[0]=tangent[last]=center[1].clone().sub(center[last-1]).normalize()
- // Transport the section around bends. A fresh cross with world up would flip a vertical section.
- const axis=[],turn=new T.Quaternion()
- for(const [i,t] of tangent.entries()){
-  if(!i||kind===2||kind===1&&i<dist[2])axis.push(v(-t.z,0,t.x).normalize())
-  else axis.push(axis[i-1].clone().applyQuaternion(turn.setFromUnitVectors(tangent[i-1],t)))
- }
- if(kind===0){
-  const angle=axis[last].angleTo(axis[0])*Math.sign(tangent[0].dot(v().crossVectors(axis[last],axis[0])))
-  axis.forEach((a,i)=>a.applyAxisAngle(tangent[i],angle*i/last))
- }
- return (s,out)=>{
-  const i=clamp(Math.floor(s),0,last-1),u=clamp(s-i,0,1)
-  out.p.lerpVectors(center[i],center[i+1],u)
-  out.t.lerpVectors(tangent[i],tangent[i+1],u).normalize()
-  out.a.lerpVectors(axis[i],axis[i+1],u).projectOnPlane(out.t).normalize()
-  out.b.crossVectors(out.a,out.t)
-  out.speed=center[i].distanceTo(center[i+1])
- }
-}
-
-// Anterior, head to proximal thighs. Screen left is the person's right.
-// Each pair list continues from the last point of the preceding passage segment.
-const locatorTracks=[
- [[69,178],[69,134,68,109,66,102],[66,98,69,99],[71,104],[73,109,76,104,75,99],[75,95],
-  [75,89,83,87,93,89],[99,87,103,91,102,97,96,100],[86,97,81,98],[82,102],[84,105],
-  [88,112,82,109,79,103],[79,97],[78,89,82,84,86,86,85,93,79,102,79,166],
-  [80,178,96,198,98,228],[100,237,94,241,88,234],[87,204,76,184,69,178]],
- [[75,35],[75,41],[75,55,75,92,79,119],[83,125,91,123,96,128,95,137,87,144,77,145,70,142],
-  [65,142,63,145,64,152,70,156,80,154],
-  [90,162,88,167,65,165,58,169,60,173,90,174,92,180,63,180,58,184,84,187,80,191,64,191,55,186,48,188],
-  [47,178,47,158,50,154,72,159,90,156,100,151,103,155,103,182,100,190,91,194,82,193,76,198],
-  [73,203,75,216]],
- [[75,29],[75,37],[75,50],[75,61],[75,82],[86,89,93,92],[99,98,97,106],[102,108,100,112]],
- [[94,153],[90,151],[87,155],[89,169,89,184,82,198],[77,201,75,207],[75,219]],
- [[79,147],[90,147],[98,141],[102,143,101,146,97,147],[94,150],[100,152,101,157,94,159],[89,153,69,153]],
- [[79,144],[77,154,72,167],[60,172,66,180,78,176],[73,163,71,143],[66,136,59,133],
-  [48,134,45,129,51,125],[57,127,62,124],[68,119]],
- [[79,97],[86,96,90,103,88,112],[83,115,77,109],[82,103,85,99,79,96],[72,96,67,100]],
- [[98,141],[102,143,101,146],[97,146,99,149],[91,149,90,153,99,153],[102,156,98,159],[94,153]],
- [[46,127],[58,130,67,132],[67,138],[68,145,64,148]],
- [[56,141],[58,137,61,135],[64,135,67,138]],
- [[97,139],[92,143,87,142],[76,145,68,145,64,148]]
-]
-// Representative sites on this anterior diagram, independent of the exhibit scene layout.
-const exhibitPins={
- heart:[78,102],alveoli:[54,99],neuron:[70,18],muscle:[123,92],liver:[57,126],
- kidney:[100,146],gut:[73,174],bone:[95,232],brain:[75,15],eye:[66,28],
- ear:[92,29],skin:[137,153],mouth:[75,36],stomach:[90,133],colon:[51,167],
- pancreas:[78,144],airway:[75,80],spleen:[105,128],urinary:[86,167],pelvis:[75,194],
- prostate:[75,211],thyroid:[75,54],lymph:[51,67]
-}
-function drawLocator(name,kind=-1,index,u,dir=1,lung=1){
- const label=$('#here'),canvas=$('#locator'),track=locatorTracks[kind]??[]
- if(label.textContent!==name)label.textContent=name
- const c=canvas.getContext('2d'),exhale=kind===2&&dir<0
- c.save();c.setTransform(canvas.width/150,0,0,canvas.height/250,0,0)
- c.clearRect(0,0,150,250);c.lineJoin=c.lineCap='round'
- function silhouette(d,fill,stroke='#9dd7ff82',width=1.2){
-  const p=new Path2D(d)
-  c.fillStyle=fill;c.fill(p);c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p)
- }
- function mark(x,y){
-  c.beginPath();c.arc(x,y,13,0,Math.PI*2)
-  c.fillStyle='#ffcb4340';c.fill();c.strokeStyle='#ffe991c9';c.lineWidth=1.6;c.stroke()
-  c.beginPath();c.arc(x,y,7,0,Math.PI*2)
-  c.strokeStyle='#091422';c.lineWidth=6;c.stroke()
-  c.fillStyle='#ffcc48';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()
- }
- if(!track.length&&name!=='体外'&&!exhibitPins[rooms[region].kind]){
-  // A cell and its DNA have no unique body location.
-  silhouette('M12 112C7 39 126 27 140 110C149 197 24 212 12 112Z','#164763','#84ede4',2)
-  silhouette('M47 109C48 67 109 77 108 113C106 159 45 151 47 109Z','#6976b7','#a4cfff',2)
-  c.font='bold 22px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#c5ecff'
-  c.fillText('细胞示意',75,220)
-  mark(rooms[region].kind==='dna'?76:30,110)
-  c.restore();return
- }
- silhouette('M75 3C57 3 52 18 57 32Q58 39 64 45L63 54Q58 58 34 65Q19 69 18 89L10 131L3 185Q8 190 15 186L30 134L38 98C40 113 45 124 42 148Q36 169 34 186Q32 198 39 247H69L75 215L81 247H111Q118 198 116 186Q114 169 108 148C105 124 110 113 112 98L120 134L135 186Q142 190 147 185L140 131L132 89Q131 69 116 65Q92 58 87 54L86 45Q92 39 93 32C98 18 93 3 75 3Z','#194260df','#9fe8ffcb',2.1)
- c.font='bold 17px system-ui,sans-serif';c.textAlign='center'
- c.fillStyle='#c5ecff';c.fillText('右',27,45);c.fillText('左',123,45)
- c.strokeStyle='#b7e0ff43';c.lineWidth=1.3
- c.stroke(new Path2D('M67 28h2M81 28h2M75 29v3M71 35q4 2 8 0M66 46q9 7 18 0M38 70Q60 64 74 73Q90 64 112 70M45 183Q65 188 75 206Q85 188 105 183'))
- const blood=kind===0,air=kind===2,kidney=[3,4,7].includes(kind),bile=kind>=8
- for(const side of [-1,1]){
-  c.save()
-  if(side<0){c.translate(150,0);c.scale(-1,1)}
-  const lit=(air||blood)&&lung===side
-  silhouette('M82 77Q83 62 93 68Q109 79 108 113Q108 120 100 116Q91 112 83 115Q76 106 82 77Z',lit?'#358987aa':'#2f637679')
-  c.strokeStyle=lit?'#9efef65c':'#a9ddff35'
-  c.stroke(new Path2D('M75 54V82L93 92L99 98L97 106M92 92L96 81M96 100L104 101M93 92L89 104'))
-  c.restore()
- }
- silhouette('M66 91Q69 84 78 89C90 90 94 102 89 116Q79 117 69 111Q60 105 66 91Z',blood||kind===6?'#bf405ab8':'#8c3c5e7d')
- silhouette('M42 130Q42 115 65 117L84 121Q78 130 68 135L47 144Q40 145 42 130Z',bile||kind===5?'#aa673aab':'#87514a78')
- silhouette('M79 118Q81 125 89 121C103 116 103 142 90 146Q83 149 70 143L73 140Q85 140 76 119Z',kind===1?'#cf765f99':'#92566676')
- if(bile||kind===1||kind<0){
-  silhouette('M62 134Q61 144 54 144Q50 137 62 134Z','#9eaf47c4')
-  silhouette('M65 146Q70 140 87 141L100 137Q95 147 78 147Q65 154 65 146Z','#df945e9e')
- }
- for(const side of [-1,1]){
-  c.save()
-  if(side<0){c.translate(150,5);c.scale(-1,1)}
-  silhouette('M88 145C90 134 103 131 106 143Q111 162 101 165Q91 168 89 158Q96 151 88 145Z',kidney&&side>0?'#a35371c9':'#86455969')
-  c.restore()
- }
- c.strokeStyle=kind===1||kind===5?'#ef936e8b':'#ac879751';c.lineWidth=5
- c.stroke(new Path2D('M48 189V158Q47 153 54 155Q76 164 99 151Q104 150 103 159V182Q101 194 91 194H82Q75 194 75 205'))
- c.lineWidth=2.6;c.stroke(new Path2D('M58 169Q72 163 90 169L60 176L89 182L60 187'))
- if(kidney||kind<0){
-  c.lineWidth=1;c.strokeStyle='#f6d983a1';c.stroke(new Path2D('M61 158Q60 185 68 198M88 154Q92 185 82 198'))
-  silhouette('M65 201C65 192 85 192 85 201Q84 208 75 209Q66 208 65 201Z','#dca8567a')
- }
- if(bile){
-  c.lineWidth=1.6;c.strokeStyle='#b2efaa91'
-  c.stroke(new Path2D('M46 127L67 132V138L68 145L64 148M56 141L61 135L67 138M97 139L68 145'))
- }
- const blue='#49c4ff',red='#ff7271',gold='#ffd771',mixed='#c2a1fd'
- function tint(i){
-  if(blood)return i===6||i===14?mixed:i<6||i===15?blue:red
-  if(kind===4||kind===5||kind===6){
-   const exchange=kind===4?4:1
-   return i<exchange?red:i===exchange?mixed:blue
-  }
-  return [null,'#ffba71',exhale?'#ffce7d':'#69ffdb',gold,null,null,null,'#91f3ff','#a7fc8c','#a7fc8c','#ffa5df'][kind]
- }
- function arrow(x,y,a,size){
-  c.save();c.translate(x,y);c.rotate(a+(exhale?Math.PI:0));c.scale(size,size)
-  c.beginPath();c.moveTo(1,0);c.lineTo(-.85,-.78);c.lineTo(-.4,0);c.lineTo(-.85,.78);c.closePath()
-  c.lineWidth=.32;c.strokeStyle='#05192e';c.stroke();c.fillStyle='#fff';c.fill();c.restore()
- }
- let pin=name==='体外'?[46,32]:exhibitPins[rooms[region].kind]
- for(let j=1;j<track.length;j++){
-  const i=j-1,pts=track[j].slice(),live=i===index
-  if(lung===-1&&air)for(let k=0;k<pts.length;k+=2)pts[k]=150-pts[k]
-  if(lung===-1&&blood&&i>=5&&i<=7)for(let k=0;k<pts.length-(i===7?2:0);k+=2)pts[k]=150-pts[k]
-  const prev=track[j-1]
-  let x=prev.at(-2),y=prev.at(-1),len=0
-  if(lung===-1&&(air||blood&&(i===6||i===7)))x=150-x
-  const edges=[]
-  c.beginPath();c.moveTo(x,y)
-  for(let k=0;k<pts.length;k+=2){
-   const dx=pts[k]-x,dy=pts[k+1]-y,d=Math.hypot(dx,dy)
-   edges.push({x,y,dx,dy,d,start:len,angle:Math.atan2(dy,dx)})
-   x+=dx;y+=dy;len+=d;c.lineTo(x,y)
-  }
-  if(journey)c.globalAlpha=i>index?.45:1
-  c.strokeStyle='#061529ae';c.lineWidth=live?4.7:3.6;c.stroke()
-  c.strokeStyle=tint(i);c.lineWidth=live?4:2.4;c.stroke()
-  function locate(t){
-   const e=edges.find(p=>p.start+p.d>=t)||edges.at(-1),v=(t-e.start)/e.d
-   return [e.x+e.dx*v,e.y+e.dy*v,e.angle]
-  }
-  const n=Math.round(len/29)
-  for(let k=0;k<n;k++)arrow(...locate(len*(k+.5)/n),2.95)
-  if(live){
-   let d=len*Math.max(0,Math.min(1,u))
-   if(kind===1&&i===1)d=u<.25?14*u/.25:14+(len-14)*(u-.25)/.75
-   pin=locate(d)
-  }
- }
- c.globalAlpha=1
- mark(...pin)
- if(journey)arrow(...pin,5)
- c.restore()
-}
-
-// Branches share the same passage engine. "from" and "into" are positions on the parent route.
-passages.push(
- {title:'肾脏血流',section:['肾动脉','入球小动脉','肾小球毛细血管','出球小动脉','管周毛细血管','肾静脉'],
-  sizes:[105,78,115,76,102,106],radii:[16,12,11,10,11,17],link:[19,5,5,5,5,19],
-  from:[0,12,.82],into:[0,0,.36],exchange:4,
-  tips:['腹主动脉分出肾动脉，向肾脏送血。','肾内动脉逐级分支，血液经入球小动脉流入肾小球。','青色小点表示水等小分子滤入肾小囊，血细胞仍在血管内。','血液经过出球小动脉继续流动。','部分水和溶质从肾小管重吸收，回到周围的毛细血管。','静脉血逐级汇集，经肾静脉回到下腔静脉。']},
- {title:'肠肝血流',section:['肠系膜上动脉','小肠毛细血管','肠系膜上静脉','肝门静脉','肝血窦','中央静脉','肝静脉'],
-  sizes:[99,108,82,86,119,76,86],radii:[15,10,13,17,13,11,16],link:[6,6,6,4,4,4,4],
-  from:[0,12,.58],into:[0,0,.69],exchange:1,
-  tips:['腹主动脉分出的肠系膜上动脉供应大部分小肠。','许多水溶性营养物质穿过绒毛上皮进入血液。','血液汇入肠系膜上静脉，它通常与脾静脉汇合形成门静脉。','门静脉血经肝内分支进入肝血窦。','这里还有肝动脉供血。肝细胞与血液交换物质。','肝血窦的血液向中央静脉汇集。','血液经肝静脉进入下腔静脉。']},
- {title:'心肌供血',section:['冠状动脉','心肌毛细血管','心大静脉','冠状窦'],
-  sizes:[128,126,92,78],radii:[16,11,13,16],link:[0,0,0,0],
-  from:[0,12,.13],into:[0,1,.59],exchange:1,
-  tips:['左右冠状动脉起自主动脉根部。这里沿左冠状动脉的一支前进。','淡蓝色小点表示氧从血液扩散到心肌。','这一部分心肌的静脉血流入心大静脉。','冠状窦将大部分心肌的静脉血送回右心房。']},
- {title:'滤液与尿液',section:['肾小囊腔','近端小管','髓袢','远端小管','集合管'],
-  sizes:[85,116,106,90,98],radii:[22,14,10,12,16],link:[5,5,5,5,19],into:[3,0,.18],
-  tips:['滤过屏障的另一侧是肾小囊腔，滤液从这里流入近端小管。','刷状缘增大表面积。大量水和有用物质在这里被重吸收。','滤液沿降支深入肾髓质，再沿升支返回。','肾小管继续调节盐和水的平衡。','尿液经集合管和乳头管到达肾乳头，再流入肾小盏。']},
- {title:'肝脏与胆管',section:['肝内胆管','肝总管','胆总管'],
-  sizes:[96,88,121],radii:[11,13,14],link:[4,4,16],into:[1,3,.44],
-  tips:['肝细胞产生的胆汁经毛细胆管汇入肝内胆管。','左右肝管汇成肝总管。这里沿向十二指肠排出的方向观察。','肝总管与胆囊管汇合形成胆总管。胆汁通常与胰液经共同开口排入十二指肠。']},
- {title:'胆囊排空',section:['胆囊','胆囊管'],sizes:[104,85],radii:[23,11],link:[16,16],into:[8,2,.05],
-  tips:['胆囊储存并浓缩胆汁。这里演示进食后胆囊排空。','胆汁经胆囊管流向胆总管。储存胆汁时，胆囊管内的流向相反。']},
- {title:'胰液通道',section:['胰腺小导管','主胰管'],sizes:[83,112],radii:[10,13],link:[16,16],into:[1,3,.44],
-  tips:['胰腺的外分泌部分产生消化液，流入细小导管。','小导管汇入主胰管。这里演示它和胆总管共同开口于十二指肠的情形。']}
-)
 const ports=[]
 function port(spot,angle,label,target,type='out',note=''){
  ports.push({spot,angle,label,target,type,note})
@@ -5570,10 +6115,6 @@ passages.forEach((p,k)=>{
 })
 port([1,1,.13],-Math.PI/2,'喉 → 气管',[2,2],'out','呼吸时空气可以从咽进入喉。切换到呼吸路线后，看到的是气流，食物不会跟着进入气道。')
 port([2,1,.69],Math.PI/2,'咽 → 食管',[1,1,1,.26],'out','吞咽时会厌等结构保护气道，食团经咽进入食管。这里切换到吞咽路线。')
-function spotName([k,i,u]){
- const stops=anatomyStops[k]
- return stops?.[stopIndex(stops,i,u)]?.[2]??passages[k].section[i]
-}
 function barrier(a,b,why){
  for(const [start,end] of [[a,b],[b,a]])port(start,2.82,spotName(end),[end[0],end[1],1,end[2]],'exchange',why)
 }
@@ -6129,6 +6670,130 @@ function makeLifeActor(form){
  return root
 }
 
+// The playable actor is magnified in a separate depth layer. Keep one WebGL context.
+function lifeArt(items,pos,aim){
+ const stage=new T.Scene(),lens=new T.OrthographicCamera(0,1,1,0,.1,2000)
+ lens.position.z=1000
+ const key=new T.DirectionalLight(0xffe9d4,1.75),edge=new T.DirectionalLight(0x89ebff,2.6)
+ key.position.set(-3,5,4);edge.position.set(3,2,-3)
+ stage.add(new T.HemisphereLight(0xfff4f0,0x939fd0,1.3),key,edge)
+ const orbit=new T.Group(),cast=new Map(),loot=new T.Group()
+ stage.add(orbit,loot)
+ const night=new T.Color(0x061326)
+ bloom(orbit,v(0,0,-3),10,0x147c99,.92)
+ bloom(orbit,v(-.8,-.4,-2),4,0x5f4ace,.46)
+ for(const tilt of [-.38,.48]){
+  const ring=new T.Mesh(new T.TorusGeometry(1.4,.004,4,128),new T.MeshBasicMaterial({color:0x70defe,transparent:true,opacity:.42}))
+  ring.rotation.set(1,tilt,tilt);orbit.add(ring)
+  const point=new T.Group()
+  ring.add(point);point.position.x=1.4
+  bloom(point,v(),.3,0xb3ffff,1)
+ }
+ const dust=[]
+ for(let i=0;i<550;i++)dust.push(6*Math.sin(17.3*i),4*Math.sin(.73*i),-3)
+ orbit.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(dust,3)),new T.PointsMaterial({size:1.8,sizeAttenuation:false,color:0x85e6ff,transparent:true,opacity:.55})))
+ const avatar=new T.Group()
+ // Keep the player legible among the other red cells, with one draw call for the trail.
+ const halo=bloom(stage,v(),1,0x36ffec,.8)
+ const trail=new T.InstancedMesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:0x9bffee}),10)
+ const tail=Array.from({length:trail.count},()=>v())
+ trail.frustumCulled=false
+ stage.add(trail)
+ stage.add(avatar)
+ let actor,macro,dusk
+ function model(form,step){
+  const human=['fetus','baby','child','adult','elder'].includes(form)
+  const key=human&&step?form+step:form
+  if(!cast.has(key)){
+   let m
+   if(human)m=makeAgeActor(form,step)
+   else if(form==='germ'){
+    m=new T.Group()
+    for(const side of [-1,1]){
+     const cell=new T.Mesh(new T.SphereGeometry(.49,16,12),new T.MeshPhongMaterial({color:0x1ce0aa,shininess:80}))
+     cell.position.x=.42*side;m.add(cell)
+    }
+   }else m=makeLifeActor(form)
+   cast.set(key,m)
+  }
+  return cast.get(key)
+ }
+ const tokens=new Map()
+ function set(form,goal,clearance=false,step){
+  avatar.clear();loot.clear()
+  actor=model(form,step);avatar.add(actor)
+  actor.position.set(0,0,0);actor.scale.setScalar(1)
+  macro=clearance?model('macro'):null
+  if(macro)avatar.add(macro)
+  orbit.visible=!!life.picking
+  if(life.memorial){
+   if(!dusk){dusk=makeDusk();stage.add(dusk)}
+   const bounds=new T.Box3().setFromObject(actor)
+   dusk.userData.shadow.position.y=bounds.min.y
+   dusk.userData.shadow.scale.set((bounds.max.x-bounds.min.x)*2,.42,1)
+  }
+  if(dusk)dusk.visible=!!life.memorial
+  stage.background=life.picking||life.memorial?night:null
+  if(goal){
+   if(!tokens.has(goal))tokens.set(goal,items.map(()=>model(goal).clone()))
+   items.forEach((item,i)=>{
+    item.token=tokens.get(goal)[i]
+    item.token.scale.setScalar(21);loot.add(item.token)
+   })
+  }
+ }
+ function resize(){
+  lens.right=innerWidth;lens.top=innerHeight;lens.updateProjectionMatrix()
+ }
+ function resetTrail(){
+  for(const point of tail)point.set(.5,.5,0)
+ }
+ function draw(box,r,angle,dt,t,started,total){
+  const {width:w,height:h,left,top}=box
+  const cx=left+w/2,cy=innerHeight-top-h/2
+  const a=life.flight
+  if(life.memorial){
+   dusk.position.set(cx,cy,-290);dusk.scale.setScalar(r)
+  }
+  orbit.position.set(cx,cy,-270);orbit.scale.setScalar(r);orbit.rotation.z=t*.08
+  avatar.position.set(left+w*pos.x,innerHeight-top-h*pos.y,0)
+  halo.visible=trail.visible=!!a
+  if(a){
+   halo.position.copy(avatar.position);halo.position.z=-100
+   halo.scale.setScalar(5.4*r)
+   const follow=1-Math.exp(-dt*28)
+   for(let i=0;i<tail.length;i++){
+    const point=tail[i],target=tail[i-1]||pos
+    point.x+=(target.x-point.x)*follow
+    point.y+=(target.y-point.y)*follow
+    dummy.position.set(left+w*point.x,innerHeight-top-h*point.y,-95)
+    dummy.scale.setScalar(r*.12*(1-i/tail.length));dummy.updateMatrix()
+    trail.setMatrixAt(i,dummy.matrix)
+   }
+   trail.instanceMatrix.needsUpdate=true
+  }
+  avatar.rotation.y=(a?(aim.x-pos.x)*.76:angle)+.18*Math.sin(t*.67)
+  avatar.rotation.z=a?(pos.x-aim.x)*.8:0
+  avatar.scale.setScalar(r*(reduced?1:.7+.3*T.MathUtils.smoothstep(started,0,.35)))
+  actor.userData.tick?.(t,total?1-items.length/total:life.goal?1:0)
+  if(macro){
+   // The spent cell shrinks inside the engulfing macrophage.
+   const u=reduced?1:T.MathUtils.smoothstep(started,.55,3.2)
+   macro.position.set(-1.22+1.22*u,0,0);macro.scale.setScalar(.63+.37*u)
+   actor.position.set(.65-.42*u,.12,.18)
+   actor.scale.setScalar(.59-.42*u)
+  }
+  for(const {x,y,token} of items)if(token){
+    token.position.set(left+x*w,innerHeight-top-y*h,145)
+    token.rotation.z=.37*Math.sin(t*2+x*8)
+  }
+  if(!stage.background){renderer.autoClear=false;renderer.clearDepth()}
+  renderer.render(stage,lens)
+  renderer.autoClear=true
+ }
+ return {set,draw,resize,resetTrail}
+}
+
 // A quiet horizon behind the object left at the end of each life.
 function makeDusk(){
  const root=new T.Group(),sky=new T.PlaneGeometry(48,18,1,24)
@@ -6480,581 +7145,6 @@ function makeAgeActor(form,step){
  return root
 }
 
-// Each stop is an organ exhibit or a [passage, section, position] close-up.
-// The choices select possible events, not conscious decisions by cells or predictions.
-const lives={
- red:{name:'红细胞',form:'red',intro:'从一小份铁开始，亲历造血、送氧和衰老。红细胞被清除后，铁还能去哪？',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4045156/',steps:{
-  start:[7,'precursor','造血原料','我还没有变成红细胞','我是红骨髓里的幼红细胞。把铁送来，我就能用它和其他原料合成血红蛋白。','iron',{'排出细胞核':'born'}],
-  born:[[0,0,.25],'red','诞生','第一次进入血流','脱核后，我从网织红细胞逐渐成熟。现在我是一枚双凹圆盘，正从下半身随静脉血回到右心。',null,{'经右心前往肺':'load'}],
-  load:[[0,6,.25],'red','携氧','肺泡就在薄壁的另一边','氧气穿过肺泡壁和毛细血管壁，和我体内的血红蛋白结合。我会经肺静脉回到左心。','oxygen',{'给腿部送氧':'leg','给心肌送氧':'heart'}],
-  leg:[[0,14,.35],'red','工作','长跑的最后一公里','我沿主动脉和腿部动脉来到肌肉旁，放出氧气。这样的往返会重复许多次。',null,{'继续循环到衰老':'old','遇到提前受损':'early'}],
-  heart:[[6,1,.25],'red','工作','给心脏自己供氧','从主动脉根部转入冠状动脉，我把氧交给心肌。有一天，我变得不再柔软。',null,{'走完约 120 天':'old','遇到提前受损':'early'}],
-  old:[18,'red','衰老','过不了脾脏的窄缝','约 120 天后，我不像年轻时那样容易变形。脾脏红髓里的巨噬细胞吞下并拆解了我。接下来跟着铁走。',null,{'再去造血':'reuse','送去储存':'store'}],
-  reuse:[7,'iron','回收','下一枚红细胞的起点','这枚红细胞的一生结束了。回收的铁搭上转铁蛋白，又被骨髓里的幼红细胞利用。'],
-  store:[4,'iron','储备','留在肝脏的铁','红细胞已经被清除。铁可以由铁蛋白储存起来，等身体以后需要时再动用。'],
-  early:[18,'red','提前退场','没走满一生','这次，我的细胞膜提前受损，很快被脾脏里的巨噬细胞清除。约 120 天是平均寿命，每一枚都可能不同。']
- }},
- white:{name:'中性粒细胞',form:'white',intro:'从骨髓出发，扮演一种白细胞。巡逻、追踪炎症信号，或迎战细菌。',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10050134/',steps:{
-  start:[7,'precursor','骨髓造血','长出分叶的核','我来自造血干细胞。经过多次分裂和成熟，细胞核逐渐分叶，胞质里装满了颗粒。',null,{'成熟后进入血液':'patrol'}],
-  patrol:[[0,0,.34],'white','巡逻','血液里传来信号','平时我在血管里巡逻。如果组织发出炎症信号，我可以贴近血管壁，再穿过内皮细胞之间的缝隙。',null,{'皮肤有伤口':'skin','肺里有感染':'lung','今天很平静':'quiet'}],
-  skin:[12,'white','离开血管','循着信号来到伤口','我从附近的小静脉穿出，沿化学信号爬到皮肤受损处。把细菌包进细胞里，再用颗粒中的物质分解它们。','germ',{'等待清理':'healed'}],
-  lung:[1,'white','进入肺泡','在肺里迎战细菌','我经过肺部毛细血管，从血液进入发炎的肺组织，再来到肺泡腔。周围还有许多同伴。','germ',{'炎症逐渐消退':'clear'}],
-  healed:[12,'white','伤口清理','把现场交给巨噬细胞','战斗后我进入凋亡。巨噬细胞收走我的残骸，周围组织继续修复。'],
-  clear:[1,'white','肺泡清理','最后一次交接','我完成任务后凋亡。肺泡里的巨噬细胞清除我和其他残骸，炎症逐渐消退。'],
-  quiet:[18,'white','自然更新','没有遇见敌人','这次没有感染。我衰老后在脾脏被清除，骨髓还会不断补充新的中性粒细胞。']
- }},
- platelet:{name:'血小板',form:'platelet',intro:'从巨核细胞分出，接到血管破损的信号。相同的聚集反应，也可能堵塞血管。',source:'https://my.clevelandclinic.org/health/body/22879-platelets',steps:{
-  start:[7,'precursor','诞生之前','一小片细胞质','骨髓里的巨核细胞伸出长长的突起。我从突起上分离出来，成了一片没有细胞核的血小板。',null,{'进入循环':'patrol'}],
-  patrol:[[0,12,.14],'platelet','巡行','血管壁还完整吗？','我穿过左心进入主动脉。完整的血管内壁让我保持静息。换一种遭遇，看我的命运如何变化。',null,{'手指擦伤':'cut','冠脉斑块破裂':'risk','平稳循环':'aged'}],
-  cut:[12,'platelet','止血','抓住破口','我在伤口附近黏住暴露的结构，伸出突起，招呼其他血小板赶来。','platelet',{'一起封住破口':'repair'}],
-  risk:[[6,0,.32],'platelet','意外激活','冠状动脉里的裂口','冠脉斑块破裂，内部物质暴露在血液中。我和伙伴开始在管腔里聚集。','platelet',{'看血栓形成':'blocked'}],
-  repair:[12,'clot','止血完成','临时的补丁','纤维蛋白网加固了血小板栓。伤口修复后，凝块逐渐被分解，我也被清除。'],
-  blocked:[[6,0,.54],'clot','血栓','堵在了不该堵的地方','我被消耗在血栓里，失去了自由流动的能力。如果血栓挡住冠脉，心肌可能缺氧。'],
-  aged:[4,'platelet','自然清除','安静的七到十天','我没有遇到伤口。衰老的血小板会被肝脏或脾脏清除，新的血小板接着巡行。']
- }},
- oxygen:{name:'氧气',form:'oxygen',intro:'你是一对相连的氧原子。从鼻腔到肺泡，有机会搭上红细胞，也可能原路呼出。',source:'https://www.nhlbi.nih.gov/health/lungs/breathing-benefits',steps:{
-  start:[[2,0,.25],'oxygen','吸气','一次深呼吸','我是空气中的一个氧分子。跟着这口气，我从鼻腔经过咽、喉和气管，再走进越来越细的支气管。',null,{'抵达肺泡':'air'}],
-  air:[[2,6,.59],'oxygen','交换','隔着一层薄壁','不是所有吸入的氧都会进入血液。看看这次我是在呼气时离开，还是扩散到肺毛细血管里。',null,{'穿过薄壁':'blood','留在气腔':'exhaled'}],
-  blood:[[0,6,.39],'oxygen','运输','寻找血红蛋白','我在肺毛细血管里寻找一枚红细胞，与其中的血红蛋白结合，再经肺静脉和左心进入体循环。','red',{'送往骨骼肌':'muscle','送往心肌':'heart'}],
-  muscle:[3,'water','肌肉供能','我成了水的一部分','我离开血液进入肌肉细胞。在许多线粒体反应的末端，氧接受电子并与氢离子结合成水，帮助细胞制造 ATP。'],
-  heart:[0,'water','心脏供能','陪伴一次心跳','从冠脉进入心肌后，我在线粒体中被还原成水。这个过程帮助心肌获得持续跳动所需的能量。'],
-  exhaled:[[2,0,.31,-1],'oxygen','呼气','下一口空气','我从肺泡沿支气管、气管、喉和咽回到鼻腔，随呼气离开身体。我的两个氧原子仍连在一起。']
- }},
- water:{name:'水分子',form:'water',intro:'两个氢原子和一个氧原子的旅程。从一口水开始，看看肾脏与皮肤怎样调节水分。',source:'https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work',steps:{
-  start:[[1,0,.18],'water','喝水','我在杯子里就已经是水','我随一口水来到了嘴里。吞咽后，我会依次经过咽、食管和胃，进入小肠。',null,{'咽下这口水':'absorb'}],
-  made:[24,'water','接力 · 代谢水','在细胞里诞生','我是氧参与细胞呼吸后生成的水分子。离开细胞后，我能与体液中的水交换，接下来跟我去哪里？',null,{'随血流去肾脏':'filter','来到汗腺':'sweat'}],
-  absorb:[[1,4,.25],'water','吸收','穿过绒毛表面','我穿过肠壁，随门静脉经过肝脏，又经过心肺循环来到全身。带我穿过标记的三个路点。','gate',{'流向肾脏':'filter','来到汗腺':'sweat'}],
-  filter:[[4,2,.33],'water','滤过','离开肾小球','我穿过滤过屏障进入肾小囊。血细胞留在血管内，我和其他小分子一起进入肾小管。',null,{'沿肾小管前进':'tubule'}],
-  tubule:[[7,1,.35],'water','重吸收','回到血里，还是继续走？','大部分滤出的水都会回到血中。跟着一个分子走，看看两种可能。',null,{'被重吸收':'back','留在管内':'urine'}],
-  urine:[[3,2,.31],'water','输送','顺着输尿管向下','我随尿液经集合管、肾盏和肾盂来到输尿管。管壁的蠕动把我送进膀胱。','gate',{'等到排尿':'out'}],
-  out:[[3,4,.83],'water','排尿','从尿道离开身体','我在膀胱里暂时停留。排尿时，膀胱收缩，我跟着尿液从尿道外口离开身体。'],
-  back:[[4,4,.28],'water','回到循环','被身体留了下来','我穿过肾小管壁，被周围的毛细血管收回。旅程暂时结束，水分子还会在体内流动。'],
-  sweat:[12,'water','散热','从皮肤表面蒸发','我从血液来到汗腺，经汗管到达皮肤表面。蒸发带走热量，水分子进入了空气。']
- }},
- glucose:{name:'葡萄糖',form:'glucose',intro:'从一口米饭里的淀粉出发。成为肌肉的燃料，或暂时留在肝脏。',source:'https://www.ncbi.nlm.nih.gov/books/NBK545201/',steps:{
-  start:[[1,0,.2],'starch','食物原料','藏在淀粉链里','我还是淀粉链上的一个葡萄糖单元。咀嚼时唾液淀粉酶开始拆链，食团随后经过食管和胃。',null,{'进入小肠':'sugar'}],
-  sugar:[[1,4,.22],'glucose','消化与吸收','终于独立了','胰淀粉酶和小肠表面的酶接力，释放出葡萄糖。我穿过小肠上皮进入绒毛里的毛细血管。',null,{'沿门静脉去肝脏':'liver'}],
-  liver:[[5,4,.23],'glucose','分配','一顿饭后的岔路','经过肠系膜静脉和肝门静脉，我来到肝血窦。肝细胞可以摄取我，我也可能随血液离开。','gate',{'留下来储存':'store','送往肌肉':'work'}],
-  work:[3,'glucose','肌肉活动','冲刺还是慢跑？','肌肉细胞摄取了我。多种供能方式能同时发生，选择一次要追踪的代谢去向。',null,{'追踪有氧氧化':'burn','追踪乳酸生成':'lactate'}],
-  store:[4,'glycogen','储存','加入肝糖原','我的葡萄糖单元被接入有许多分支的糖原分子。两餐之间，肝脏还可以分解糖原来维持血糖。'],
-  burn:[24,'co2','氧化','变成了二氧化碳','经过一系列反应，我的碳原子最终进入二氧化碳。细胞获得 ATP，二氧化碳由血液送往肺部呼出。'],
-  lactate:[3,'lactate','转化','碳原子还有下一站','这次糖酵解产生的丙酮酸被转成乳酸。乳酸还能被其他组织利用，或经血液回到肝脏，再转成葡萄糖。']
- }},
- iron:{name:'铁元素',form:'iron',intro:'扮演食物里的一份铁。跟着运输蛋白找到骨髓，或加入肝脏的储备。',source:'https://www.ncbi.nlm.nih.gov/books/NBK448204/',steps:{
-  start:[[1,3,.1],'iron','食物原料','离开食物','我是一份膳食铁。食物经过胃的消化，我来到十二指肠，面前是小肠上皮。',null,{'被肠道吸收':'transfer','没有被吸收':'exit'}],
-  transfer:[[5,3,.35],'iron','运输','搭上转铁蛋白','我从肠上皮细胞进入血浆，与转铁蛋白结合。它能把我带到需要铁的细胞。',null,{'骨髓需要铁':'marrow','肝脏储存铁':'reserve'}],
-  marrow:[7,'precursor','合成','成为血红蛋白的一部分','幼红细胞接收了我，把我装进血红素。血红素与珠蛋白组成血红蛋白。','iron',{'跟随新红细胞':'reborn'}],
-  reborn:[[0,6,.28],'red','再出发','从食物到运氧','现在我在一枚红细胞的血红蛋白里，可以与氧暂时结合。即使将来红细胞被清除，铁也可能再次被利用。'],
-  reserve:[4,'iron','储备','安顿在肝细胞','铁蛋白把我储存起来。身体需要时，我还有机会被释放，再次进入血液。'],
-  exit:[[1,6,.87],'iron','离开','随残渣走完全程','这次我留在肠腔里，随内容物经过小肠和结肠，最终随粪便离开身体。']
- }},
- mono:{name:'单核细胞',form:'monocyte',intro:'从血液进入组织，变成巨噬细胞。你要接手一处伤口，还是去肺泡打扫战场？',source:'https://my.clevelandclinic.org/health/body/22110-monocytes',steps:{
-  start:[7,'precursor','造血','从骨髓出发','我在骨髓里逐渐成熟，长出一个弯弯的细胞核。现在，我要作为单核细胞进入血液。',null,{'进入静脉':'patrol'}],
-  patrol:[[0,0,.31],'monocyte','巡逻','听见组织的呼救','我随着血流回心。哪里发出炎症信号，我就可能在哪里离开血管，分化成巨噬细胞。',null,{'手指划伤':'hand','肺里发炎':'lung'}],
-  hand:[12,'macro','分化','穿过血管壁','经过心肺循环，我到达伤口附近，从血管进入组织，逐渐成为巨噬细胞。现场还剩下什么？',null,{'细菌还在':'fight','炎症消退':'skin'}],
-  fight:[12,'macro','吞噬','把细菌包起来','我伸出细胞膜包住细菌，再把装着细菌的小泡和溶酶体融合，分解里面的东西。','germ',{'等待组织修复':'repair'}],
-  skin:[12,'macro','接力清理','接过中性粒细胞的工作','中性粒细胞完成任务后凋亡。我认出它们表面的信号，把残骸收进体内。','white',{'送出修复信号':'resolve'}],
-  lung:[[0,6,.36],'monocyte','抵达肺部','肺泡外的毛细血管','我经过右心，来到发炎的肺泡旁。接下来，我会穿过血管壁进入肺组织。',null,{'进入发炎的肺泡':'air'}],
-  air:[1,'macro','分化','协助肺泡里的伙伴','肺里本来就有驻守的巨噬细胞。我从血液赶来，分化后和它们一起清扫凋亡的中性粒细胞。','white',{'肺泡逐渐恢复':'breathe'}],
-  repair:[12,'macro','修复','留在新生的组织里','细菌逐渐被清除，我释放信号帮助修复。伤口愈合后，我还会在这里停留一段时间。'],
-  resolve:[12,'macro','消退','最后的清扫','残骸清理完毕，炎症逐渐平息。这次，我也进入凋亡，剩下的部分由其他吞噬细胞回收。'],
-  breathe:[1,'macro','恢复','留守肺泡','这次炎症过去后，我留在肺中，继续吞噬随呼吸进入的微小颗粒。']
- }},
- co2:{name:'二氧化碳',form:'co2',intro:'跟随肌肉细胞里的一颗碳原子。它可以被呼出去，也可能暂时变成碳酸氢根。',source:'https://www.ncbi.nlm.nih.gov/books/NBK532988/',steps:{
-  start:[24,'co2','生成','肌肉里的碳','细胞分解营养物质时，某些反应释放二氧化碳。我从细胞里扩散出来，进入附近的毛细血管。',null,{'跟随血液':'blood'}],
-  blood:[[0,14,.41],'co2','运输','搭哪一班车？','一部分二氧化碳直接溶在血里。更多会进入红细胞，转成碳酸氢根。有些也能与血红蛋白的蛋白质部分结合。',null,{'直接溶解':'dissolve','进入红细胞':'convert'}],
-  dissolve:[[0,6,.38],'co2','肺循环','抵达肺毛细血管','我随静脉血回到右心，经过肺动脉来到肺部。肺泡内二氧化碳分压更低，我可以向那里扩散。',null,{'扩散进肺泡':'air'}],
-  convert:[[0,15,.28],'bicarb','转化','暂时换了样子','在红细胞内，碳酸酐酶加速我和水的反应。形成的碳酸氢根移入血浆，氯离子反向进入红细胞。','gate',{'在肺部还原':'return','留在血浆中':'buffer'}],
-  return:[[0,6,.32],'co2','逆反应','重新成为二氧化碳','碳酸氢根回到红细胞，经过反应又变成二氧化碳和水。我的碳原子终于可以进入肺泡。',null,{'跟着呼气离开':'breath'}],
-  air:[[2,6,.54,-1],'co2','换气','从肺泡往外走','我穿过气血屏障来到肺泡。呼气时，沿支气管、气管和咽喉返回鼻腔。',null,{'呼出体外':'out'}],
-  breath:[[2,6,.54,-1],'co2','换气','赶上一次呼气','我已经从血液扩散到肺泡。现在跟随呼出的气流，看看空气经过哪些地方。',null,{'呼出体外':'again'}],
-  out:[[2,0,.13,-1],'co2','呼出','从肌肉到空气','这段路上，我以溶解的二氧化碳随血液来到肺部，最后随呼气从鼻孔回到空气中。'],
-  again:[[2,0,.13,-1],'co2','呼出','变回气体的那一刻','旅途中我曾以碳酸氢根的形式运输。现在，我又变成了二氧化碳，和这口气一起离开身体。'],
-  buffer:[[0,7,.45],'bicarb','保留','留在血液里的缓冲剂','经过肺部时，这颗碳原子仍留在血浆的碳酸氢根中。碳酸氢根能结合氢离子，帮助缓冲酸碱变化。']
- }},
- calcium:{name:'钙离子',form:'calcium',intro:'从一口牛奶开始。穿过肠壁，参与骨骼矿化，或随身体的废物离开。',source:'https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/',steps:{
-  start:[[1,0,.19],'calcium','食物','一口牛奶里的钙','我和一口牛奶一起进入口腔。吞咽后，经过食管和胃，我随食糜进入小肠。',null,{'穿过幽门':'gut'}],
-  gut:[[1,3,.16],'calcium','吸收','能不能穿过小肠？','小肠可以吸收一部分钙。活性维生素 D 有助于肠道吸收钙，仍会有一部分钙留在肠腔里。',null,{'被吸收':'plasma','留在肠腔':'stool'}],
-  plasma:[[5,1,.4],'calcium','运输','进入血液','穿过肠上皮后，我来到绒毛里的毛细血管。经过门静脉、肝脏和心肺循环，接下来跟我去哪儿？',null,{'参与造骨':'bone','随血流去肾脏':'kidney'}],
-  bone:[7,'calcium','矿化','让骨骼坚硬起来','成骨细胞制造了含胶原的骨基质。把周围的钙离子聚到一起，它们能和磷酸根等共同形成矿物晶体。','calcium',{'加入骨基质':'crystal'}],
-  kidney:[[7,0,.32],'calcium','滤过','从血液进入滤液','我以游离钙离子通过肾小球滤过屏障。多数滤出的钙会被重吸收，这次追踪留在小管内的少数。',null,{'沿肾小管前进':'duct'}],
-  duct:[[7,4,.36],'calcium','排出','来到集合管','我没有被重吸收，跟着尿液经过肾盏、肾盂和输尿管，最后在膀胱等待排尿。',null,{'排尿':'urine'}],
-  crystal:[7,'mineral','储存','骨小梁中的一枚晶体','我成了骨矿物的一部分。未来骨骼重塑时，我仍有机会回到血液。'],
-  urine:[[3,4,.83],'calcium','排出','经过肾脏的旅客','我跟随尿液经尿道排出。肠道吸收、骨骼交换和肾脏调节，共同影响血液中的钙。'],
-  stool:[[1,6,.87],'calcium','未吸收','穿过肠道的钙','这一次，我始终留在肠腔里，经过结肠和直肠，随粪便排出。']
- }},
- amino:{name:'甘氨酸',form:'amino',intro:'从食物蛋白里拆出一个氨基酸。是加入新的蛋白质，还是去骨髓参与合成血红素？',source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8015690/',steps:{
-  start:[[1,2,.26],'protein','原料','藏在蛋白质里','我是蛋白质长链里的一个甘氨酸残基。胃酸使蛋白质展开，胃蛋白酶开始把长链剪短。',null,{'进入小肠':'absorb'}],
-  absorb:[[1,4,.22],'amino','消化','从长链里释放','胰腺和小肠的消化酶继续分解短肽。现在我是一枚游离的甘氨酸，穿过小肠上皮，进入血液。','gate',{'流入肝门静脉':'liver'}],
-  liver:[[5,3,.32],'amino','分配','来到肝脏前的岔路','肝脏可以利用我。我也可以经过肝脏，随循环到达其他组织，成为合成新物质的原料。',null,{'参与蛋白合成':'build','去骨髓':'marrow','追踪氮原子':'nitrogen'}],
-  build:[3,'amino','合成','寻找氨基酸伙伴','我进入肌肉细胞。核糖体按照信使 RNA 的指令，把各种氨基酸连接成一条新链。','amino',{'看蛋白质折叠':'protein'}],
-  marrow:[7,'precursor','造血','与铁相遇之前','在幼红细胞的线粒体里，甘氨酸和琥珀酰辅酶 A 参与合成血红素的第一步。经过多步反应，还需要铁。','iron',{'跟随新生红细胞':'heme'}],
-  nitrogen:[4,'urea','代谢','只追踪我的氮','甘氨酸分解后，氮可以经肝脏的尿素循环进入尿素。现在跟着这颗氮原子，看看它怎么离开身体。',null,{'经肾脏滤过':'filter'}],
-  filter:[[7,0,.27],'urea','滤过','肾小囊里的尿素','尿素从血液滤入肾小囊。有些尿素会被重吸收，这次我随管内液体继续前进。',null,{'随尿液前进':'waste'}],
-  protein:[3,'protein','合成','成为肌肉的一部分','新生的链折叠成蛋白质。我成为其中的一个残基，直到蛋白质更新，又可能被拆出来。'],
-  heme:[7,'red','造血','把一部分留给血红素','我的部分原子进入血红素。它和珠蛋白一起组成血红蛋白，接下来可以跟着红细胞运氧。'],
-  waste:[[7,4,.72],'urea','排泄','氮原子的归途','我的氮留在集合管里的尿素中。尿液接下来会经过肾盏、肾盂和输尿管，到达膀胱，最终经尿道排出。']
- }},
- human:{name:'人的一生',form:'adult',intro:'从精子与卵子相遇，到第一口呼吸、成长、老去与告别。选择你想经历的人生片段。',source:'https://medlineplus.gov/ency/article/002398.htm',steps:{
-  start:[20,'ovum','生命起点','两个细胞相遇','这次从卵子开始。卵子从卵巢排出后进入输卵管，在这里遇到一枚精子。','sperm',{'形成受精卵':'zygote'}],
-  zygote:[20,'egg','受精','从一个细胞开始','精子与卵子结合，形成受精卵。接下来，在向子宫移动的途中，我会一分为二，再分成四个细胞……',null,{'开始分裂':'grow'}],
-  grow:[20,'morula','发育','从一个细胞到许多个','我分裂成了一团细胞。接下来会形成囊胚，在子宫内膜着床。随着胚胎发育，器官逐渐形成。',null,{'在子宫中长大':'womb'}],
-  womb:[20,'fetus','胎儿期','出生之前','羊水环绕着我。现在我通过胎盘和脐带获得氧和营养，还没有用肺来呼吸空气。',null,{'迎接出生':'birth'}],
-  birth:[1,'baby','出生','第一口呼吸','出生前，我通过胎盘获得氧。出生后，随着最初几次呼吸，肺逐渐充气，开始承担气体交换。','oxygen',{'长大一点':'child'}],
-  child:[9,'child','童年','今天想学点什么？','大脑在成长。练习新技能时，神经细胞之间的连接也在改变。选择一段想带进成年生活的记忆。',null,{'学会跑步':'run','学会弹琴':'music','认识自然':'garden'}],
-  run:[3,'adult','成年','从第一步到马拉松','我和朋友一起训练。跑起来时，心跳加快，血液把更多氧送到正在工作的肌肉。老了以后，我想……','oxygen',{'和老友散步':'walk','开辟一片菜园':'seed'}],
-  music:[2,'adult','成年','我的第一场演出','跟着亮圈弹一段旋律。反复练习让手指动作和听觉配合得更好。多年后，离开舞台的我想……','notes',{'教学生弹琴':'teach','和老友散步':'walk'}],
-  garden:[6,'adult','成年','收获一个小菜园','从认识一粒种子，到给家人做一顿饭。我吃下的谷物提供淀粉，消化后释放葡萄糖。老了以后，我想……','glucose',{'留种给邻居':'seed','和老友散步':'walk'}],
-  walk:[3,'elder','老年','清晨的散步','肌肉力量随年龄改变。我慢了下来，依旧和老朋友结伴走过清晨的公园。',null,{'走到生命终点':'park'}],
-  teach:[2,'elder','老年','最后一堂钢琴课','手指不再像年轻时那样灵活。我把练了几十年的曲子，一小节一小节地教给学生。',null,{'走到生命终点':'song'}],
-  seed:[12,'elder','老年','手心里的种子','手上的皮肤薄了，掌纹更深了。春天，我把留了许多年的种子送给邻居。',null,{'走到生命终点':'spring'}],
-  park:[0,'elder','告别','公园的小路','多年后，我的心跳与呼吸永久停止，生命结束。老朋友还会沿着那条小路散步，讲起我们第一次见面的事。'],
-  song:[0,'elder','告别','还在响的琴声','多年后，我的心跳与呼吸永久停止，生命结束。学生们在一场音乐会上，再次弹起那首曲子。'],
-  spring:[0,'elder','告别','第二年的春天','多年后，我的心跳与呼吸永久停止，生命结束。邻居把种子播进土里，第二年春天又长出了新芽。']
- }}
-}
-
-let life=null,lifeView
-const lifeBook={}
-const lifeGoals={iron:'收集铁',oxygen:'收集氧气',red:'靠近红细胞',platelet:'聚集血小板',germ:'吞噬细菌',glucose:'收集葡萄糖',sperm:'与精子相遇',gate:'沿路点前进',notes:'按顺序弹奏',white:'清除凋亡细胞',amino:'收集氨基酸',calcium:'收集钙离子'}
-const handoffs={
- 'iron.reborn':['接力红细胞','red','load'],
- 'amino.heme':['接力红细胞','red','born'],
- 'glucose.burn':['接力二氧化碳','co2','blood'],
- 'white.healed':['接力巨噬细胞','mono','skin'],
- 'oxygen.muscle':['接力水分子','water','made'],
- 'oxygen.heart':['接力水分子','water','made'],
- 'red.reuse':['再造红细胞','red','born']
-}
-function readLives(){
- let saved
- try{saved=JSON.parse(localStorage.getItem('bodyLives.v1'))}catch{}
- for(const [id,role] of Object.entries(lives)){
-  const entry=saved?.[id],steps=role.steps
-  const ends=Object.keys(steps).filter(k=>!steps[k][6])
-  const found=ends.filter(k=>Array.isArray(entry?.found)&&entry.found.includes(k))
-  const path=entry?.path
-  const valid=Array.isArray(path)&&path.length<=Object.keys(steps).length&&
-   (path[0]==='start'||Object.values(handoffs).some(([,r,k])=>r===id&&k===path[0]))&&
-   path.every((k,i)=>!i||Object.values(steps[path[i-1]][6]||{}).includes(k))
-  const best=entry?.best
-  lifeBook[id]={found,path:valid?path:[],ready:valid&&entry.ready===true,best:[1,2,3].includes(best)?best:0}
- }
-}
-function saveLives(){
- try{localStorage.setItem('bodyLives.v1',JSON.stringify(lifeBook))}catch{}
-}
-function exitLife(){
- life=null
- document.body.classList.remove('living','choosing')
- $('#lifeLayer').hidden=true
- $('#lifeTrack').hidden=true
- $('#lifeArena').replaceChildren()
-}
-function lifeButton(parent,name,action){
- const b=document.createElement('button')
- b.textContent=name;b.onclick=action
- $(parent).append(b)
- return b
-}
-function chooseLife(id='red'){
- if(!Object.prototype.hasOwnProperty.call(lives,id))id='red'
- if(!lifeView){lifeView=lifeStudio();readLives()}
- release()
- life={id,picking:true}
- $('#lifeTrack').hidden=true
- document.body.classList.add('living','choosing')
- $('#lifeLayer').hidden=$('#lifeActions').hidden=$('#lifeNote').hidden=$('#lifeRoster').hidden=false
- $('#lifePick').hidden=$('#lifeMission').hidden=true
- $('#lifeLog').textContent='结局图鉴'
- $('#lifePanel').classList.remove('ended')
- const role=lives[id],book=lifeBook[id]
- $('#lifeLabel').textContent='生命历程　·　选择角色'
- $('#lifeCount').textContent='结局 '+Object.values(lifeBook).reduce((n,b)=>n+b.found.length,0)+' / '+Object.keys(lives).length*3
- $('#lifeTitle').textContent=role.name
- $('#lifeText').textContent=role.intro
- $('#lifeRoster').replaceChildren()
- for(const [key,r] of Object.entries(lives)){
-  const b=lifeButton('#lifeRoster',r.name,()=>chooseLife(key))
-  b.setAttribute('aria-pressed',key===id)
-  b.setAttribute('aria-label',r.name+'，已解锁 '+lifeBook[key].found.length+' 个结局')
-  const dots=document.createElement('i')
-  for(let i=0;i<3;i++)dots.appendChild(document.createElement('b')).classList.toggle('got',i<lifeBook[key].found.length)
-  b.append(dots)
- }
- $('#lifeActions').replaceChildren()
- lifeButton('#lifeActions','从起点出发',()=>lifeStep(id,['start'])).id='lifeBegin'
- if(book.path.length)lifeButton('#lifeActions',role.steps[book.path.at(-1)][6]?'继续上次':'回看结局',()=>lifeStep(id,book.path,book.ready))
- lifeView.set(role.form)
-}
-function advanceLife(next){
- const {id,path}=life,role=lives[id],site=role.steps[next][0]
- const arrive=()=>lifeStep(id,[...path,next])
- // A branch starts at its junction. Crossing a tissue barrier remains a scene change.
- const target=Array.isArray(site)&&(voyage?.kind===site[0]?site:passages[site[0]].from)
- if(reduced||!target||!voyage?.sail(target))return arrive()
- const a=life.flight
- a.arrive=arrive
- $('#lifeLabel').textContent=role.name+'　·　'+(target[3]===-1?'呼气':'随流飞行')
- $('#lifeTitle').textContent=$('#here').textContent+' → '+a.dest
- $('#lifeText').textContent='拖动角色或点金环。每段有 3 枚，错过也能抵达。'
- $('#lifeCount').textContent='金环 0 / 3'
- $('#lifeTrack').hidden=false
- $('#lifeTrack i').style.transform='scaleX(0)'
- $('#lifeActions').replaceChildren()
- const pause=lifeButton('#lifeActions','暂停',()=>{
-  a.paused=!a.paused
-  a.marker.disabled=a.paused
-  pause.textContent=a.paused?'继续飞行':'暂停'
-  pause.setAttribute('aria-pressed',String(a.paused))
- })
- pause.id='lifePause'
- lifeButton('#lifeActions','直接抵达',arrive).id='lifeSkip'
- lifeView.startFlight()
-}
-function lifeStep(id,path,ready=false){
- const role=lives[id],book=lifeBook[id],key=path.at(-1)
- const [site,form,phase,title,description,goal,actions]=role.steps[key]
- if(Array.isArray(site)){
-  const [kind,index,u,dir=1]=site
-  beginTrip(kind,index,dir,u);voyage.stop()
- }else warp(site)
- life={id,path,goal,remaining:0,memorial:id==='human'&&!actions}
- if(voyage){
-  // Stop short of the next named landmark, including when travelling out on exhalation.
-  const [k,i,u,dir=1]=site,stops=anatomyStops[k]
-  const bound=dir<0?.19:stops?.find(([j,t])=>i===j&&t>u)?.[1]??.85
-  life.remaining=clamp(dir*(bound-u)*passages[k].sizes[i]*.86,0,48)
-  voyage.tick(0,elapsed)
- }else{
-  $('#name').textContent=rooms[site].name
-  drawLocator(rooms[site].name)
- }
- document.body.classList.add('living')
- $('#lifeLayer').hidden=$('#lifePick').hidden=$('#lifeLog').hidden=false
- $('#lifeLog').textContent='足迹'
- $('#lifeNote').hidden=$('#lifeRoster').hidden=true
- $('#lifePanel').classList.toggle('ended',!actions)
- $('#lifeLabel').textContent=role.name+'　·　'+phase
- $('#lifeTitle').textContent=title
- $('#lifeText').textContent=description
- const fresh=!actions&&!book.found.includes(key)
- if(fresh)book.found.push(key)
- $('#lifeCount').textContent=actions?'第 '+path.length+' 幕':(fresh?'新结局 ':'结局 ')+book.found.length+' / 3'
- $('#lifeActions').replaceChildren()
- if(actions){
-  for(const [name,next] of Object.entries(actions)){
-   const b=lifeButton('#lifeActions',name,()=>advanceLife(next))
-   if(Object.keys(actions).length>1&&complete(next))b.textContent+=' ✓'
-  }
-  function complete(k){
-   const choices=role.steps[k][6]
-   return choices?Object.values(choices).every(complete):book.found.includes(k)
-  }
- }else{
-  const forks=path.filter(k=>Object.keys(role.steps[k][6]||{}).length>1)
-  const last=forks.at(-1)
-  if(last)lifeButton('#lifeActions','重选分支',()=>lifeStep(id,path.slice(0,path.indexOf(last)+1),true))
-  else lifeButton('#lifeActions','体验完整故事',()=>lifeStep(id,['start']))
-  const handoff=handoffs[id+'.'+key]
-  if(handoff)lifeButton('#lifeActions',handoff[0],()=>lifeStep(handoff[1],[handoff[2]]))
-  else if(key==='blocked'||key==='clear')lifeButton('#lifeActions','看疾病演变',()=>openCase(cases3D[key==='blocked'?0:1]))
-  else if(last)lifeButton('#lifeActions','从头再来',()=>lifeStep(id,['start']))
-  lifeButton('#lifeActions','换个角色',()=>chooseLife(id))
- }
- book.path=path;book.ready=ready
- saveLives()
- lifeView.set(form,ready?null:goal,['old','early','healed','clear','quiet','aged'].includes(key),key)
- if(fresh&&!life.memorial)flash()
-}
-function lifeLog(){
- const {id,path}=life,role=lives[id],book=lifeBook[id]
- // Show one possible route per ending, even for stories with converging branches.
- const routes=new Map()
- function trace(k,choices){
-  const actions=role.steps[k][6]
-  if(!actions){
-   if(!routes.has(k))routes.set(k,choices.join(' → '))
-   return
-  }
-  for(const [name,next] of Object.entries(actions))trace(next,Object.keys(actions).length>1?[...choices,name]:choices)
- }
- trace('start',[])
- let endings=''
- for(const [k,hint] of routes){
-  const done=book.found.includes(k),step=role.steps[k]
-  endings+='<details><summary>'+(done?'✦　'+step[3]:'◇　未解锁 · 查看提示')+'</summary><small>'+hint+'</small>'+(done?'<p>'+step[4]+'</p>':'')+'</details>'
- }
- show(path?'我的足迹':'结局图鉴',role.name+' · '+book.found.length+' / 3 个结局',
-  (path?'<p>点选走过的一幕，可以从那里重新选择。</p><div id="lifeTrail"></div>':'')+
-  '<div id="lifeEnds">'+endings+'</div>'+(book.best?'<p>单段飞行最佳成绩　'+book.best+' / 3 枚金环</p>':'')+
-  '<small>金环是游戏路标。时间、大小与路线经过简化，分子模型仅示意结构。人的一生为虚构故事。<a href="'+role.source+'" target="_blank" rel="noopener">科普资料 ↗</a></small>',
-  path?[['继续扮演'],[life.memorial?'探索心脏':'在这里自由探索',()=>{exitLife();lastLabel='';voyage?.stop()}]]:[['返回选角']])
- path?.forEach((k,i)=>lifeButton('#lifeTrail',role.steps[k][3],()=>{panel.close();lifeStep(id,path.slice(0,i+1),i<path.length-1||book.ready)}))
-}
-function lifeFrame(dt,time){
- if(!life.picking&&!life.memorial){
-  if(voyage)voyage.tick(dt,time)
-  else{
-   const pos=rooms[region].pos,a=.26*Math.sin(time*.19)
-   player.copy(pos).add(v(44*Math.sin(a),3,44*Math.cos(a)))
-   camera.lookAt(pos)
-   tickScene(time,dt)
-   renderer.render(scene,camera)
-  }
- }
- const a=life.flight
- if(a){
-  if(!a.left)return a.arrive()
-  const here=$('#here').textContent
-  if(a.here!==here){
-   a.here=here
-   $('#lifeTitle').textContent=here===a.dest?'即将抵达 · '+here:here+' → '+a.dest
-  }
-  $('#lifeTrack i').style.transform='scaleX('+(1-a.left/a.distance)+')'
- }
- lifeView.draw(a?.paused?0:dt,a?a.clock:time)
-}
-// The playable actor is magnified in a separate depth layer. Keep one WebGL context.
-function lifeStudio(){
- const stage=new T.Scene(),lens=new T.OrthographicCamera(0,1,1,0,.1,2000)
- lens.position.z=1000
- const key=new T.DirectionalLight(0xffe9d4,1.75),edge=new T.DirectionalLight(0x89ebff,2.6)
- key.position.set(-3,5,4);edge.position.set(3,2,-3)
- stage.add(new T.HemisphereLight(0xfff4f0,0x939fd0,1.3),key,edge)
- const orbit=new T.Group(),cast=new Map(),loot=new T.Group()
- stage.add(orbit,loot)
- const night=new T.Color(0x061326)
- bloom(orbit,v(0,0,-3),10,0x147c99,.92)
- bloom(orbit,v(-.8,-.4,-2),4,0x5f4ace,.46)
- for(const tilt of [-.38,.48]){
-  const ring=new T.Mesh(new T.TorusGeometry(1.4,.004,4,128),new T.MeshBasicMaterial({color:0x70defe,transparent:true,opacity:.42}))
-  ring.rotation.set(1,tilt,tilt);orbit.add(ring)
-  const point=new T.Group()
-  ring.add(point);point.position.x=1.4
-  bloom(point,v(),.3,0xb3ffff,1)
- }
- const dust=[]
- for(let i=0;i<550;i++)dust.push(6*Math.sin(17.3*i),4*Math.sin(.73*i),-3)
- orbit.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(dust,3)),new T.PointsMaterial({size:1.8,sizeAttenuation:false,color:0x85e6ff,transparent:true,opacity:.55})))
- const arena=$('#lifeArena'),avatar=new T.Group(),items=[]
- // Keep the player legible among the other red cells, with one draw call for the trail.
- const halo=bloom(stage,v(),1,0x36ffec,.8)
- const trail=new T.InstancedMesh(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:0x9bffee}),10)
- const tail=Array.from({length:trail.count},()=>v())
- trail.frustumCulled=false
- stage.add(trail)
- stage.add(avatar)
- const pos=new T.Vector2(),aim=new T.Vector2()
- let box,actor,drag,angle,started,macro,total,ordered,audio,dusk
- function enableNotes(){
-  if(life.goal!=='notes'||!window.AudioContext)return
-  try{
-   if(!audio)audio=new AudioContext()
-   if(audio.state==='suspended')audio.resume().catch(()=>{})
-  }catch{} // The numbered sequence also works without sound.
- }
- const resize=()=>{box=arena.getBoundingClientRect()
-  lens.right=innerWidth;lens.top=innerHeight;lens.updateProjectionMatrix()
- }
- if(window.ResizeObserver)new ResizeObserver(resize).observe(arena)
- else addEventListener('resize',resize)
- function model(form,step){
-  const human=['fetus','baby','child','adult','elder'].includes(form)
-  const key=human&&step?form+step:form
-  if(!cast.has(key)){
-   let m
-   if(human)m=makeAgeActor(form,step)
-   else if(form==='germ'){
-    m=new T.Group()
-    for(const side of [-1,1]){
-     const cell=new T.Mesh(new T.SphereGeometry(.49,16,12),new T.MeshPhongMaterial({color:0x1ce0aa,shininess:80}))
-     cell.position.x=.42*side;m.add(cell)
-    }
-   }else m=makeLifeActor(form)
-   cast.set(key,m)
-  }
-  return cast.get(key)
- }
- function status(){
-  $('#lifeActions').hidden=!!items.length
-  $('#lifeMission').hidden=!items.length
-  if(items.length){
-   if(ordered)items[0].b.disabled=false
-   $('#lifeMission').innerHTML='<span>'+(ordered?'依次点亮圆圈，':'拖动角色或点亮圈，')+lifeGoals[life.goal]+'</span><b>'+(total-items.length)+' / '+total+'</b>'
-  }
- }
- const tokens=new Map()
- function set(form,goal,clearance=false,step){
-  arena.replaceChildren();avatar.clear();loot.clear();items.length=0
-  total=0
-  actor=model(form,step);avatar.add(actor)
-  actor.position.set(0,0,0);actor.scale.setScalar(1)
-  macro=clearance?model('macro'):null
-  if(macro)avatar.add(macro)
-  pos.set(.5,.5);aim.copy(pos);drag=null;angle=0;started=0
-  orbit.visible=!!life.picking
-  if(life.memorial){
-   if(!dusk){dusk=makeDusk();stage.add(dusk)}
-   const bounds=new T.Box3().setFromObject(actor)
-   dusk.userData.shadow.position.y=bounds.min.y
-   dusk.userData.shadow.scale.set((bounds.max.x-bounds.min.x)*2,.42,1)
-  }
-  if(dusk)dusk.visible=!!life.memorial
-  stage.background=life.picking||life.memorial?night:null
-  ordered=goal==='gate'||goal==='notes'
-  if(goal){
-   const marks=goal==='sperm'||goal==='red'?[[.22,.25]]:[[.2,.24],[.72,.59],[.29,.78]]
-   total=marks.length
-   for(const [i,[x,y]] of marks.entries()){
-    const b=lifeButton('#lifeArena','',()=>{enableNotes();aim.set(x,y)})
-    b.className='lifePickup'
-    b.setAttribute('aria-label',lifeGoals[goal]+' '+(i+1))
-    b.style.left=x*100+'%';b.style.top=y*100+'%'
-    let token
-    if(ordered){
-     b.textContent=goal==='notes'?['Do','Mi','Sol'][i]:i+1
-     b.disabled=true
-    }else{
-     if(!tokens.has(goal))tokens.set(goal,marks.map(()=>model(goal).clone()))
-     token=tokens.get(goal)[i]
-     token.scale.setScalar(21);loot.add(token)
-    }
-    items.push({x,y,token,b})
-   }
-  }
-  status();resize()
- }
- // Gold rings are navigational targets, independent of blood cells and tissue.
- const hoops=[[.23,.33],[.72,.57],[.31,.75]]
- function startFlight(){
-  const a=life.flight
-  pos.set(.5,.5);aim.copy(pos)
-  for(const point of tail)point.set(.5,.5,0)
-  a.marker=lifeButton('#lifeArena','',()=>aim.set(...hoops[a.index]))
-  a.marker.className='lifePickup flyRing'
-  resize()
-  steerFlight(a)
- }
- function steerFlight(a){
-  const part=3*(1-a.left/a.distance),i=Math.min(2,Math.floor(part))
-  const b=a.marker,[x,y]=hoops[i]
-  if(i!==a.index){
-   a.index=i;b.hidden=false
-   b.style.left=100*x+'%';b.style.top=100*y+'%'
-   b.textContent=i+1;b.setAttribute('aria-label','飞向第 '+(i+1)+' 个金环')
-   b.animate?.([{opacity:.35,scale:.78},{opacity:1,scale:1}],{duration:240})
-  }
-  if(b.hidden||a.paused)return
-  b.style.setProperty('--arc',360*(part-i)+'deg')
-  if(Math.hypot((pos.x-x)*box.width,(pos.y-y)*box.height)<30){
-   b.hidden=true;a.score++
-   const book=lifeBook[life.id]
-   if(a.score>book.best){book.best=a.score;saveLives()}
-   $('#lifeCount').textContent='金环 '+a.score+' / 3'
-   $('#lifeText').textContent=a.score===3?'三环全中！最佳成绩已记入足迹。':i===2?'已通过最后一枚金环，即将抵达。':'穿环成功！沿途跟着下一个金环移动。'
-   if(!drag)aim.set(.5,.5)
-  }
- }
- function steer(e){
-  if(items.length||life.flight)aim.set(clamp((e.clientX-box.left)/box.width,.05,.95),clamp((e.clientY-box.top)/box.height,.05,.95))
-  else angle=drag.angle+(e.clientX-drag.x)*.014
- }
- arena.onpointerdown=e=>{
-  if(e.button||e.target!==arena)return
-  enableNotes()
-  arena.setPointerCapture(e.pointerId)
-  drag={id:e.pointerId,x:e.clientX,angle};steer(e)
- }
- arena.onpointermove=e=>{if(e.pointerId===drag?.id)steer(e)}
- arena.onlostpointercapture=()=>{drag=null}
- function draw(dt,t){
-  const {width:w,height:h,left,top}=box
-  const span=Math.min(w,h),cx=left+w/2,cy=innerHeight-top-h/2
-  const a=life.flight
-  if(a)steerFlight(a)
-  if(a&&keys.size){
-   const down=(k,c)=>Number(keys.has('Arrow'+k)||keys.has('Key'+c))
-   aim.x=clamp(aim.x+(down('Right','D')-down('Left','A'))*dt,.07,.93)
-   aim.y=clamp(aim.y+(down('Down','S')-down('Up','W'))*dt,.07,.93)
-  }
-  const r=Math.min(life.picking?172:a?65:121,span*(life.picking?.33:a?.113:items.length?life.id==='human'?.169:.115:.27))
-  started+=dt
-  if(life.memorial){
-   dusk.position.set(cx,cy,-290);dusk.scale.setScalar(r)
-  }
-  orbit.position.set(cx,cy,-270);orbit.scale.setScalar(r);orbit.rotation.z=t*.08
-  pos.lerp(aim,reduced?1:1-Math.exp(-dt*15))
-  avatar.position.set(left+w*pos.x,innerHeight-top-h*pos.y,0)
-  halo.visible=trail.visible=!!a
-  if(a){
-   halo.position.copy(avatar.position);halo.position.z=-100
-   halo.scale.setScalar(5.4*r)
-   const follow=1-Math.exp(-dt*28)
-   for(let i=0;i<tail.length;i++){
-    const point=tail[i],target=tail[i-1]||pos
-    point.x+=(target.x-point.x)*follow
-    point.y+=(target.y-point.y)*follow
-    dummy.position.set(left+w*point.x,innerHeight-top-h*point.y,-95)
-    dummy.scale.setScalar(r*.12*(1-i/tail.length));dummy.updateMatrix()
-    trail.setMatrixAt(i,dummy.matrix)
-   }
-   trail.instanceMatrix.needsUpdate=true
-  }
-  avatar.rotation.y=(a?(aim.x-pos.x)*.76:angle)+.18*Math.sin(t*.67)
-  avatar.rotation.z=a?(pos.x-aim.x)*.8:0
-  avatar.scale.setScalar(r*(reduced?1:.7+.3*T.MathUtils.smoothstep(started,0,.35)))
-  actor.userData.tick?.(t,total?1-items.length/total:life.goal?1:0)
-  if(macro){
-   // The spent cell shrinks inside the engulfing macrophage.
-   const u=reduced?1:T.MathUtils.smoothstep(started,.55,3.2)
-   macro.position.set(-1.22+1.22*u,0,0);macro.scale.setScalar(.63+.37*u)
-   actor.position.set(.65-.42*u,.12,.18)
-   actor.scale.setScalar(.59-.42*u)
-  }
-  for(const [i,item] of items.entries()){
-   const {x,y,token,b}=item
-   if(b.disabled)continue
-   if(token){
-    token.position.set(left+x*w,innerHeight-top-y*h,145)
-    token.rotation.z=.37*Math.sin(t*2+x*8)
-   }
-   if(Math.hypot((pos.x-x)*w,(pos.y-y)*h)<Math.max(16,r*.65)){
-    if(life.goal==='notes'&&audio?.state==='running'){
-     const note=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime
-     note.frequency.value=[261.63,329.63,392][total-items.length]
-     gain.gain.setValueAtTime(0,now)
-     gain.gain.linearRampToValueAtTime(.12,now+.01)
-     gain.gain.exponentialRampToValueAtTime(.001,now+.6)
-     note.connect(gain).connect(audio.destination)
-     note.start();note.stop(now+.62)
-    }
-    b.remove();if(token)loot.remove(token)
-    items.splice(i,1);status()
-    if(!items.length){
-     lifeBook[life.id].ready=true;saveLives()
-     aim.set(.5,.5);started=0;flash()
-     if(!window.ResizeObserver)resize()
-    }
-    break
-   }
-  }
-  if(!stage.background){renderer.autoClear=false;renderer.clearDepth()}
-  renderer.render(stage,lens)
-  renderer.autoClear=true
- }
- return {set,draw,startFlight,position:pos}
-}
-
-const $=selector=>document.querySelector(selector)
-const atlas=$('#atlas'),panel=$('#panel'),keys=new Set()
-for(const dialog of [atlas,panel])if(!dialog.showModal){
- dialog.classList.add('legacy')
- dialog.showModal=()=>{dialog.open=true;dialog.setAttribute('open','');dialog.querySelector('.close').focus()}
- dialog.close=()=>{if(dialog.open){dialog.open=false;dialog.removeAttribute('open');dialog.onclose?.()}}
-}
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const touch=matchMedia('(pointer: coarse)').matches
 const scanned=new Set(),found=new Set()
 try{
  const save=JSON.parse(localStorage.getItem('microcosm3D.v1'))
@@ -7066,13 +7156,9 @@ function record(){
  $('#samples').textContent=found.size+' / '+artifacts.length
  try{localStorage.setItem('microcosm3D.v1',JSON.stringify({scans:[...scanned],samples:[...found]}))}catch{}
 }
-let region=0,flight=null,elapsed=0,last=0,toastTimer
+let flight=null,elapsed=0,last=0
 const velocity=v(),stick=new T.Vector2()
 let drag=null,zoom=0
-function say(text){
- const el=$('#message');el.textContent=text;el.hidden=false
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2400)
-}
 // Scale only the 3D buffer. Keep the HUD sharp and ignore isolated frame spikes.
 let detail=1,slowFrames=0
 function resize(){
@@ -7146,10 +7232,6 @@ function flySample(){
  if(next<0){say('这一区域的样本已收集完毕');return}
  release();flight={sample:next,target:'金色样本'}
 }
-function flash(){
- if(reduced)return
- $('#sweep').animate?.([{opacity:0},{opacity:.57,offset:.24},{opacity:0}],{duration:700})
-}
 function collect(){
  artifacts.forEach((a,i)=>{
   if(found.has(i)||player.distanceToSquared(a.pos)>15)return
@@ -7158,17 +7240,6 @@ function collect(){
  })
 }
 const localCount=i=>Number(found.has(2*i))+Number(found.has(2*i+1))
-function show(title,category,content,buttons){
- release()
- $('#body').innerHTML='<div class="readout">'+category+'</div><h2>'+title+'</h2>'+content+'<div class="line"></div>'
- for(const [text,run] of buttons){
-  const el=document.createElement('button')
-  el.textContent=text;el.onclick=()=>{panel.close();run?.()}
-  if(!$('#body .line').children.length)el.className='primary'
-  $('#body .line').append(el)
- }
- panel.showModal()
-}
 function interact(){
  if(voyage){voyage.toggle();return}
  if(flight){flight=null;release();return}
@@ -7186,7 +7257,6 @@ function help(){
  '<p>'+(touch?'左下摇杆移动，拖动画面转向。右下箭头用来上浮或下潜。':'按住鼠标拖动转向，滚轮前后移动。W / S 前进后退，A / D 左右平移，空格上浮，C 下潜，Shift 加速。')+'</p><ul><li>右上角小地图的黄点标出大致位置。点图打开全身图，点「路线顺序」查看前后各站。</li><li>体内路线（T）可直达心瓣、胃腔、肺泡等。青色箭头表示流向。按 E 切换自由飞行与随流前进，按 R 回到本段入口。</li><li>按 J 找器官连接点。青色为分支、蓝色为汇入，金色只能换到另一侧观察。按 B 看血流等方向示意，按 M 打开全身图。选择探索区域后，点击「独立展区」进入器官展区。</li><li>展区内，按 E 扫描，按 O 环绕，按 N 寻找样本。</li></ul><small>场景按观察需要放大。独立展区用于放大观察，金色样本是游戏道具。</small>',
  [['继续探索'],['查看地图',openMap]])
 }
-document.querySelectorAll('.close').forEach(el=>el.onclick=()=>el.closest('dialog').close())
 $('#showMap').onclick=$('#locate').onclick=$('#radar').onclick=()=>openMap()
 $('#bloodView').onclick=()=>openMap('flow')
 $('#showHelp').onclick=help
@@ -7199,10 +7269,6 @@ $('#vesselStart').onclick=()=>beginTrip(0)
 $('#tourStart').onclick=startJourney
 $('#lifeStart').onclick=()=>chooseLife()
 $('#lifeExit').onclick=()=>{exitLife();outside()}
-$('#lifePick').onclick=()=>chooseLife(life.id)
-$('#lifeLog').onclick=lifeLog
-$('#lifeShare').hidden=!$('#loading').dataset.game||!/^https?:$/.test(location.protocol)
-$('#lifeShare').onclick=()=>shareLink('#life/'+life.id,'生命历程 · '+lives[life.id].name,'角色入口已复制')
 $('#rideExit').onclick=outside
 $('#microbes').onclick=()=>voyage.showingFlora?voyage.flora(false):showFlora()
 $('#mouthChoice').onclick=()=>enterMouth(!oralAir)

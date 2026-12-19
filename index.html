@@ -15,7 +15,7 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 [hidden]{display:none!important}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 b,strong,h1,h2,p,h3{margin:0}
-#view,#shade,#loading,#sweep{position:fixed;inset:0;width:100%;height:100%}
+#view,#shade,#loading,#sweep{position:fixed;top:0;left:0;width:100%;height:100%}
 #view{touch-action:none;cursor:grab;outline:0}
 #view:active{cursor:grabbing}
 #shade,#sweep{pointer-events:none}
@@ -25,7 +25,9 @@ b,strong,h1,h2,p,h3{margin:0}
 #loading strong{color:#f2fbff;font-size:24px}
 #loading span{text-wrap:balance;max-width:24em;letter-spacing:.04em}
 #loading button{color:#f2fbff;letter-spacing:0}
+#loading a{color:#04263a;background:var(--a);padding:12px 22px;border-radius:12px;font-weight:700;letter-spacing:0;text-decoration:none}
 #loading svg{width:64px;height:64px;animation:pulse 1.4s infinite alternate}
+@media(max-height:420px){#loading{padding:8px;gap:9px}#loading svg{display:none}}
 @keyframes pulse{to{opacity:.3}}
 header{position:fixed;left:var(--g);right:var(--g);top:max(22px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 header nav,header button{pointer-events:auto}
@@ -435,6 +437,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 .living #miniMap{z-index:2}
 .living #shade{background:linear-gradient(#030c1bbb,transparent 30%,#030e1a55 54%,#030c1be6)}
 #lifeLayer{position:fixed;inset:max(12px,env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left));display:flex;flex-direction:column}
+@supports not (inset:0){#lifeLayer{top:12px;right:12px;bottom:14px;left:12px}}
 #lifeTop{display:flex;align-items:center;gap:7px}
 #lifeTop button{font-size:14px;background:#071629c9;padding:0 13px;height:40px;border-radius:24px}
 #lifeTop #lifeExit{margin-right:auto}
@@ -526,12 +529,17 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=ff017f711251" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-game="game.js?v=2d32a75e23b6" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
  const status=layer.querySelector('span'),button=layer.querySelector('button')
  const separate=file&&!layer.hasAttribute('data-inline')
+ const link=layer.querySelector('a'),light=layer.hasAttribute('data-lite')
+ if(file&&!light){
+  link.href='lite.html?'+file.split('?')[1]+(location.hash.startsWith('#life/')?location.hash:'#life')
+  link.onclick=()=>{failed=true}
+ }
  let failed=false
  function direct(){
   failed=true // WebKit may fire script.onerror when navigation cancels the pending download.
@@ -541,6 +549,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   clearTimeout(slow)
   layer.hidden=false
   status.textContent=message
+  link.hidden=!file||light
   button.onclick=action
   button.textContent=label
   button.hidden=false
@@ -564,7 +573,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   document.body.appendChild(script)
  }
  if(separate)document.addEventListener('DOMContentLoaded',download,{once:true})
- else if(file)status.textContent='正在打开单文件版…'
+ else if(file)status.textContent=light?'正在打开轻量版…':'正在打开单文件版…'
  document.addEventListener('webglcontextlost',e=>{
   if(e.target.id==='view'){failed=true;retry('3D 画面已暂停，正在尝试恢复。')}
  },true)
@@ -572,9 +581,14 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   if(e.target.id==='view'){failed=false;layer.hidden=true}
  },true)
  window.addEventListener('error',e=>{
+  if(layer.hidden||failed)return
   if(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]&&(!file||e.filename!==new URL(file,document.baseURI).href))return
+  if(separate&&e.error instanceof SyntaxError)return direct()
   failed=true
-  retry(/WebGL/i.test(e.message)?'浏览器无法启动 3D。请点右上角菜单，选择在 Safari 或 Chrome 中打开。':'游戏启动中断，请重新加载或用系统浏览器打开。')
+  if(file&&!light&&/WebGL/i.test(e.message)){
+   retry('3D 暂时不可用。轻量版可继续玩 12 个角色。',()=>location.reload(),'重试 3D')
+   if(!location.search.includes('try3d'))location.replace(link.href)
+  }else retry('游戏启动中断，请重新加载。')
  })
 }
 </script>
