@@ -454,7 +454,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  .choosing #lifeText{font-size:12px;min-height:0}
  #lifeRoster button{height:34px;gap:2px}
 }
-@media(max-width:360px){#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}#kinds button,#stops button{min-width:0;white-space:normal;font-size:12px;padding:0 3px}}
+@media(max-width:400px){#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}#kinds button,#stops button{min-width:0;white-space:normal;font-size:12px;padding:0 3px}}
 </style>
 </head>
 <body>
@@ -467,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-inline data-lite data-game="game.js?v=57469242271f" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-inline data-lite data-game="game.js?v=4ca84d992856" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -612,23 +612,19 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
    <canvas id="anatomy" aria-label="全身解剖模型，可拖动旋转、滚轮缩放、点击部件"></canvas>
    <canvas id="arrows"></canvas>
    <div id="bodyTools"><button id="wideStage" aria-pressed="false">大图</button><button id="backView" title="旋转半圈">转身</button><button id="nearer" aria-label="放大">＋</button><button id="farther" aria-label="缩小">−</button><button id="resetView">复位</button></div>
-   <div id="modelStatus" role="status" hidden></div><div id="viewLabel"></div><div id="modelHint">拖动旋转 · 滚轮缩放 · 点击部件</div>
+   <div id="crossInfo" hidden></div><div id="modelStatus" role="status" hidden></div><div id="viewLabel"></div><div id="modelHint">拖动旋转 · 滚轮缩放 · 点击部件</div>
   </div>
   <div id="cutTools">
     <select id="regionView" aria-label="观察区域"></select>
     <select id="organ" aria-label="器官组合"></select>
     <select id="cut" aria-label="选择剖切方向"><option value="">不剖切</option><option value="z">冠状面</option><option value="x">矢状面</option><option value="y">横断面</option></select>
     <input id="cutAt" aria-label="剖面位置" type="range" min="0" max="1000" value="500" hidden>
-    <button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
+    <button id="slice" hidden aria-pressed="false">看切片</button><button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
    </div>
   </div>
   <div id="controls"><div id="packLine"><select id="pack" aria-label="选择解剖图谱"></select><button id="mix" aria-pressed="false">叠加图层</button></div><div id="layers"></div><input type="search" id="query" placeholder="搜索区域或解剖名称" aria-label="搜索区域或解剖名称" autocomplete="off"><div id="chart"></div><div id="details" aria-live="polite"></div></div>
  </div>
- <details id="copyright"><summary>模型来源与比例说明</summary><div>不同标本分开显示。模型经减面、坐标转换、着色、分层和中英文标注校订。网格数含分段及不同标本的同名结构。同一标本内可对照相对位置，图中有个体差异和缺失，剖切仅显示网格边界。独立展区、流向和体内路线为放大示意，速度与比例经过调整。用于学习，不能用于诊断。
-<p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> 4.3，含旧版心房腔，© The Database Center for Life Science，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。</p>
-<p><a href="https://github.com/nqwrc/3d-anatomy/blob/master/public/models/License.txt" target="_blank" rel="noopener">Z-Anatomy</a> 的模型改编按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 分享。BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan · Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0 · “Brainder” and “White matter” from the University of Washington · Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0。未收录该库的肾实质、耳蜗及前庭。</p>
-<p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> · NLM Visible Human · Allen Brain。Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for <a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">Female</a> / <a href="https://doi.org/10.48539/HBM833.WZWN.425" target="_blank" rel="noopener">Male</a>, v1.10. CC BY 4.0。两套器官模型共用 Allen 脑图谱，侧别按身体坐标校正，胎盘和淋巴结剖面独立展示。</p>
-<a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></div></details>
+ <details id="copyright"><summary>模型来源与比例说明</summary></details>
 </dialog>
 <dialog id="panel"><button class="close square" aria-label="关闭"><svg><use href="#x"/></svg></button><div id="body"></div></dialog>
 
@@ -772,7 +768,21 @@ passages.push(
   detail:[[1,.73,'输入淋巴管','多条输入淋巴管穿过被膜，将淋巴送入淋巴结。'],[2,.13,'被膜下窦','被膜下窦沿淋巴结外周展开。皮质内可见聚集的淋巴细胞。'],[2,.38,'小梁窦','沿伸入淋巴结的小梁，淋巴从外周流向髓质。'],[2,.65,'髓窦','髓索之间是相通的髓窦。窦内的巨噬细胞可以吞噬异物。'],[10,.77,'胸导管弓','胸导管在左侧颈根部弯成弓，再向下通入静脉。']],
   note:'沿左大腿浅淋巴管的一条代表性路径，观察淋巴结内部及胸导管汇入静脉的过程。',
   sources:[['淋巴结','https://www.ncbi.nlm.nih.gov/books/NBK557717/'],['胸导管','https://www.ncbi.nlm.nih.gov/books/NBK513227/']],
-  end:'汇入静脉',ending:'淋巴经胸导管末端的瓣口汇入左静脉角附近，接着随静脉血经左头臂静脉、上腔静脉流向右心房。镜头停在汇合处。胸导管的开口位置和数量可因人而异。'}
+  end:'汇入静脉',ending:'淋巴经胸导管末端的瓣口汇入左静脉角附近，接着随静脉血经左头臂静脉、上腔静脉流向右心房。镜头停在汇合处。胸导管的开口位置和数量可因人而异。'},
+ {title:'输卵管与子宫',section:['左输卵管伞','左输卵管漏斗','左输卵管壶腹','左输卵管峡','输卵管子宫部','子宫腔'],
+  sizes:[66,64,172,92,65,96],radii:[27,16,22,12,8,12],link:Array(6).fill(20),fog:0x21132d,tint:0xe49499,openSpace:[0,5],clearance:[.8,.59,.39,.64,.71,.72],
+  tips:['从左卵巢附近观察。指状的输卵管伞围绕开口，卵巢与输卵管之间留有间隙。','漏斗向卵巢一侧张开。沿内面的黏膜皱襞，可以进入较宽的壶腹。','壶腹是输卵管较长、较宽的一段，管腔里有许多分支的纵行皱襞。','峡部靠近子宫，管腔较窄，黏膜皱襞较少，周围的肌层较厚。','这一小段穿过子宫壁的肌层，也叫壁内部。','镜头从左侧子宫角进入宫腔。向对侧可以看到右输卵管的子宫口。'],
+  detail:[[0,.78,'输卵管腹腔口','输卵管通过这个开口与腹膜腔相通。'],[2,.39,'壶腹黏膜皱襞','在主皱襞上还能看到较小的分支。表面纤毛摆动，有助于将管内液体推向子宫。'],[4,.76,'输卵管子宫口','左输卵管在子宫腔的左上角开口。'],[5,.67,'子宫颈内口上方','子宫腔向下逐渐变窄。下方的内口通往子宫颈管。']],
+  note:'从左侧输卵管伞进入子宫腔。宫腔前后壁通常相贴，为方便观察已分开。箭头表示观察顺序。',
+  sources:[['输卵管解剖','https://www.ncbi.nlm.nih.gov/books/NBK547660/'],['管壁组织','https://histology.leeds.ac.uk/home/female/oviduct/'],['子宫内膜','https://histology.leeds.ac.uk/home/female/uterus/']],
+  end:'抵达子宫腔',ending:'从正面看，子宫腔大致呈倒三角形。两个上角有输卵管的子宫口，下端经子宫颈内口接续子宫颈管。镜头停在宫腔内。'},
+ {title:'附睾与输精管',section:['左附睾头','左附睾体','左附睾尾','左输精管','腹股沟管内输精管','盆内输精管','左输精管壶腹','左射精管','尿道前列腺部'],
+  sizes:[92,112,97,141,115,136,90,78,92],radii:[13,15,16,13,14,12,19,6,8],link:Array(9).fill(21),fog:0x241928,tint:0xd88b88,openSpace:[4,8],clearance:[.66,.66,.66,.6,.6,.6,.69,.72,.48],
+  tips:['睾丸输出小管在附睾头汇入曲折的附睾管。镜头从汇入后的管腔出发。','附睾管在睾丸后方反复盘曲。管壁参与吸收液体和分泌物质。','管道到达附睾尾，向上弯折后延续为输精管。','输精管沿睾丸后缘上行。管壁厚，纵行的黏膜皱襞让横断面呈星形。','输精管随精索从腹股沟浅环走向深环。切面由内向外依次为内纵肌、中环肌、外纵肌。','输精管越过输尿管，转向膀胱后方。两条管道各自独立。','输精管末段在膀胱后方膨大形成壶腹。同侧的精囊位于它的外侧。','射精管穿过前列腺，走向尿道前列腺部的后壁。','镜头进入尿道后转向后壁。两条射精管在精阜附近分别开口。'],
+  detail:[[1,.38,'附睾管静纤毛','这些细长突起是不能主动摆动的长微绒毛，能增大吸收面积。'],[3,.42,'精索内输精管','输精管与血管、神经等一起走在精索中。'],[6,.77,'精囊排泄管汇入处','精囊排泄管从侧面与输精管末端汇合，形成同侧射精管。'],[7,.81,'左射精管口','左射精管开口在前列腺小囊口的左侧。'],[8,.65,'精阜','尿道后壁的尿道嵴在这里隆起。中间是前列腺小囊口，两侧是射精管口。']],
+  note:'沿左侧管道观察。附睾管只展示部分盘曲，输精管壁通过局部切面展示。箭头表示镜头路线。',
+  sources:[['附睾与输精管','https://histology.leeds.ac.uk/home/male/epidymis/'],['盆内走行','https://www.ncbi.nlm.nih.gov/books/NBK279031/'],['精囊与射精管','https://www.ncbi.nlm.nih.gov/books/NBK499854/'],['精阜','https://www.ncbi.nlm.nih.gov/books/NBK542238/']],
+  end:'观察精阜',ending:'前列腺小囊是一个盲囊。左右射精管分别在它的开口两侧通入尿道。尿道在这里继续向下，镜头停在前列腺部。'}
 )
 function spotName([k,i,u]){
  const stops=anatomyStops[k]
@@ -931,6 +941,14 @@ function lumenPath(kind,dist){
      [[12,-656,-32],[-5,-687,-47]],[[-10,-719,-48],[-8,-759,-49]],
      [[-11,-816,-51],[2,-872,-48],[14,-911,-41],[39,-946,-19],[67,-945,8]],
      [[76,-928,23],[68,-896,37]]],
+  13:[[[374,-14,-7],[378,-54,-1],[378,-86,2]],[[359,-130,8],[329,-136,14]],
+     [[292,-110,24],[283,-68,6],[255,-38,-12],[204,-19,3]],
+     [[167,-5,7],[118,0,0]],[[84,0,0],[56,0,0]],[[31,1,0],[9,14,0],[0,29,0],[0,48,0]]],
+  14:[[[73,0,0],[99,23,-15],[68,48,-18],[49,76,14]],
+     [[72,102,23],[99,122,0],[79,150,-23],[54,174,-9]],[[72,203,23],[96,214,46],[108,187,71]],
+     [[106,133,90],[98,52,91],[100,-20,96]],[[125,-64,84],[156,-90,38]],
+     [[166,-120,-28],[138,-127,-79],[79,-111,-104],[45,-96,-91]],[[21,-76,-80],[14,-58,-64]],
+     [[11,-35,-45],[9,-12,-32],[9,-3,-23]],[[9,2,-8],[9,9,17],[8,12,41],[5,5,53],[-1,-7,54],[-3,-7,45],[0,0,32],[0,0,17]]],
   1:[[[0,0,0],[0,0,-43],[0,5,-80]],
      [[0,34,-106],[0,92,-110],[7,142,-102]],
      [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
@@ -1021,7 +1039,10 @@ const locatorTracks=[
  [[97,86],[81,76,58,79],[55,90],[63,99,73,99],[84,115],[91,128,90,140],
   [96,150],[108,155,118,147],[131,125,140,84,126,59,103,43,79,38],[69,30]],
  [[95,241],[92,228],[91,211,94,202],[92,198],[90,195],[88,191],[86,180],[81,170],
-  [80,156],[75,149,72,140],[72,132],[71,109,73,94,79,83,85,64,91,57],[92,62]]
+  [80,156],[75,149,72,140],[72,132],[71,109,73,94,79,83,85,64,91,57],[92,62]],
+ [[136,97],[134,83],[132,69,128,61],[112,51,103,57,99,68,94,72],[89,76,86,77],[83,80],[77,87,75,110,75,137]],
+ [[124,180],[135,184,138,195],[132,209,136,220],[129,225,119,224],
+  [113,174,106,143,105,99],[122,73,135,48],[116,35,92,49,84,86],[82,102,80,117],[79,127,76,133],[75,136,75,146]]
 ]
 const mouthTrack=[...locatorTracks[1].slice(0,2),...locatorTracks[2].slice(2)]
 // Representative sites on this anterior diagram, independent of the exhibit scene layout.
@@ -1072,6 +1093,32 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
   c.stroke(new Path2D('M34 81Q53 57 72 64M48 52Q59 49 64 56M83 53Q107 54 117 80M106 81Q126 84 119 96M99 125L116 122M99 132L119 129M101 138L114 137'))
   c.font='bold 18px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#c5ecff'
   c.fillText('前',21,217);c.fillText('后',133,217)
+ }else if(kind===13||kind===14){
+  c.font='bold 17px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#c5ecff'
+  c.fillText('右',26,23);c.fillText('左',124,23)
+  if(kind===13){
+   silhouette('M45 67Q75 50 105 67C97 107 89 127 86 147L88 174Q75 184 62 174L64 147C61 127 53 107 45 67Z','#924e78','#e7a3cb')
+   silhouette('M54 77Q75 71 96 77Q79 110 76 146L76 168H74V146Q71 110 54 77Z','#693755','#f2c6c3')
+  }else{
+   silhouette('M75 47C33 39 35 102 75 117C115 102 117 39 75 47Z','#94645e','#ffcea6')
+   silhouette('M54 118Q75 108 96 118Q97 150 75 155Q53 150 54 118Z','#a05d80','#e7a3cb')
+   c.lineWidth=3;c.strokeStyle='#ffddba';c.stroke(new Path2D('M75 111V163'))
+  }
+  for(const side of [-1,1]){
+   c.save()
+   if(side<0){c.translate(150,0);c.scale(-1,1)}
+   c.lineWidth=5;c.strokeStyle='#d08394'
+   if(kind===13){
+    c.stroke(new Path2D('M83 79Q95 76 102 59C117 40 139 65 134 82M134 82L126 91M134 82L136 93M134 82L142 90'))
+    silhouette('M106 99C108 83 134 99 128 117C120 137 103 117 106 99Z','#c28b7f','#f4c08d')
+   }else{
+    silhouette('M109 183C131 168 137 220 121 225C99 231 94 191 109 183Z','#ad7672','#eabca1')
+    silhouette('M88 117Q86 93 96 92Q108 90 99 108L89 119Z','#c78971','#e8b59b')
+    c.stroke(new Path2D('M124 180Q143 183 136 209Q143 227 119 224L105 99L135 48Q96 11 84 86L80 117L76 133M88 116L80 117'))
+   }
+   c.restore()
+  }
+  if(kind===13){c.fillStyle='#c5ecff';c.fillText('盆腔前面观',75,218)}
  }else{
  silhouette('M75 3C57 3 52 18 57 32Q58 39 64 45L63 54Q58 58 34 65Q19 69 18 89L10 131L3 185Q8 190 15 186L30 134L38 98C40 113 45 124 42 148Q36 169 34 186Q32 198 39 247H69L75 215L81 247H111Q118 198 116 186Q114 169 108 148C105 124 110 113 112 98L120 134L135 186Q142 190 147 185L140 131L132 89Q131 69 116 65Q92 58 87 54L86 45Q92 39 93 32C98 18 93 3 75 3Z','#194260df','#9fe8ffcb',2.1)
  c.font='bold 17px system-ui,sans-serif';c.textAlign='center'
@@ -1127,7 +1174,7 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
    const exchange=kind===4?4:1
    return i<exchange?red:i===exchange?mixed:blue
   }
-  return [null,'#ffba71',exhale?'#ffce7d':'#69ffdb',gold,null,null,null,'#91f3ff','#a7fc8c','#a7fc8c','#ffa5df','#88ecff','#8bffd1'][kind]
+  return [null,'#ffba71',exhale?'#ffce7d':'#69ffdb',gold,null,null,null,'#91f3ff','#a7fc8c','#a7fc8c','#ffa5df','#88ecff','#8bffd1','#ffdc95','#a7ebff'][kind]
  }
  function arrow(x,y,a,size){
   c.save();c.translate(x,y);c.rotate(a+(exhale?Math.PI:0));c.scale(size,size)

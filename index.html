@@ -454,7 +454,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  .choosing #lifeText{font-size:12px;min-height:0}
  #lifeRoster button{height:34px;gap:2px}
 }
-@media(max-width:360px){#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}#kinds button,#stops button{min-width:0;white-space:normal;font-size:12px;padding:0 3px}}
+@media(max-width:400px){#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}#kinds button,#stops button{min-width:0;white-space:normal;font-size:12px;padding:0 3px}}
 </style>
 </head>
 <body>
@@ -467,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=57469242271f" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-game="game.js?v=4ca84d992856" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -612,23 +612,19 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
    <canvas id="anatomy" aria-label="全身解剖模型，可拖动旋转、滚轮缩放、点击部件"></canvas>
    <canvas id="arrows"></canvas>
    <div id="bodyTools"><button id="wideStage" aria-pressed="false">大图</button><button id="backView" title="旋转半圈">转身</button><button id="nearer" aria-label="放大">＋</button><button id="farther" aria-label="缩小">−</button><button id="resetView">复位</button></div>
-   <div id="modelStatus" role="status" hidden></div><div id="viewLabel"></div><div id="modelHint">拖动旋转 · 滚轮缩放 · 点击部件</div>
+   <div id="crossInfo" hidden></div><div id="modelStatus" role="status" hidden></div><div id="viewLabel"></div><div id="modelHint">拖动旋转 · 滚轮缩放 · 点击部件</div>
   </div>
   <div id="cutTools">
     <select id="regionView" aria-label="观察区域"></select>
     <select id="organ" aria-label="器官组合"></select>
     <select id="cut" aria-label="选择剖切方向"><option value="">不剖切</option><option value="z">冠状面</option><option value="x">矢状面</option><option value="y">横断面</option></select>
     <input id="cutAt" aria-label="剖面位置" type="range" min="0" max="1000" value="500" hidden>
-    <button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
+    <button id="slice" hidden aria-pressed="false">看切片</button><button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
    </div>
   </div>
   <div id="controls"><div id="packLine"><select id="pack" aria-label="选择解剖图谱"></select><button id="mix" aria-pressed="false">叠加图层</button></div><div id="layers"></div><input type="search" id="query" placeholder="搜索区域或解剖名称" aria-label="搜索区域或解剖名称" autocomplete="off"><div id="chart"></div><div id="details" aria-live="polite"></div></div>
  </div>
- <details id="copyright"><summary>模型来源与比例说明</summary><div>不同标本分开显示。模型经减面、坐标转换、着色、分层和中英文标注校订。网格数含分段及不同标本的同名结构。同一标本内可对照相对位置，图中有个体差异和缺失，剖切仅显示网格边界。独立展区、流向和体内路线为放大示意，速度与比例经过调整。用于学习，不能用于诊断。
-<p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> 4.3，含旧版心房腔，© The Database Center for Life Science，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。</p>
-<p><a href="https://github.com/nqwrc/3d-anatomy/blob/master/public/models/License.txt" target="_blank" rel="noopener">Z-Anatomy</a> 的模型改编按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 分享。BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan · Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0 · “Brainder” and “White matter” from the University of Washington · Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0。未收录该库的肾实质、耳蜗及前庭。</p>
-<p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> · NLM Visible Human · Allen Brain。Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for <a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">Female</a> / <a href="https://doi.org/10.48539/HBM833.WZWN.425" target="_blank" rel="noopener">Male</a>, v1.10. CC BY 4.0。两套器官模型共用 Allen 脑图谱，侧别按身体坐标校正，胎盘和淋巴结剖面独立展示。</p>
-<a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></div></details>
+ <details id="copyright"><summary>模型来源与比例说明</summary></details>
 </dialog>
 <dialog id="panel"><button class="close square" aria-label="关闭"><svg><use href="#x"/></svg></button><div id="body"></div></dialog>
 
