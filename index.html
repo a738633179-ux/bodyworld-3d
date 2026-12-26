@@ -126,72 +126,6 @@ dialog .line button{flex:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #bloodView{color:#ffd5dc;border-color:#ff93a75e}
 #bloodView svg{color:#ff8da5}
-#atlas{width:min(1120px,97vw);height:min(900px,95dvh);max-height:96dvh;padding:17px 23px 9px;background:linear-gradient(130deg,#122737,#071424 72%);overflow:hidden}
-#atlas[open]{display:flex;flex-direction:column;gap:11px}
-#tabs{display:flex;gap:3px;padding-right:45px}
-#tabs button{background:none;border:0;border-radius:0;height:38px;color:#afc0d3;letter-spacing:.06em}
-#tabs .selected{border-bottom:2px solid var(--a);color:var(--a);font-weight:750}
-#atlas .close{top:15px;right:16px}
-#atlasBody{display:grid;grid-template-columns:1fr 1fr;gap:21px;flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
-#bodyStage{position:relative;background:radial-gradient(ellipse at 50% 45%,#204156,#091828 70%);border:1px solid #77dff221;border-radius:16px;overflow:hidden}
-#bodyStage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#arrows{pointer-events:none}
-#modelStatus{position:absolute;left:45%;top:50%;transform:translate(-50%,-50%);padding:9px 12px;border-radius:12px;background:#071322ef;text-align:center;color:var(--a);width:max-content;max-width:65%;font-size:14px}
-#modelStatus button{display:block;margin:8px auto 0;height:38px}
-#bodyTools{position:absolute;bottom:14px;right:12px;display:flex;flex-direction:column;gap:6px}
-#bodyTools button{font-size:13px;width:44px;height:36px;padding:0;border-radius:10px}
-#bodyTools #nearer,#bodyTools #farther{font-size:21px}
-#viewLabel,#modelHint{position:absolute;left:13px;pointer-events:none;font-size:13px;max-width:82%;text-shadow:0 1px 4px #061222}
-#viewLabel{top:12px;font-size:15px;font-weight:700;color:var(--a)}
-#modelHint{bottom:12px;color:#bccfe2;font-size:12px}
-#controls{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
-#layers{display:flex;flex-wrap:wrap;gap:6px}
-#layers:empty{display:none}
-#layers button{font-size:13px;height:31px;padding:0 10px;border-radius:20px}
-#atlas .selected{color:var(--a);border-color:var(--a);background-color:#123643a8}
-#query{font:inherit;font-size:15px;width:100%;height:40px;border:1px solid #749cbc50;background:#081829;padding:8px 13px;border-radius:11px;color:#effffa;user-select:text;-webkit-user-select:text;flex-shrink:0}
-#chart{display:grid;align-content:start;grid-template-columns:1fr 1fr;gap:6px;overflow-y:auto;touch-action:pan-y;flex:1;padding-right:4px;min-height:0;scrollbar-width:thin}
-#chart button{height:auto;min-height:43px;justify-content:flex-start;white-space:normal;font-size:14px;font-weight:600;gap:9px;padding:9px 11px;border-radius:10px;text-align:left;background:#122538;line-height:1.4}
-#chart button:before{content:"";width:8px;height:8px;background:var(--dot);border-radius:50%;box-shadow:0 0 6px var(--dot);flex-shrink:0}
-#chart button:hover{background:#244151}
-#chart .here{color:var(--a)}
-#chart .more,#chart small{grid-column:1/-1}
-#chart .more{justify-content:center;color:#a2f9e6}
-#chart .more:before{display:none}
-#details{padding:12px 0 3px;border-top:1px solid var(--line)}
-#details h3{font-size:21px;line-height:1.25;margin:3px 0 5px}
-#details p{font-size:14px;line-height:1.55}
-#details .line{margin-top:10px;flex-wrap:wrap;gap:7px}
-#details .line button{font-size:14px;padding:0 10px;min-height:38px;height:auto}
-#details small{font-size:12px;overflow-wrap:anywhere}
-#copyright{font-size:11px;color:#91a9bd}#copyright summary{cursor:pointer}#copyright a{color:#b7e4ff}
-#flowHead{display:flex;align-items:center;gap:8px}
-#enterBlood{font-size:14px;height:37px;color:var(--a);border-color:#619ca9}
-#flowPicker{min-width:0;flex:1;font:600 15px system-ui;color:var(--a);background:#12283d;padding:5px 11px;border:1px solid #619ca9;border-radius:9px;width:100%;height:37px;flex-shrink:0}
-#cyclePane{flex:1;width:100%;min-height:0;overflow:auto;touch-action:pan-y}
-#cyclePane .stage{display:block;text-align:left;white-space:normal;width:100%;padding:12px 14px;margin-bottom:9px;height:auto;background:#122538;border-left:3px solid var(--stage)}
-#cyclePane .stage.selected{background:#1a3a4d;border-color:var(--stage)}
-.stage strong{display:block;font-size:15px;color:var(--stage)}
-.stage span{font-size:14px;color:#d0e2eb;display:block;line-height:1.55;margin-top:4px}
-#cyclePane .line{margin-top:8px}
-@media(max-width:740px){#cyclePane .stage{padding:6px 10px;margin-bottom:5px}.stage span{font-size:13px}.stage strong{font-size:14px}#cyclePane button{font-size:14px}}
-@media(max-height:530px){#cyclePane{height:390px}}
-@media(max-width:740px) and (orientation:portrait){
- #atlas{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;max-height:100svh;padding:calc(env(safe-area-inset-top) + 8px) 10px max(9px,env(safe-area-inset-bottom));border-radius:0;border:0}
- #atlas[open],#controls{gap:6px}
- #tabs button{font-size:14px;padding:0 10px}
- #atlas .close{top:calc(env(safe-area-inset-top) + 7px);right:10px}
- #atlasBody{display:grid;grid-template-columns:100%;grid-template-rows:36% minmax(0,1fr);gap:8px}
- #atlas.flow #atlasBody{grid-template-rows:31% minmax(0,1fr)}
- #viewLabel{font-size:12px;max-width:37%}#modelHint{display:none}
- #bodyTools{bottom:8px;right:6px;gap:4px}#bodyTools button{height:31px;width:38px;font-size:12px}
- #chart{gap:4px}#chart button{font-size:13px;min-height:36px;padding:6px 8px;gap:6px}
- #details{padding:6px 0 0}#details h3{font-size:17px}#details p{font-size:13px}#details small{font-size:11px}
- #details .line{margin-top:5px}#details .line button{min-height:35px}
- #layers{flex-wrap:nowrap;overflow-x:auto;flex:none;touch-action:pan-x}#layers button{font-size:12px;height:29px}
- #query{height:35px;font-size:14px}
-}
-@media(max-height:530px){#atlas{padding:7px 12px}#atlas .close{top:6px}#atlas[open]{gap:5px}#controls{overflow-y:auto;display:block;touch-action:pan-y}#chart{height:155px;gap:4px}#layers{margin-bottom:4px}#query{margin-bottom:4px}#modelHint{display:none}}
 @media(max-width:490px){#brand svg{display:none}#brand h1{font-size:15px}#brand span{font-size:7px}nav button{font-size:13px;padding:0 7px}#bloodView svg{display:none}#showMap svg{display:none}}
 @media(max-width:365px){#brand span{display:none}#tabs button{padding:0 6px}#full{display:none}}
 body:not(.inside) #inspectHint{display:none}
@@ -366,8 +300,11 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 }
 /* Red-cell journey */
 .outside #actionBox{row-gap:12px;transform:translateY(-43%)}
-.outside #actionBox #lifeStart{margin-top:clamp(14px,2.8vh,32px);background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0;min-width:min(278px,84vw)}
-#lifeStart svg:last-child{margin-left:auto;width:18px}
+#starts{display:flex;gap:10px;margin-top:clamp(14px,2.8vh,32px)}
+.outside #actionBox #lifeStart,.outside #actionBox #atlasStart{font-size:clamp(15px,1.21vw,19px);padding:0 clamp(11px,1.6vw,25px);gap:8px}
+.outside #actionBox #lifeStart{background:#082138d6;border-color:#a0deee91}
+.outside #actionBox #atlasStart{background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0}
+#starts svg{width:23px;height:23px;filter:none}
 #tourStart i{width:1.6em;height:1.18em;transform:rotate(-30deg);border-radius:50%;background:radial-gradient(ellipse at 52% 46%,#9e1231 4%,#db2441 26%,#ff6b68 47%,#ef3241 59%,#9a123a 69%);box-shadow:0 2px 4px #07304557,inset 0 -3px 2px #7311315e}
 #tourStart svg{margin-left:auto;width:18px;height:18px;fill:currentColor;filter:none}
 .outside #actionBox :is(#action,#vesselStart,#tourStart){height:44px;font-size:14px;color:#eaffff;letter-spacing:.01em;background:#041628b3;border:1px solid #b4eeff61;box-shadow:none;padding:0 12px;gap:6px}
@@ -415,7 +352,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 }
 @media(max-width:370px),(max-height:530px){
  .outside #actionBox{row-gap:8px}
- .outside #actionBox #lifeStart{margin-top:13px;min-width:min(248px,83vw)}
+ #starts{margin-top:13px;gap:7px}.outside #actionBox #starts button{font-size:14px;padding:0 10px;height:42px}
  .outside #actionBox :is(#action,#vesselStart,#tourStart){height:38px;font-size:13px;padding:0 7px}
  #gasKey{font-size:12px}#ridePanel{padding:12px}#ridePanel button{font-size:13px;padding:0 5px}
  #rideTools button{padding:0 10px}
@@ -517,6 +454,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
  .choosing #lifeText{font-size:12px;min-height:0}
  #lifeRoster button{height:34px;gap:2px}
 }
+@media(max-width:360px){#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}#kinds button,#stops button{min-width:0;white-space:normal;font-size:12px;padding:0 3px}}
 </style>
 </head>
 <body>
@@ -529,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=2d32a75e23b6" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-game="game.js?v=57469242271f" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -601,7 +539,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
   <button id="trips">体内路线<kbd>T</kbd></button>
   <button id="showNodes">连接点<kbd>J</kbd></button>
   <button id="showCases">疾病演变</button>
-  <button id="bloodView" title="血流方向 B"><svg><use href="#logo"/></svg>血流</button>
+  <button id="bloodView" title="生理流向 B"><svg><use href="#logo"/></svg>流向</button>
   <button id="showMap"><svg><use href="#mapIcon"/></svg>全身图<kbd>M</kbd></button>
   <button id="showHelp" class="square" title="操作说明 (H)" aria-label="操作说明"><svg><use href="#help"/></svg></button>
   <button id="full" class="square" title="切换全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button>
@@ -628,8 +566,8 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <button id="advance" title="跳至下一段"></button>
 <div id="actionBox">
  <section id="hero"><div class="signature"><svg><use href="#logo"/></svg>MICROCOSM 3D</div>
- <h1>人体世界</h1><p>选一个角色，从生命的起点走向不同结局。</p>
- <button id="lifeStart"><svg><use href="#logo"/></svg>生命历程 · 选角色<svg viewBox="0 0 24 24"><path d="M8 5L15 12 8 19"/></svg></button></section>
+ <h1>人体世界</h1><p>从全身到细胞，探索身体里的每一段旅程。</p>
+ <div id="starts"><button id="atlasStart"><svg><use href="#mapIcon"/></svg>全身解剖</button><button id="lifeStart"><svg><use href="#logo"/></svg>生命历程</button></div></section>
  <button id="tourStart"><i aria-hidden="true"></i>红细胞之旅</button>
  <button id="action"><svg><use href="#scan"/></svg><span></span><kbd>E</kbd></button>
  <button id="vesselStart"><svg><use href="#logo"/></svg>血管漫游</button>
@@ -666,18 +604,31 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <div id="message" hidden role="status"></div>
 <div id="joystick"><div id="stick"></div></div>
 <div id="lift"><button aria-label="上浮" data-key="Space">↑</button><button aria-label="下潜" data-key="KeyC">↓</button></div>
-<dialog id="atlas"><button class="close square" aria-label="关闭地图"><svg><use href="#x"/></svg></button>
- <div id="tabs"><button data-tab="regions">探索区域</button><button data-tab="parts">解剖图层</button><button data-tab="flow">血流方向</button></div>
+<dialog id="atlas" aria-label="全身解剖"><button class="close square" aria-label="关闭地图"><svg><use href="#x"/></svg></button>
+ <div id="tabs"><button data-tab="parts">解剖图</button><button data-tab="find">找结构</button><button data-tab="regions">展区</button><button data-tab="flow">流向</button></div>
  <div id="atlasBody">
+  <div id="lab">
   <div id="bodyStage">
    <canvas id="anatomy" aria-label="全身解剖模型，可拖动旋转、滚轮缩放、点击部件"></canvas>
    <canvas id="arrows"></canvas>
-   <div id="bodyTools"><button id="backView" title="旋转半圈">转身</button><button id="nearer" aria-label="放大">＋</button><button id="farther" aria-label="缩小">−</button><button id="resetView">复位</button></div>
+   <div id="bodyTools"><button id="wideStage" aria-pressed="false">大图</button><button id="backView" title="旋转半圈">转身</button><button id="nearer" aria-label="放大">＋</button><button id="farther" aria-label="缩小">−</button><button id="resetView">复位</button></div>
    <div id="modelStatus" role="status" hidden></div><div id="viewLabel"></div><div id="modelHint">拖动旋转 · 滚轮缩放 · 点击部件</div>
   </div>
-  <div id="controls"><div id="layers"></div><input type="search" id="query" placeholder="搜索区域或解剖名称" aria-label="搜索区域或解剖名称" autocomplete="off"><div id="chart"></div><div id="details"></div></div>
+  <div id="cutTools">
+    <select id="regionView" aria-label="观察区域"></select>
+    <select id="organ" aria-label="器官组合"></select>
+    <select id="cut" aria-label="选择剖切方向"><option value="">不剖切</option><option value="z">冠状面</option><option value="x">矢状面</option><option value="y">横断面</option></select>
+    <input id="cutAt" aria-label="剖面位置" type="range" min="0" max="1000" value="500" hidden>
+    <button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
+   </div>
+  </div>
+  <div id="controls"><div id="packLine"><select id="pack" aria-label="选择解剖图谱"></select><button id="mix" aria-pressed="false">叠加图层</button></div><div id="layers"></div><input type="search" id="query" placeholder="搜索区域或解剖名称" aria-label="搜索区域或解剖名称" autocomplete="off"><div id="chart"></div><div id="details" aria-live="polite"></div></div>
  </div>
- <details id="copyright"><summary>模型来源与比例说明</summary>全身底图采用男性解剖数据，色彩、网格、中文标注和血流路线经过简化。分区场景独立建模，女性生殖系统单独展示。独立展区按组织放大，彼此不设通道。体内路线按生理流向绘制，尺度、流速和曲度仅作示意。<br><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>.　<a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></details>
+ <details id="copyright"><summary>模型来源与比例说明</summary><div>不同标本分开显示。模型经减面、坐标转换、着色、分层和中英文标注校订。网格数含分段及不同标本的同名结构。同一标本内可对照相对位置，图中有个体差异和缺失，剖切仅显示网格边界。独立展区、流向和体内路线为放大示意，速度与比例经过调整。用于学习，不能用于诊断。
+<p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> 4.3，含旧版心房腔，© The Database Center for Life Science，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。</p>
+<p><a href="https://github.com/nqwrc/3d-anatomy/blob/master/public/models/License.txt" target="_blank" rel="noopener">Z-Anatomy</a> 的模型改编按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 分享。BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan · Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0 · “Brainder” and “White matter” from the University of Washington · Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0。未收录该库的肾实质、耳蜗及前庭。</p>
+<p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> · NLM Visible Human · Allen Brain。Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for <a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">Female</a> / <a href="https://doi.org/10.48539/HBM833.WZWN.425" target="_blank" rel="noopener">Male</a>, v1.10. CC BY 4.0。两套器官模型共用 Allen 脑图谱，侧别按身体坐标校正，胎盘和淋巴结剖面独立展示。</p>
+<a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></div></details>
 </dialog>
 <dialog id="panel"><button class="close square" aria-label="关闭"><svg><use href="#x"/></svg></button><div id="body"></div></dialog>
 
