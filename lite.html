@@ -467,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-inline data-lite data-game="game.js?v=12a44adf4487" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-inline data-lite data-game="game.js?v=722ea99e3458" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -620,6 +620,10 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
     <select id="cut" aria-label="选择剖切方向"><option value="">不剖切</option><option value="z">冠状面</option><option value="x">矢状面</option><option value="y">横断面</option></select>
     <input id="cutAt" aria-label="剖面位置" type="range" min="0" max="1000" value="500" hidden>
     <button id="slice" hidden aria-pressed="false">看切片</button><button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
+   </div>
+   <div id="valveBar" hidden>
+    <button id="runValve">播放</button><input id="phaseAt" aria-label="三尖瓣闭合模拟步数" type="range" min="0" max="20" value="0">
+    <span id="phaseLabel">舒张末 0/20</span><button id="valveSide">另一面</button>
    </div>
   </div>
   <div id="controls"><div id="packLine"><select id="pack" aria-label="选择解剖图谱"></select><button id="mix" aria-pressed="false">叠加图层</button></div><div id="layers"></div><input type="search" id="query" placeholder="搜索区域或解剖名称" aria-label="搜索区域或解剖名称" autocomplete="off"><div id="chart"></div><div id="details" aria-live="polite"></div></div>
@@ -802,7 +806,25 @@ passages.push(
    [5,.76,'左视网膜中央凹','黄斑中心有一处浅凹，视锥细胞密集。金色光路示意注视目标的光聚焦到这里。']],
   note:'左眼放大剖切示意。镜头沿剖面观察，切口仅为展示。金线表示光路，青色表示房水的常规引流，两者均非定量模拟。',
   sources:[['光路','https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work'],['眼组织','https://www.ncbi.nlm.nih.gov/books/NBK544343/'],['房水','https://www.ncbi.nlm.nih.gov/books/NBK553209/'],['晶状体','https://pmc.ncbi.nlm.nih.gov/articles/PMC7511618/'],['眼底','https://www.ncbi.nlm.nih.gov/books/NBK11533/']],
-  end:'聚焦中央凹',ending:'角膜和晶状体共同折射光线，帮助在视网膜成像。感光细胞将光转换成电信号，经视网膜神经网络处理后，由视神经传向脑。房水沿另一条路径引流。'}
+  end:'聚焦中央凹',ending:'角膜和晶状体共同折射光线，帮助在视网膜成像。感光细胞将光转换成电信号，经视网膜神经网络处理后，由视神经传向脑。房水沿另一条路径引流。'},
+ {title:'耳蜗与听觉',section:['耳蜗前庭阶','蜗管（中阶）','耳蜗鼓阶','基底膜','螺旋器','外毛细胞','内毛细胞','毛细胞突触'],
+  sizes:[110,132,86,114,158,128,98,124],radii:[15,12,11,10,8,6,6,5],link:Array(8).fill(11),fog:0x06182a,openSpace:[0,1,2,3,4,5,6,7],
+  tips:['从耳蜗一圈的横切面看，上方蓝色区域为前庭阶，里面有外淋巴。镫骨在卵圆窗处振动，引起液体压力变化。','中间的蜗管含有富钾的内淋巴。它与上下两阶的外淋巴分隔开。','下方蓝色区域是鼓阶。在蜗顶，鼓阶和前庭阶经蜗孔连通。蜗底的圆窗膜可随压力变化而移动。','基底膜承托螺旋器。振动沿耳蜗传播，高频音在蜗底附近引起的响应最强，低频音则更靠近蜗顶。','又称柯蒂器，由毛细胞和支持细胞等组成。沿剖面从蜗轴向外看，依次可见内毛细胞、柱细胞和外毛细胞。','通常有三排圆柱形外毛细胞。它们能随膜电位改变而伸缩，增强耳蜗对微弱振动的响应。','靠近蜗轴的一排内毛细胞状似小瓶。它们把机械振动转成电位变化，承担大部分听觉信息的传入。','内毛细胞基部释放神经递质，调节传入神经纤维的放电。金色亮点表示神经信号。'],
+  detail:[[0,.54,'前庭膜','斜行的前庭膜又叫赖斯纳膜，隔开前庭阶和蜗管。'],
+   [1,.32,'血管纹','蜗管外侧壁有一条血管丰富的组织，参与维持内淋巴的离子组成和电位。'],
+   [1,.63,'螺旋韧带','这层结缔组织紧贴耳蜗外侧骨壁。基底膜的外缘附着在这里。'],
+   [3,.46,'骨螺旋板','骨片从蜗轴向外伸出，支撑基底膜的内缘。神经纤维在骨板内穿行，切面露出其中一束。'],
+   [4,.28,'盖膜','胶状的盖膜从内侧向外覆盖螺旋器，外毛细胞最高一列静纤毛的尖端与它相接。'],
+   [4,.55,'柱细胞','内、外柱细胞的顶部相接，底部分开，像两根斜撑。'],
+   [4,.77,'螺旋器隧道','柱细胞之间围出三角形间隙，沿螺旋器延伸。'],
+   [5,.34,'外指细胞','又叫戴特斯细胞。基底部附着于基底膜，托住外毛细胞，细长突起伸向网状板。'],
+   [5,.67,'网状板','毛细胞顶端和相邻支持细胞的突起紧密连接，形成屏障。毛束伸入内淋巴，细胞体位于屏障下方。'],
+   [6,.45,'静纤毛束','静纤毛高低错落。毛束受到偏转时，机械敏感离子通道的开放程度改变，引起毛细胞电位变化。'],
+   [7,.31,'蜗神经纤维','剖面突出显示与内毛细胞相接的一束传入纤维。神经信号沿纤维传递。'],
+   [7,.69,'螺旋神经节','螺旋神经节位于蜗轴内，聚集了听觉传入神经元的胞体。它们的中枢突汇成蜗神经。']],
+  note:'耳蜗一圈的局部放大剖面。镜头按观察顺序移动。组织比例有调整，振动减速、幅度放大，金色亮点示意神经信号。',
+  sources:[['听觉','https://www.nidcd.nih.gov/health/how-do-we-hear'],['三阶','https://www.ncbi.nlm.nih.gov/books/NBK10946/'],['螺旋器','https://www.bcm.edu/healthcare/specialties/ear-nose-and-throat/for-patients/how-ear-works/organ-of-corti'],['支持细胞','https://pmc.ncbi.nlm.nih.gov/articles/PMC2912995/'],['毛细胞','https://www.ncbi.nlm.nih.gov/books/NBK11122/'],['组织切片','https://histologylab.ctl.columbia.edu/lab19/'],['信号转换','https://pmc.ncbi.nlm.nih.gov/articles/PMC7886071/'],['传入纤维','https://pmc.ncbi.nlm.nih.gov/articles/PMC3913877/']],
+  end:'听觉信号',ending:'液体压力变化引起基底膜振动，毛束偏转影响毛细胞的电位。内毛细胞通过突触把信息传给听觉传入神经元，神经信号沿蜗神经传向脑干。'}
 )
 function spotName([k,i,u]){
  const stops=anatomyStops[k]
@@ -918,8 +940,8 @@ const mouthPath=[[0,0,'口腔','用口呼吸时，空气经口腔进入口咽。
 function bodyVector(x,down,front){
  return v(x,-.839*down-.544*front,-.544*down+.839*front)
 }
-// A left eye viewed from the front. Positive x points towards the temple.
-function eyePoint(x,y,depth){return v(x,y,-depth)}
+// Section coordinates seen from the front. In the left eye +x is temporal.
+function sectionPoint(x,y,depth){return v(x,y,-depth)}
 function lumenPath(kind,dist){
  const routes={
   // Approximate centre lines in body axes. Chambers and bends are enlarged for flight.
@@ -976,6 +998,11 @@ function lumenPath(kind,dist){
       [[8,0,24],[14,0,29],[16,0,33],[13,0,39],[7,0,48]],
       [[14,0,54],[18,0,59],[15,1,64],[8,2,69],[4,1,76]],
       [[0,1,82],[-4,1,89],[0,0,95],[4,-.8,100],[5,-1.3,104]]],
+  // Move in front of the cut face. The camera never crosses the fluid partitions.
+  16:[[[0,9,-113],[-6,14,-91],[-3,16,-75]],[[8,16,-66],[21,11,-58],[23,5,-53]],
+      [[18,-6,-51],[8,-13,-49]],[[-5,-11,-46],[-15,-8,-42]],
+      [[-10,-1,-38],[-6,4,-31],[0,3,-25]],[[6,2,-21],[12,4,-17],[10,8,-15]],
+      [[3,7,-14],[-7,4,-13],[-11,-.7,-12]],[[-14,-4,-12],[-22,-6,-12],[-34,-7,-10]]],
   1:[[[0,0,0],[0,0,-43],[0,5,-80]],
      [[0,34,-106],[0,92,-110],[7,142,-102]],
      [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
@@ -995,7 +1022,7 @@ function lumenPath(kind,dist){
  const path=routes[kind],knots=[path[0][0]],ends=[0]
  for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
  if(kind===0)knots.pop()
- const project=kind===15?eyePoint:bodyVector
+ const project=kind===15||kind===16?sectionPoint:bodyVector
  const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>project(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
  const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
  curve.arcLengthDivisions=arcs.length-1
@@ -1124,6 +1151,22 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
   c.font='bold 16px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
   c.fillText('鼻侧',25,26);c.fillText('颞侧',125,26);c.fillText('左眼横切',75,234)
   const pin=[[75,53],[109,66],[75,65],[91,68],[103,73],[109,72],[92,77],[75,76],[75,91],[102,90],[109,86],[115,85],[76,136],[125,101],[134,132],[129,158],[96,179],[58,181],[86,181],[81,183]]
+  mark(...pin[stopIndex(anatomyStops[kind],index,u)])
+  c.restore();return
+ }
+ if(kind===16){
+  // A radial cut. The two blue spaces are distinct here, continuous at the apex.
+  silhouette('M9 121A66 68 0 1 1 141 121A66 68 0 1 1 9 121Z','#28577b','#ffd8b0',6)
+  silhouette('M43 114L111 65Q128 82 123 144H48Z','#157575','#9bf8e9',3)
+  silhouette('M116 77Q125 97 122 119L130 120Q132 96 116 77Z','#cc5579','#ff9e99',2)
+  silhouette('M10 132Q32 130 40 108L53 108L49 144H11Z','#d29676','#ffc293')
+  silhouette('M44 108Q70 97 107 111L105 116L44 113Z','#b8a0de','#eddfff')
+  silhouette('M61 142L72 120L80 142M56 121V135M85 121V135M94 121V135M103 121V135','#193b50','#81e1e0',4)
+  c.lineWidth=4;c.strokeStyle='#ffa791';c.stroke(new Path2D('M56 121V135'))
+  c.lineWidth=3;c.strokeStyle='#ffcd56';c.stroke(new Path2D('M57 135Q31 139 6 137'))
+  c.font='bold 17px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
+  c.fillText('蜗轴侧',31,35);c.fillText('外壁',121,35);c.fillText('耳蜗横切',75,222)
+  const pin=[[54,77],[77,90],[100,93],[125,99],[133,121],[77,166],[85,144],[39,133],[57,131],[68,109],[67,128],[72,135],[93,129],[93,139],[98,121],[56,127],[56,117],[56,135],[46,137],[20,137]]
   mark(...pin[stopIndex(anatomyStops[kind],index,u)])
   c.restore();return
  }
