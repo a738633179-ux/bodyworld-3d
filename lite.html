@@ -467,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-inline data-lite data-game="game.js?v=722ea99e3458" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-inline data-lite data-game="game.js?v=751bc5845429" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -673,7 +673,7 @@ function show(title,category,content,buttons){
  }
  panel.showModal()
 }
-async function shareLink(hash,title,notice){
+async function shareLink(hash,title,notice,button){
  const url=location.origin+location.pathname+'?'+$('#loading').dataset.game.split('?')[1]+hash
  if(navigator.share)try{
   await navigator.share({title:'人体世界 3D · '+title,url})
@@ -681,7 +681,13 @@ async function shareLink(hash,title,notice){
  }catch(e){if(e.name==='AbortError')return}
  try{
   await navigator.clipboard.writeText(url)
-  say(notice)
+  if(button){
+   const original=button.textContent
+   if(original!=='已复制'){
+    button.textContent='已复制'
+    setTimeout(()=>button.textContent=original,2000)
+   }
+  }else say(notice)
  }catch{
   show('分享链接','人体世界 3D','<p>长按下方链接复制，发给朋友即可打开。</p><input id="caseUrl" readonly aria-label="游戏链接">',[['返回']])
   const input=$('#caseUrl')
@@ -824,7 +830,26 @@ passages.push(
    [7,.69,'螺旋神经节','螺旋神经节位于蜗轴内，聚集了听觉传入神经元的胞体。它们的中枢突汇成蜗神经。']],
   note:'耳蜗一圈的局部放大剖面。镜头按观察顺序移动。组织比例有调整，振动减速、幅度放大，金色亮点示意神经信号。',
   sources:[['听觉','https://www.nidcd.nih.gov/health/how-do-we-hear'],['三阶','https://www.ncbi.nlm.nih.gov/books/NBK10946/'],['螺旋器','https://www.bcm.edu/healthcare/specialties/ear-nose-and-throat/for-patients/how-ear-works/organ-of-corti'],['支持细胞','https://pmc.ncbi.nlm.nih.gov/articles/PMC2912995/'],['毛细胞','https://www.ncbi.nlm.nih.gov/books/NBK11122/'],['组织切片','https://histologylab.ctl.columbia.edu/lab19/'],['信号转换','https://pmc.ncbi.nlm.nih.gov/articles/PMC7886071/'],['传入纤维','https://pmc.ncbi.nlm.nih.gov/articles/PMC3913877/']],
-  end:'听觉信号',ending:'液体压力变化引起基底膜振动，毛束偏转影响毛细胞的电位。内毛细胞通过突触把信息传给听觉传入神经元，神经信号沿蜗神经传向脑干。'}
+  end:'听觉信号',ending:'液体压力变化引起基底膜振动，毛束偏转影响毛细胞的电位。内毛细胞通过突触把信息传给听觉传入神经元，神经信号沿蜗神经传向脑干。'},
+ {title:'肺泡气血屏障',section:['肺泡腔','肺泡巨噬细胞','Ⅱ型肺泡细胞','肺泡表面活性物质','Ⅰ型肺泡细胞','融合基膜','毛细血管内皮','氧的净扩散'],
+  sizes:[128,95,132,96,138,145,166,105],radii:[14,9,7,5,5,8,6,7],link:Array(8).fill(1),fog:0x101325,openSpace:[0,1,2,3,4,5,6,7],
+  tips:['这是一个肺泡的放大切面。上方为空气侧，中间横过的血管位于肺泡壁内。两侧隔着薄薄的组织。','肺泡巨噬细胞能在肺泡表面移动。细胞伸出突起，包围并吞入到达这里的颗粒。','Ⅱ型肺泡细胞较饱满，常呈立方形，能分泌表面活性物质，也参与肺泡上皮的修复。','在空气与液体交界处，富含磷脂和蛋白质的表面活性物质降低表面张力，帮助肺泡在呼气时保持开放。','Ⅰ型肺泡细胞扁平而宽，覆盖肺泡的大部分表面。离开细胞核的部分特别薄，适合气体扩散。','看肺泡隔较薄的一侧。上皮和毛细血管内皮各自的基膜在这里融合，缩短了气体扩散的距离。','内皮细胞衬在血管内面。气体可以扩散通过，健康的屏障将红细胞留在血管内。','正常换气时，肺泡气中的氧分压高于流入的血液。氧净扩散入血，大部分与红细胞内的血红蛋白结合。'],
+  detail:[[0,.49,'肺泡隔','相邻肺泡共用一层薄壁。两面的肺泡上皮之间有毛细血管和结缔组织，右侧小图标出当前观察位置。'],
+   [1,.43,'吞噬体','巨噬细胞用膜包住摄入的颗粒，形成细胞内的吞噬体。剖面露出了其中一颗。'],
+   [2,.34,'板层小体','Ⅱ型肺泡细胞内的板层小体含有层层排列的膜性物质，会把表面活性物质释放到肺泡表面。'],
+   [2,.68,'微绒毛','Ⅱ型肺泡细胞朝向肺泡腔的一面有细短的微绒毛。'],
+   [3,.46,'肺泡表面液层','一层很薄的液体覆盖肺泡上皮。氧气先溶入其中，再向上皮和血液扩散。'],
+   [4,.32,'上皮细胞核','在细胞核附近，扁平的Ⅰ型肺泡细胞略微隆起。'],
+   [4,.64,'上皮紧密连接','相邻的肺泡上皮细胞在靠近肺泡腔的一侧紧密连接，限制液体从细胞间隙漏入肺泡。'],
+   [5,.31,'间质纤维','肺泡隔较厚的部分容纳胶原纤维和弹性纤维，帮助支撑肺泡并使肺组织回弹。'],
+   [5,.64,'相邻肺泡','越过肺泡隔的切面，可以看到邻近肺泡的含气空间。下方也有上皮和表面液层。'],
+   [6,.28,'内皮细胞核','内皮细胞很薄，细胞核所在的位置向毛细血管腔略微凸起。'],
+   [6,.52,'血浆','红细胞周围是血浆。氧通过内皮后先进入血浆，再扩散进红细胞。'],
+   [6,.77,'红细胞','成熟红细胞通常呈双凹圆盘状，经过狭窄的毛细血管时可变形。这里定格显示它们在血管内的位置。'],
+   [7,.46,'二氧化碳净扩散','流入的血液中二氧化碳分压较高。二氧化碳向肺泡净扩散，随呼气排出。它和氧可以同时向相反方向净扩散。']],
+  note:'肺泡隔局部放大剖面。壁厚、细胞和分子大小分别放大。镜头沿切面观察，青色代表氧，金色代表二氧化碳。箭头表示正常换气时的净扩散方向。',
+  sources:[['肺泡','https://histology.leeds.ac.uk/home/respiratory/alveoli/'],['肺泡细胞','https://www.ncbi.nlm.nih.gov/books/NBK557542/'],['表面活性物质','https://pmc.ncbi.nlm.nih.gov/articles/PMC7175631/'],['气血屏障','https://histology.siu.edu/crr/rsguide.htm'],['气体交换','https://www.ncbi.nlm.nih.gov/books/NBK539907/'],['二氧化碳','https://www.ncbi.nlm.nih.gov/books/NBK532988/']],
+  end:'双向气体交换',ending:'氧经过表面液层、肺泡上皮、基膜和毛细血管内皮进入血浆，再进入红细胞。二氧化碳沿相反方向净扩散。切换视角可以分别从气道或血管里观察这里。'}
 )
 function spotName([k,i,u]){
  const stops=anatomyStops[k]
@@ -1003,6 +1028,11 @@ function lumenPath(kind,dist){
       [[18,-6,-51],[8,-13,-49]],[[-5,-11,-46],[-15,-8,-42]],
       [[-10,-1,-38],[-6,4,-31],[0,3,-25]],[[6,2,-21],[12,4,-17],[10,8,-15]],
       [[3,7,-14],[-7,4,-13],[-11,-.7,-12]],[[-14,-4,-12],[-22,-6,-12],[-34,-7,-10]]],
+  17:[[[0,29,-114],[-7,13,-92],[-14,5,-68]],[[-17,11,-50],[-21,16,-39],[-24,16,-29]],
+      [[-29,14,-23],[-31,17,-18],[-26,16,-16]],[[-21,12,-16],[-17,9,-15]],
+      [[-14,7,-14],[-10,6,-15],[-5,4,-16]],[[-6,-5,-22],[-15,-19,-30],[-12,-28,-33],[-9,-15,-28]],
+      [[-10,-5,-23],[-13,-2,-19],[-6,-3,-17],[1,-6,-16],[6,-6,-49]],
+      [[11,-3,-51],[15,1,-48],[19,8,-44],[14,9,-35]]],
   1:[[[0,0,0],[0,0,-43],[0,5,-80]],
      [[0,34,-106],[0,92,-110],[7,142,-102]],
      [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
@@ -1022,7 +1052,7 @@ function lumenPath(kind,dist){
  const path=routes[kind],knots=[path[0][0]],ends=[0]
  for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
  if(kind===0)knots.pop()
- const project=kind===15||kind===16?sectionPoint:bodyVector
+ const project=kind===15||kind===16||kind===17?sectionPoint:bodyVector
  const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>project(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
  const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
  curve.arcLengthDivisions=arcs.length-1
@@ -1167,6 +1197,25 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
   c.font='bold 17px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
   c.fillText('蜗轴侧',31,35);c.fillText('外壁',121,35);c.fillText('耳蜗横切',75,222)
   const pin=[[54,77],[77,90],[100,93],[125,99],[133,121],[77,166],[85,144],[39,133],[57,131],[68,109],[67,128],[72,135],[93,129],[93,139],[98,121],[56,127],[56,117],[56,135],[46,137],[20,137]]
+  mark(...pin[stopIndex(anatomyStops[kind],index,u)])
+  c.restore();return
+ }
+ if(kind===17){
+  silhouette('M46 26C-2 49 6 109 23 124L127 124C144 109 152 49 104 26','#1d455c','#ed9480',6)
+  silhouette('M23 124Q33 92 43 124H127V179H23Z','#e39782','#f5ddbe',3)
+  silhouette('M21 129H129V135H21Z','#9fe3cd','#5dbaa9')
+  silhouette('M16 136H134V162H16Z','#8e2841','#f6b4a0',4)
+  for(let x=26;x<135;x+=20){
+   c.beginPath();c.arc(x,149,7.8,0,2*Math.PI);c.fillStyle='#ee5055';c.fill()
+  }
+  silhouette('M39 109Q50 83 62 113Q60 131 39 109Z','#a88ed6','#e5cbff')
+  silhouette('M22 180Q11 189 9 206H141Q139 189 128 180Z','#1d455c','#ed9480',3)
+  c.lineWidth=3
+  c.strokeStyle='#6cfeff';c.stroke(new Path2D('M83 90V146M78 140L83 146L88 140'))
+  c.strokeStyle='#ffcd71';c.stroke(new Path2D('M100 146V90M95 96L100 90L105 96'))
+  c.font='bold 16px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
+  c.fillText('空气',75,45);c.fillText('肺泡隔',75,232)
+  const pin=[[73,66],[28,169],[48,111],[53,107],[33,117],[36,116],[34,108],[57,121],[59,124],[56,127],[60,128],[72,127],[72,132],[53,170],[63,195],[67,136],[60,139],[76,149],[86,149],[83,143],[100,93]]
   mark(...pin[stopIndex(anatomyStops[kind],index,u)])
   c.restore();return
  }
