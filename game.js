@@ -275,7 +275,27 @@ passages.push(
    [7,.46,'二氧化碳净扩散','流入的血液中二氧化碳分压较高。二氧化碳向肺泡净扩散，随呼气排出。它和氧可以同时向相反方向净扩散。']],
   note:'肺泡隔局部放大剖面。壁厚、细胞和分子大小分别放大。镜头沿切面观察，青色代表氧，金色代表二氧化碳。箭头表示正常换气时的净扩散方向。',
   sources:[['肺泡','https://histology.leeds.ac.uk/home/respiratory/alveoli/'],['肺泡细胞','https://www.ncbi.nlm.nih.gov/books/NBK557542/'],['表面活性物质','https://pmc.ncbi.nlm.nih.gov/articles/PMC7175631/'],['气血屏障','https://histology.siu.edu/crr/rsguide.htm'],['气体交换','https://www.ncbi.nlm.nih.gov/books/NBK539907/'],['二氧化碳','https://www.ncbi.nlm.nih.gov/books/NBK532988/']],
-  end:'双向气体交换',ending:'氧经过表面液层、肺泡上皮、基膜和毛细血管内皮进入血浆，再进入红细胞。二氧化碳沿相反方向净扩散。切换视角可以分别从气道或血管里观察这里。'}
+  end:'双向气体交换',ending:'氧经过表面液层、肺泡上皮、基膜和毛细血管内皮进入血浆，再进入红细胞。二氧化碳沿相反方向净扩散。切换视角可以分别从气道或血管里观察这里。'},
+ {title:'空肠绒毛吸收',section:['空肠绒毛','单层柱状上皮','杯状细胞','绒毛毛细血管网','中央乳糜管','小肠隐窝','葡萄糖入血','长链脂肪吸收'],
+  sizes:[152,122,126,148,106,165,135,143],radii:[14,9,6,8,8,9,7,9],link:Array(8).fill(6),fog:0x211122,openSpace:[0,1,2,3,4,5,6,7],
+  tips:['空肠黏膜向肠腔伸出许多细长的绒毛，扩大吸收面积。沿一根绒毛纵切，看表面、内部和根部的结构。','一层高柱状的上皮细胞覆盖绒毛表面。顶端面向肠腔，基底面通过基膜与固有层相邻。','杯状细胞散布在吸收细胞之间。它的顶端膨大，储存黏液的成分，细胞核位于较窄的基底部。','上皮下面有一张毛细血管网。葡萄糖和氨基酸经过上皮进入组织液，再进入网内的血液。','淡绿色的中央乳糜管是绒毛内的毛细淋巴管，位于血管网内侧。吸收脂肪后，管内淋巴含有大量乳糜微粒。','相邻绒毛之间的上皮向下凹陷，形成小肠腺，也叫隐窝。腺腔向上开口于肠腔，底部靠近黏膜肌层。','青点代表葡萄糖。它与钠离子一起经顶端的 SGLT1 进入吸收细胞，再经基底外侧的 GLUT2 离开，穿过组织液进入毛细血管。','金色小点代表长链脂肪酸和单酰甘油。它们是脂肪消化后的产物，先从肠腔进入吸收细胞。'],
+  detail:[[0,.39,'绒毛固有层','绒毛内的疏松结缔组织支撑上皮。血管、毛细淋巴管、免疫细胞和少量平滑肌都分布在这里。'],
+   [0,.69,'绒毛内平滑肌','细长的平滑肌束从黏膜肌层伸入绒毛，收缩时能缩短绒毛，帮助淋巴流动。'],
+   [1,.32,'吸收细胞','吸收细胞占绒毛上皮的大多数。椭圆形细胞核通常靠近基底部，朝向肠腔的一端布满微绒毛。'],
+   [1,.65,'刷状缘','单个吸收细胞顶端有许多微绒毛，在光镜下合起来像一排刷毛。这些更细小的突起进一步扩大吸收面积。'],
+   [2,.32,'黏原颗粒','杯状细胞顶端的颗粒储存黏蛋白。它们可通过胞吐把内容物释放到肠腔。'],
+   [2,.65,'黏液','分泌出来的黏蛋白吸水后形成黏液，润滑并保护肠上皮。这里仅画出杯状细胞附近的一小片。'],
+   [3,.32,'绒毛微动脉','微动脉从绒毛根部上行，通常到达绒毛顶端附近才分支，向上皮下的毛细血管网供血。'],
+   [3,.65,'绒毛微静脉','微静脉收集毛细血管的血液，向绒毛根部回流。空肠的静脉血经肠系膜上静脉、肝门静脉流入肝脏。'],
+   [4,.45,'乳糜管盲端','中央乳糜管朝绒毛顶端的一头封闭。乳糜微粒从周围组织液进入管内，随淋巴流向绒毛根部。'],
+   [5,.22,'肠上皮干细胞','隐窝底部有细长的干细胞，夹在潘氏细胞之间。它们不断分裂，补充肠上皮。'],
+   [5,.43,'潘氏细胞','也叫帕内特细胞。它们位于隐窝底部，朝向腺腔的一端有粗大的分泌颗粒，可释放抗菌物质。'],
+   [5,.63,'黏膜肌层','隐窝底部下方是一薄层平滑肌。它标志着黏膜的深界，再往深处就是黏膜下层。'],
+   [7,.34,'乳糜微粒','吸收细胞把长链脂肪酸和单酰甘油重新合成甘油三酯，与蛋白质等组装成乳糜微粒。金色大点从细胞基底外侧释放，经过组织液进入乳糜管。这里的金点画在血管前方。'],
+   [7,.7,'乳糜去向','乳糜经肠壁和肠系膜内的淋巴管、淋巴结及肠干回流，常经乳糜池入胸导管，最后汇入左静脉角附近的静脉。']],
+  note:'空肠黏膜局部纵切放大示意。细胞、微绒毛和颗粒分别放大，数量简化。青色和金色标记投影在切面上，分别表示葡萄糖和脂质的吸收方向。',
+  sources:[['空肠绒毛','https://histology.siu.edu/erg/GI037b.htm'],['上皮与隐窝','https://vmicro.iusm.iu.edu/hs_vm/docs/lab12_9.htm'],['隐窝细胞','https://cbs-histology02.oit.umn.edu/slideview/MHS-219-jejunum/14-slide-1.html'],['微循环','https://pmc.ncbi.nlm.nih.gov/articles/PMC10697212/'],['葡萄糖吸收','https://www.ncbi.nlm.nih.gov/books/NBK597379/'],['乳糜微粒','https://www.ncbi.nlm.nih.gov/books/NBK343489/'],['乳糜管','https://pmc.ncbi.nlm.nih.gov/articles/PMC6396431/'],['淋巴回流','https://pmc.ncbi.nlm.nih.gov/articles/PMC9892216/']],
+  end:'两条吸收路径',ending:'葡萄糖进入毛细血管，随门静脉血到肝脏。多数长链脂肪的消化产物在吸收细胞内组装成乳糜微粒，进入中央乳糜管。跳看乳糜池会略过其间的肠壁和肠系膜淋巴管、淋巴结及肠干。'}
 )
 function spotName([k,i,u]){
  const stops=anatomyStops[k]
@@ -459,6 +479,12 @@ function lumenPath(kind,dist){
       [[-14,7,-14],[-10,6,-15],[-5,4,-16]],[[-6,-5,-22],[-15,-19,-30],[-12,-28,-33],[-9,-15,-28]],
       [[-10,-5,-23],[-13,-2,-19],[-6,-3,-17],[1,-6,-16],[6,-6,-49]],
       [[11,-3,-51],[15,1,-48],[19,8,-44],[14,9,-35]]],
+  18:[[[-8,17,-144],[-6,22,-90],[3,36,-66],[10,51,-47]],
+      [[16,55,-33],[22,49,-23],[25,42,-18]],[[23,26,-15],[21,26,-15],[16,46,-33]],
+      [[5,55,-50],[-9,41,-41],[1,31,-37]],[[7,33,-27],[10,44,-33],[19,12,-52],[28,-11,-47]],
+      [[38,-32,-29],[28,-44,-20],[18,-38,-46],[12,23,-38]],
+      [[14,36,-29],[12,47,-23],[7,40,-32],[-8,35,-39]],
+      [[-17,32,-33],[-14,28,-27],[-6,18,-34],[0,3,-42],[1,-13,-36]]],
   1:[[[0,0,0],[0,0,-43],[0,5,-80]],
      [[0,34,-106],[0,92,-110],[7,142,-102]],
      [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
@@ -478,7 +504,7 @@ function lumenPath(kind,dist){
  const path=routes[kind],knots=[path[0][0]],ends=[0]
  for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
  if(kind===0)knots.pop()
- const project=kind===15||kind===16||kind===17?sectionPoint:bodyVector
+ const project=[15,16,17,18].includes(kind)?sectionPoint:bodyVector
  const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>project(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
  const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
  curve.arcLengthDivisions=arcs.length-1
@@ -642,6 +668,21 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
   c.font='bold 16px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
   c.fillText('空气',75,45);c.fillText('肺泡隔',75,232)
   const pin=[[73,66],[28,169],[48,111],[53,107],[33,117],[36,116],[34,108],[57,121],[59,124],[56,127],[60,128],[72,127],[72,132],[53,170],[63,195],[67,136],[60,139],[76,149],[86,149],[83,143],[100,93]]
+  mark(...pin[stopIndex(anatomyStops[kind],index,u)])
+  c.restore();return
+ }
+ if(kind===18){
+  silhouette('M4 209V143Q18 143 18 157V189Q24 202 30 189V157Q30 146 43 146Q49 146 49 138V57A26 26 0 0 1 101 57V138Q101 146 107 146Q120 146 120 157V189Q126 202 132 189V157Q132 143 146 143V209Z','#975567','#ffc39e',6)
+  silhouette('M71 205V74A4 4 0 0 1 79 74V205','#62c3b1','#b6f9d8',2)
+  silhouette('M5 210H145V219H5Z','#d77980','#ffc39e')
+  c.lineWidth=4
+  c.strokeStyle='#ff5a57';c.stroke(new Path2D('M65 205V66M65 137Q55 105 62 68Q59 47 75 47'))
+  c.strokeStyle='#ab9cff';c.stroke(new Path2D('M85 205V66M85 137Q95 105 88 68Q91 47 75 47'))
+  c.strokeStyle='#6cfeff';c.stroke(new Path2D('M119 75H87M94 69L87 75L94 81'))
+  c.strokeStyle='#ffcd71';c.stroke(new Path2D('M31 94H75M68 88L75 94L68 100M75 145V178M69 170L75 178L81 170'))
+  c.font='bold 16px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
+  c.fillText('肠腔',75,21);c.fillText('黏膜肌层',75,239)
+  const pin=[[73,36],[60,121],[69,95],[98,62],[97,68],[102,79],[96,100],[99,100],[105,100],[76,47],[65,85],[85,89],[75,91],[75,74],[126,168],[126,199],[120,194],[113,214],[91,75],[49,94],[62,94],[75,174]]
   mark(...pin[stopIndex(anatomyStops[kind],index,u)])
   c.restore();return
  }
@@ -3973,6 +4014,55 @@ function sectionPaths(mesh,parts,axis,plane){
  return paths.sort((x,y)=>y.area-x.area)
 }
 
+// CT voxels and segmented meshes use the same coordinates. Each plane keeps the
+// source label at each pixel so picking does not depend on the display window.
+function scanSection(meta,volume,a,index,parts,active,tint,blend,preset){
+ const {shape,origin,spacing,levels,anchors}=meta
+ const [center,width]=({soft:[55,370],lung:[-400,1450],bone:[420,1800]})[preset]
+ const lut=new Uint8ClampedArray(256)
+ for(let i=0,j=1;i<lut.length;i++){
+  if(i>levels[j])j++
+  const t=(i-levels[j-1])/(levels[j]-levels[j-1])
+  const value=anchors[j-1]+t*(anchors[j]-anchors[j-1])
+  lut[i]=255*(.5+(value-center)/width)
+ }
+ const u=(a+1)%3,v=(a+2)%3,w=shape[u],h=shape[v],stride=[shape[1]*shape[2],shape[2],1]
+ const canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ const context=canvas.getContext('2d'),image=context.createImageData(w,h),rgba=image.data
+ const byLabel=[],seen=new Set(),labels=volume.subarray(volume.length/2)
+ for(const p of parts)byLabel[+p.id.slice(2)]=p
+ const start=index*stride[a]
+ for(let y=0,n=0;y<h;y++){
+  let i=start+y*stride[v]
+  for(let x=0;x<w;x++,i+=stride[u]){
+   const gray=lut[volume[i]],p=byLabel[labels[i]]
+   if(p)seen.add(p)
+   const selected=p&&p===active
+   const edge=selected&&(!x||x===w-1||!y||y===h-1||
+    labels[i-stride[u]]!==labels[i]||labels[i+stride[u]]!==labels[i]||
+    labels[i-stride[v]]!==labels[i]||labels[i+stride[v]]!==labels[i])
+   const alpha=edge?1:!blend||!p?0:selected?.5:.32
+   const color=alpha?(selected?0xffbd42:tint(p)):0
+   const base=gray*(1-alpha)
+   rgba[n++]=base+(color>>16)*alpha
+   rgba[n++]=base+((color>>8)&255)*alpha
+   rgba[n++]=base+(color&255)*alpha
+   rgba[n++]=255
+  }
+ }
+ context.putImageData(image,0,0)
+ const left=origin[u]-spacing/2,top=origin[v]-spacing/2
+ return {
+  paths:parts.filter(p=>seen.has(p)).map(p=>({p})),
+  draw:ctx=>ctx.drawImage(canvas,left,top,w*spacing,h*spacing),
+  pick(point){
+   const x=Math.floor((point.x-left)/spacing),y=Math.floor((point.y-top)/spacing)
+   if(x>=0&&y>=0&&x<w&&y<h)return byLabel[labels[start+y*stride[v]+x*stride[u]]]
+  }
+ }
+}
+
 // Match the route to an existing atlas mesh, using a labelled regional reference
 // for microscopic structures or sites without a separate mesh in the atlas.
 function atlasReference(k=voyage?.kind,i=voyage?.index,label=$('#name').textContent,side=lung>0?'左':'右',nose=noseSide>0?'左':'右'){
@@ -3996,6 +4086,7 @@ function atlasReference(k=voyage?.kind,i=voyage?.index,label=$('#name').textCont
   心肌毛细血管:'心室壁',肝内胆管:'右肝管',胆总管:'胆总管',胰腺小导管:'胰腺',主胰管:'胰管'
  }
  let ref=anchors[name]??name
+ if(k===18)ref='空肠中段'
  if(k===17||k===2&&i>=5)ref=side+'肺下叶后底段'
  if(k===4&&i>=1&&i<=3)ref=i===2?'肾小球毛细血管网':name
  else if(k===7||k===4&&i===4)ref='左肾'
@@ -4020,8 +4111,8 @@ function bodyAtlas(){
  const render=gameRenderer(el,true)
  if(!render)return
  const style=document.createElement('style')
- style.textContent="#atlas{width:min(1320px,97vw);height:min(1040px,96dvh);max-height:96dvh;padding:12px 19px 9px;background:linear-gradient(130deg,#0c2334,#071322 82%);overflow:hidden}\n#atlas[open]{display:flex;flex-direction:column;gap:11px}\n#tabs{display:flex;gap:3px;padding-right:45px}\n#tabs button{background:none;border:0;border-radius:0;height:38px;color:#afc0d3;letter-spacing:.06em}\n#tabs .selected{border-bottom:2px solid var(--a);color:var(--a);font-weight:750}\n#atlas .close{top:15px;right:16px}\n#atlasBody{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(340px,1fr);gap:18px;flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}\n#bodyStage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 40%,#244456,#0a1d2e 69%,#071628);border:1px solid #77dff221;border-radius:16px;overflow:hidden;container-type:size}\n#bodyStage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}\n#arrows{pointer-events:none}\n#modelStatus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 12px;border-radius:12px;background:#071322ef;text-align:center;color:var(--a);width:max-content;max-width:65%;font-size:14px}\n#modelStatus button{display:block;margin:8px auto 0;height:38px}\n#bodyTools{position:absolute;bottom:14px;right:12px;display:flex;flex-direction:column;gap:6px}\n#bodyTools button{font-size:13px;width:44px;height:36px;padding:0;border-radius:10px}\n#bodyTools #nearer,#bodyTools #farther{font-size:21px}\n#viewLabel,#modelHint{position:absolute;left:13px;pointer-events:none;font-size:13px;max-width:82%;text-shadow:0 1px 4px #061222}\n#viewLabel{top:12px;font-size:15px;font-weight:700;color:var(--a)}\n#modelHint{bottom:12px;color:#bccfe2;font-size:12px}\n#controls{min-width:0;min-height:0;display:flex;flex-direction:column;gap:9px}\n#layers{display:flex;flex-wrap:wrap;gap:6px}\n#layers:empty{display:none}\n#layers button{font-size:13px;height:30px;padding:0 9px;border-radius:8px;gap:6px}\n#atlas :is(.selected,[aria-pressed=true]){color:var(--a);border-color:var(--a);background-color:#123643a8}\n#query{font:inherit;font-size:15px;width:100%;height:40px;border:1px solid #749cbc50;background:#081829;padding:8px 13px;border-radius:11px;color:#effffa;user-select:text;-webkit-user-select:text;flex-shrink:0}\n#chart{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow-y:auto;touch-action:pan-y;flex:1;padding-right:4px;min-height:0;scrollbar-width:thin}\n#chart button{height:auto;min-height:43px;justify-content:flex-start;white-space:normal;font-size:14px;font-weight:600;gap:9px;padding:9px 11px;border-radius:8px;text-align:left;background:#122538;border:1px solid transparent;line-height:1.4}\n#chart button:before,#layers button[style]:before{content:\"\";width:8px;height:8px;background:var(--dot);border-radius:50%;box-shadow:0 0 6px var(--dot);flex-shrink:0}\n#chart button:hover{background:#244151}\n#chart .here{color:var(--a)}\n#chart .more,#chart small{grid-column:1/-1}\n#chart .more{justify-content:center;color:#a2f9e6}\n#chart .more:before{display:none}\n#details{padding:11px 0 3px;max-height:45%;overflow-y:auto;touch-action:pan-y;border-top:1px solid var(--line)}\n#details h3{font-size:21px;line-height:1.25;margin:3px 0 5px}\n#details>#entry,#details>#nextLayer{float:right;max-width:54%;white-space:normal;line-height:1.3;height:auto;min-height:34px;padding:5px 9px;margin:0 0 4px 6px;font-size:13px;background:#154653;color:#a3fff3}\n#details p{font-size:14px;line-height:1.55}\n#details .line{margin-top:10px;flex-wrap:wrap;gap:7px}\n#details .line button{font-size:14px;padding:0 10px;min-height:37px;height:auto}\n#details small{font-size:12px;overflow-wrap:anywhere}\n#copyright{font-size:12px;color:#9eb4c6}#copyright summary{cursor:pointer}#copyright a{color:#b7e4ff}\n#flowHead{display:flex;align-items:center;gap:8px}\n#enterBlood{font-size:14px;height:37px;color:var(--a);border-color:#619ca9}\n#flowPicker{min-width:0;flex:1;font:600 15px system-ui;color:var(--a);background:#12283d;padding:5px 11px;border:1px solid #619ca9;border-radius:9px;width:100%;height:37px;flex-shrink:0}\n#cyclePane{flex:1;width:100%;min-height:0;overflow:auto;touch-action:pan-y}\n#cyclePane .stage{display:block;text-align:left;white-space:normal;width:100%;padding:12px 14px;margin-bottom:9px;height:auto;background:#122538;border-left:3px solid var(--stage)}\n#cyclePane .stage.selected{background:#1a3a4d;border-color:var(--stage)}\n.stage strong{display:block;font-size:15px;color:var(--stage)}\n.stage span{font-size:14px;color:#d0e2eb;display:block;line-height:1.55;margin-top:4px}\n#cyclePane .line{margin-top:8px}\n@media(max-width:740px){#cyclePane .stage{padding:6px 10px;margin-bottom:5px}.stage span{font-size:13px}.stage strong{font-size:14px}#cyclePane button{font-size:14px}}\n#atlas{overscroll-behavior:contain}\n#atlas::backdrop{background:#020b14e5;backdrop-filter:blur(10px)}\n#tabs{align-items:center}\n#tabs:before{content:'人体世界  /  3D';color:#bbd7e6;font-weight:650;font-size:14px;letter-spacing:.12em;margin:0 23px 0 5px}\n#tabs button{padding:0 17px;font-weight:580}\n#tabs button.selected{background:none}\n#atlas .close{top:10px;height:39px;width:39px;border-radius:50%}\n#lab{display:flex;flex-direction:column;min-width:0;min-height:0;gap:9px}\n#bodyStage:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#b0d6ed09 1px,transparent 1px),linear-gradient(90deg,#b0d6ed09 1px,transparent 1px);background-size:46px 46px;background-position:center}\n#anatomy:active{cursor:grabbing}\n#bodyTools button{background:#0d2235df}\n#bodyTools button:hover{background:#204358}\n#viewLabel{max-width:53%;text-wrap:balance}\n#modelHint{max-width:calc(100% - 80px)}\n#modelStatus{z-index:2;line-height:1.65}\n#modelStatus:before{content:'';display:inline-block;border:3px solid #1e5b67;border-top-color:var(--a);border-radius:50%;width:12px;height:12px;margin-right:9px;vertical-align:middle;animation:spin 1s linear infinite}\n#modelStatus:has(button):before{display:none}\n@keyframes spin{to{transform:rotate(360deg)}}\n@media(prefers-reduced-motion:reduce){#modelStatus:before{animation:none}}\n#packLine,#cutTools{display:flex;align-items:center;gap:8px}\n#packLine button,#cutTools button,#atlas select{color:#cae0eb;border:1px solid #90b5ce55;background:#11293b;height:36px;padding:0 11px;border-radius:9px;font:550 14px system-ui;min-width:0}\n#atlas select{cursor:pointer;max-width:100%;letter-spacing:.02em;text-overflow:ellipsis}\n#cutTools select{min-width:82px}\n#cutTools button,#packLine button{flex:none}\n#atlas #pack{flex:1;color:#cbfff3}\n#cutAt{min-width:38px;flex:1;margin:0 4px;accent-color:var(--a);cursor:pointer;touch-action:none}\n#cutTools:not(:has(#cutAt:not([hidden]))) #undoHide{margin-left:auto}\n#query::placeholder{color:#95b0c4}\n#layers,#chart,#details,#cyclePane{scrollbar-width:thin;scrollbar-color:#4e7f98 transparent;overscroll-behavior:contain}\n#layers{max-height:175px;overflow:auto;touch-action:pan-y}\n#layers button{color:#c5d7e4;flex-shrink:0}\n#chart button[data-count]:after{content:attr(data-count);margin-left:auto;flex:none;color:#8aaabf;font-size:11px;font-weight:500}\n#chart button.muted{text-decoration:line-through;opacity:.7}\n#atlas[data-mode=find] #chart{grid-template-columns:1fr}\n#atlas[data-mode=find] #details{order:-1;padding:10px 0 14px;border:0;border-bottom:1px solid var(--line)}\n#atlas[data-mode=find] #details h3{color:#fff5d8}\n#details a{color:var(--a);font-size:13px;padding:6px}\n#copyright[open] div{max-height:24vh;overflow:auto;touch-action:pan-y;line-height:1.65;padding:10px 12px;background:#071423;user-select:text;-webkit-user-select:text}\n#copyright[open] p{margin:7px 0}\n#atlas.wide #atlasBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}\n#atlas.wide #controls,#atlas.wide #copyright{display:none}\n@media(max-height:780px),(max-width:1000px){\n #atlas[open],#controls,#lab{gap:7px}\n #atlasBody{gap:12px}\n #layers{gap:5px;max-height:100px}\n #layers button{height:28px;padding:0 7px}\n #chart{gap:4px}#chart button{font-size:13px;min-height:38px;padding:6px 8px;gap:6px}\n #details{padding:7px 0 0}#details h3{font-size:17px}#details p{font-size:13px}#details small{font-size:12px;line-height:1.4;display:block}\n #details .line{margin-top:6px;gap:5px}#details .line button{min-height:34px;font-size:13px;padding:0 9px}\n #atlas select,#packLine button,#cutTools button{font-size:13px;padding:0 8px;height:34px}\n}\n@media(max-width:810px),(max-height:545px){\n #tabs:before{display:none}\n #atlas{width:100vw;max-width:100vw;height:100vh;max-height:100vh;height:100dvh;max-height:100dvh;padding:calc(env(safe-area-inset-top) + 6px) max(10px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-radius:0;border:0}\n #atlas .close{top:calc(env(safe-area-inset-top) + 6px);right:max(10px,env(safe-area-inset-right));height:34px;width:34px}\n #atlas[open],#controls,#lab{gap:6px}\n #tabs button{font-size:14px;padding:0 12px;height:35px}\n #atlasBody{grid-template-columns:minmax(0,1.15fr) minmax(295px,1fr);gap:9px}\n #viewLabel{font-size:12px;left:10px;top:8px;max-width:64%}\n #modelHint{display:none}\n #bodyTools{bottom:8px;right:6px;gap:4px}#bodyTools button{height:33px;width:38px;font-size:12px}\n #layers{flex-wrap:nowrap;overflow-x:auto;flex:none;touch-action:pan-x;scrollbar-width:none}\n #chart button{min-height:36px;overflow-wrap:anywhere}\n #query{height:36px;font-size:16px}\n #copyright{font-size:11px}\n}\n@media(max-width:810px) and (orientation:portrait){\n #atlasBody{grid-template-columns:100%;grid-template-rows:49% minmax(0,1fr);gap:8px}\n #atlas.flow #atlasBody{grid-template-rows:37% minmax(0,1fr)}\n #atlas[data-mode=find] #atlasBody{grid-template-rows:48% minmax(0,1fr)}\n #details{max-height:53%}#atlas[data-mode=find] #details{max-height:58%;padding:3px 0 6px}\n #chart button[data-count]:after{font-size:10px}\n #layers button{height:32px;font-size:13px}\n #details .line button{min-height:34px}\n #atlas.wide #atlasBody{grid-template-rows:100%}\n}\n@media(max-width:375px){\n #tabs button{padding:0 8px}\n #cutTools,#packLine{gap:5px}\n #atlas #cutTools select{min-width:62px;max-width:73px;padding:0 4px}\n #cutTools button{padding:0 6px}\n #details .line button{padding:0 6px;font-size:12px}\n}\n@media(max-height:630px) and (orientation:portrait){\n #viewLabel{top:4px}\n #atlasBody{grid-template-rows:45% minmax(0,1fr)}\n #atlas[data-mode=find] #atlasBody{grid-template-rows:42% minmax(0,1fr)}\n #atlas[open],#controls,#lab{gap:4px}\n #query,#layers button,#packLine button,#atlas select,#cutTools button{height:30px}\n #details h3{font-size:15px;margin:0 0 3px}\n #details{padding-top:3px}#details small{font-size:11px}\n #bodyTools{gap:2px}#bodyTools button{height:29px}\n}\n@media(max-height:545px) and (orientation:landscape){\n #tabs button{height:31px}\n #atlasBody{grid-template-columns:minmax(0,1.1fr) minmax(266px,1fr)}\n #controls{overflow-y:auto;touch-action:pan-y}\n #chart{min-height:85px}\n #details{max-height:none;flex-shrink:0}\n #bodyTools button{height:29px;width:35px}#bodyTools{gap:3px}\n #atlas #cutTools select{min-width:58px;max-width:74px;padding:0 3px}\n #cutTools{gap:4px}\n #cutTools button{padding:0 6px}\n}\n#atlas #cutTools #organ{max-width:205px;flex:1;color:var(--a);border-color:#60c1bd70}\n#chart button.group{background:#103243;border:1px solid #27516a;color:#c4f8f1}\n#chart button.group:before{width:8px;height:8px;background:none;box-shadow:3px -3px 0 #337f89;border:1px solid #7cd3ce;border-radius:2px}\n#chart button.group:hover{background:#164151}\n@container (max-height:225px){\n #bodyTools{bottom:5px;right:5px;gap:3px;flex-flow:column wrap-reverse;max-height:calc(100% - 10px)}\n #bodyTools button{height:29px;width:36px}\n}\n#crossInfo{color:#c2e6f4;background:#061524d9;border-radius:7px;padding:5px 10px;position:absolute;font-size:12px;left:50%;transform:translateX(-50%);bottom:10px;pointer-events:none;white-space:nowrap}\n#atlas.flat #anatomy{opacity:0;cursor:move}\n#atlas.flat #backView,#atlas.flat #modelHint{display:none}\n#packLine button[aria-pressed=true],#cutTools button[aria-pressed=true]{color:var(--a);border-color:#56bbaa}\n@media(max-width:415px),(max-height:545px){\n #crossInfo{font-size:11px;padding:4px}\n #cutTools{gap:4px}\n #cutTools button{padding:0 6px}\n #cutTools input{min-width:35px;margin:0}\n}\n\n#valveBar{display:flex;align-items:center;gap:7px;color:#a4e4ee;font-size:13px;white-space:nowrap}\n#valveBar button{height:34px;padding:0 10px;font-size:13px}\n#valveBar input{flex:1;min-width:25px;accent-color:var(--a);touch-action:none}\n#valveBar #runValve{background:var(--a);color:#03212d}\n";document.head.append(style)
- $('#copyright').insertAdjacentHTML('beforeend',`<div>不同标本分开显示。模型经减面、坐标转换、着色、分层和中英文标注校订。网格数含分段及不同标本的同名结构。同一标本内可对照相对位置，图中有个体差异和缺失，切片由模型截面绘制，未闭合的轮廓只描边。部分血管、气道等只有外轮廓，截面颜色标识结构范围，不表示管壁厚度或组织密度。独立展区、流向和体内路线为放大示意，速度与比例经过调整。用于学习，不能用于诊断。
+ style.textContent="#atlas{width:min(1320px,97vw);height:min(1040px,96dvh);max-height:96dvh;padding:12px 19px 9px;background:linear-gradient(130deg,#0c2334,#071322 82%);overflow:hidden}\n#atlas[open]{display:flex;flex-direction:column;gap:11px}\n#tabs{display:flex;gap:3px;padding-right:45px}\n#tabs button{background:none;border:0;border-radius:0;height:38px;color:#afc0d3;letter-spacing:.06em}\n#tabs .selected{border-bottom:2px solid var(--a);color:var(--a);font-weight:750}\n#atlas .close{top:15px;right:16px}\n#atlasBody{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(340px,1fr);gap:18px;flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}\n#bodyStage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 40%,#244456,#0a1d2e 69%,#071628);border:1px solid #77dff221;border-radius:16px;overflow:hidden;container-type:size}\n#bodyStage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}\n#arrows{pointer-events:none}\n#modelStatus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 12px;border-radius:12px;background:#071322ef;text-align:center;color:var(--a);width:max-content;max-width:65%;font-size:14px}\n#modelStatus button{display:block;margin:8px auto 0;height:38px}\n#bodyTools{position:absolute;bottom:14px;right:12px;display:flex;flex-direction:column;gap:6px}\n#bodyTools button{font-size:13px;width:44px;height:36px;padding:0;border-radius:10px}\n#bodyTools #nearer,#bodyTools #farther{font-size:21px}\n#viewLabel,#modelHint{position:absolute;left:13px;pointer-events:none;font-size:13px;max-width:82%;text-shadow:0 1px 4px #061222}\n#viewLabel{top:12px;font-size:15px;font-weight:700;color:var(--a)}\n#modelHint{bottom:12px;color:#bccfe2;font-size:12px}\n#controls{min-width:0;min-height:0;display:flex;flex-direction:column;gap:9px}\n#layers{display:flex;flex-wrap:wrap;gap:6px}\n#layers:empty{display:none}\n#layers button{font-size:13px;height:30px;padding:0 9px;border-radius:8px;gap:6px}\n#atlas :is(.selected,[aria-pressed=true]){color:var(--a);border-color:var(--a);background-color:#123643a8}\n#query{font:inherit;font-size:15px;width:100%;height:40px;border:1px solid #749cbc50;background:#081829;padding:8px 13px;border-radius:11px;color:#effffa;user-select:text;-webkit-user-select:text;flex-shrink:0}\n#chart{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow-y:auto;touch-action:pan-y;flex:1;padding-right:4px;min-height:0;scrollbar-width:thin}\n#chart button{height:auto;min-height:43px;justify-content:flex-start;white-space:normal;font-size:14px;font-weight:600;gap:9px;padding:9px 11px;border-radius:8px;text-align:left;background:#122538;border:1px solid transparent;line-height:1.4}\n#chart button:before,#layers button[style]:before{content:\"\";width:8px;height:8px;background:var(--dot);border-radius:50%;box-shadow:0 0 6px var(--dot);flex-shrink:0}\n#chart button:hover{background:#244151}\n#chart .here{color:var(--a)}\n#chart .more,#chart small{grid-column:1/-1}\n#chart .more{justify-content:center;color:#a2f9e6}\n#chart .more:before{display:none}\n#details{padding:11px 0 3px;max-height:45%;overflow-y:auto;touch-action:pan-y;border-top:1px solid var(--line)}\n#details h3{font-size:21px;line-height:1.25;margin:3px 0 5px}\n#details>#entry,#details>#nextLayer{float:right;max-width:54%;white-space:normal;line-height:1.3;height:auto;min-height:34px;padding:5px 9px;margin:0 0 4px 6px;font-size:13px;background:#154653;color:#a3fff3}\n#details p{font-size:14px;line-height:1.55}\n#details .line{margin-top:10px;flex-wrap:wrap;gap:7px}\n#details .line button{font-size:14px;padding:0 10px;min-height:37px;height:auto}\n#details small{font-size:12px;overflow-wrap:anywhere}\n#copyright{font-size:12px;color:#9eb4c6}#copyright summary{cursor:pointer}#copyright a{color:#b7e4ff}\n#flowHead{display:flex;align-items:center;gap:8px}\n#enterBlood{font-size:14px;height:37px;color:var(--a);border-color:#619ca9}\n#flowPicker{min-width:0;flex:1;font:600 15px system-ui;color:var(--a);background:#12283d;padding:5px 11px;border:1px solid #619ca9;border-radius:9px;width:100%;height:37px;flex-shrink:0}\n#cyclePane{flex:1;width:100%;min-height:0;overflow:auto;touch-action:pan-y}\n#cyclePane .stage{display:block;text-align:left;white-space:normal;width:100%;padding:12px 14px;margin-bottom:9px;height:auto;background:#122538;border-left:3px solid var(--stage)}\n#cyclePane .stage.selected{background:#1a3a4d;border-color:var(--stage)}\n.stage strong{display:block;font-size:15px;color:var(--stage)}\n.stage span{font-size:14px;color:#d0e2eb;display:block;line-height:1.55;margin-top:4px}\n#cyclePane .line{margin-top:8px}\n@media(max-width:740px){#cyclePane .stage{padding:6px 10px;margin-bottom:5px}.stage span{font-size:13px}.stage strong{font-size:14px}#cyclePane button{font-size:14px}}\n#atlas{overscroll-behavior:contain}\n#atlas::backdrop{background:#020b14e5;backdrop-filter:blur(10px)}\n#tabs{align-items:center}\n#tabs:before{content:'人体世界  /  3D';color:#bbd7e6;font-weight:650;font-size:14px;letter-spacing:.12em;margin:0 23px 0 5px}\n#tabs button{padding:0 17px;font-weight:580}\n#tabs button.selected{background:none}\n#atlas .close{top:10px;height:39px;width:39px;border-radius:50%}\n#lab{display:flex;flex-direction:column;min-width:0;min-height:0;gap:9px}\n#bodyStage:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#b0d6ed09 1px,transparent 1px),linear-gradient(90deg,#b0d6ed09 1px,transparent 1px);background-size:46px 46px;background-position:center}\n#anatomy:active{cursor:grabbing}\n#bodyTools button{background:#0d2235df}\n#bodyTools button:hover{background:#204358}\n#viewLabel{max-width:53%;text-wrap:balance}\n#modelHint{max-width:calc(100% - 80px)}\n#modelStatus{z-index:2;line-height:1.65}\n#modelStatus:before{content:'';display:inline-block;border:3px solid #1e5b67;border-top-color:var(--a);border-radius:50%;width:12px;height:12px;margin-right:9px;vertical-align:middle;animation:spin 1s linear infinite}\n#modelStatus:has(button):before{display:none}\n@keyframes spin{to{transform:rotate(360deg)}}\n@media(prefers-reduced-motion:reduce){#modelStatus:before{animation:none}}\n#packLine,#cutTools{display:flex;align-items:center;gap:8px}\n#packLine button,#cutTools button,#atlas select{color:#cae0eb;border:1px solid #90b5ce55;background:#11293b;height:36px;padding:0 11px;border-radius:9px;font:550 14px system-ui;min-width:0}\n#atlas select{cursor:pointer;max-width:100%;letter-spacing:.02em;text-overflow:ellipsis}\n#cutTools select{min-width:82px}\n#cutTools button,#packLine button{flex:none}\n#atlas #pack{flex:1;color:#cbfff3}\n#cutAt{min-width:38px;flex:1;margin:0 4px;accent-color:var(--a);cursor:pointer;touch-action:none}\n#cutTools:not(:has(#cutAt:not([hidden]))) #undoHide{margin-left:auto}\n#query::placeholder{color:#95b0c4}\n#layers,#chart,#details,#cyclePane{scrollbar-width:thin;scrollbar-color:#4e7f98 transparent;overscroll-behavior:contain}\n#layers{max-height:175px;overflow:auto;touch-action:pan-y}\n#layers button{color:#c5d7e4;flex-shrink:0}\n#chart button[data-count]:after{content:attr(data-count);margin-left:auto;flex:none;color:#8aaabf;font-size:11px;font-weight:500}\n#chart button.muted{text-decoration:line-through;opacity:.7}\n#atlas[data-mode=find] #chart{grid-template-columns:1fr}\n#atlas[data-mode=find] #details{order:-1;padding:10px 0 14px;border:0;border-bottom:1px solid var(--line)}\n#atlas[data-mode=find] #details h3{color:#fff5d8}\n#details a{color:var(--a);font-size:13px;padding:6px}\n#copyright[open] div{max-height:24vh;overflow:auto;touch-action:pan-y;line-height:1.65;padding:10px 12px;background:#071423;user-select:text;-webkit-user-select:text}\n#copyright[open] p{margin:7px 0}\n#atlas.wide #atlasBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}\n#atlas.wide #controls,#atlas.wide #copyright{display:none}\n@media(max-height:780px),(max-width:1000px){\n #atlas[open],#controls,#lab{gap:7px}\n #atlasBody{gap:12px}\n #layers{gap:5px;max-height:100px}\n #layers button{height:28px;padding:0 7px}\n #chart{gap:4px}#chart button{font-size:13px;min-height:38px;padding:6px 8px;gap:6px}\n #details{padding:7px 0 0}#details h3{font-size:17px}#details p{font-size:13px}#details small{font-size:12px;line-height:1.4;display:block}\n #details .line{margin-top:6px;gap:5px}#details .line button{min-height:34px;font-size:13px;padding:0 9px}\n #atlas select,#packLine button,#cutTools button{font-size:13px;padding:0 8px;height:34px}\n}\n@media(max-width:810px),(max-height:545px){\n #tabs:before{display:none}\n #atlas{width:100vw;max-width:100vw;height:100vh;max-height:100vh;height:100dvh;max-height:100dvh;padding:calc(env(safe-area-inset-top) + 6px) max(10px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-radius:0;border:0}\n #atlas .close{top:calc(env(safe-area-inset-top) + 6px);right:max(10px,env(safe-area-inset-right));height:34px;width:34px}\n #atlas[open],#controls,#lab{gap:6px}\n #tabs button{font-size:14px;padding:0 12px;height:35px}\n #atlasBody{grid-template-columns:minmax(0,1.15fr) minmax(295px,1fr);gap:9px}\n #viewLabel{font-size:12px;left:10px;top:8px;max-width:64%}\n #modelHint{display:none}\n #bodyTools{bottom:8px;right:6px;gap:4px}#bodyTools button{height:33px;width:38px;font-size:12px}\n #layers{flex-wrap:nowrap;overflow-x:auto;flex:none;touch-action:pan-x;scrollbar-width:none}\n #chart button{min-height:36px;overflow-wrap:anywhere}\n #query{height:36px;font-size:16px}\n #copyright{font-size:11px}\n}\n@media(max-width:810px) and (orientation:portrait){\n #atlasBody{grid-template-columns:100%;grid-template-rows:49% minmax(0,1fr);gap:8px}\n #atlas.flow #atlasBody{grid-template-rows:37% minmax(0,1fr)}\n #atlas[data-mode=find] #atlasBody{grid-template-rows:48% minmax(0,1fr)}\n #details{max-height:53%}#atlas[data-mode=find] #details{max-height:58%;padding:3px 0 6px}\n #chart button[data-count]:after{font-size:10px}\n #layers button{height:32px;font-size:13px}\n #details .line button{min-height:34px}\n #atlas.wide #atlasBody{grid-template-rows:100%}\n}\n@media(max-width:375px){\n #tabs button{padding:0 8px}\n #cutTools,#packLine{gap:5px}\n #atlas #cutTools select{min-width:62px;max-width:73px;padding:0 4px}\n #cutTools button{padding:0 6px}\n #details .line button{padding:0 6px;font-size:12px}\n}\n@media(max-height:630px) and (orientation:portrait){\n #viewLabel{top:4px}\n #atlasBody{grid-template-rows:45% minmax(0,1fr)}\n #atlas[data-mode=find] #atlasBody{grid-template-rows:42% minmax(0,1fr)}\n #atlas[open],#controls,#lab{gap:4px}\n #query,#layers button,#packLine button,#atlas select,#cutTools button{height:30px}\n #details h3{font-size:15px;margin:0 0 3px}\n #details{padding-top:3px}#details small{font-size:11px}\n #bodyTools{gap:2px}#bodyTools button{height:29px}\n}\n@media(max-height:545px) and (orientation:landscape){\n #tabs button{height:31px}\n #atlasBody{grid-template-columns:minmax(0,1.1fr) minmax(266px,1fr)}\n #controls{overflow-y:auto;touch-action:pan-y}\n #chart{min-height:85px}\n #details{max-height:none;flex-shrink:0}\n #bodyTools button{height:29px;width:35px}#bodyTools{gap:3px}\n #atlas #cutTools select{min-width:58px;max-width:74px;padding:0 3px}\n #cutTools{gap:4px}\n #cutTools button{padding:0 6px}\n}\n#atlas #cutTools #organ{max-width:205px;flex:1;color:var(--a);border-color:#60c1bd70}\n#chart button.group{background:#103243;border:1px solid #27516a;color:#c4f8f1}\n#chart button.group:before{width:8px;height:8px;background:none;box-shadow:3px -3px 0 #337f89;border:1px solid #7cd3ce;border-radius:2px}\n#chart button.group:hover{background:#164151}\n@container (max-height:225px){\n #bodyTools{bottom:5px;right:5px;gap:3px;flex-flow:column wrap-reverse;max-height:calc(100% - 10px)}\n #bodyTools button{height:29px;width:36px}\n}\n#crossInfo{color:#c2e6f4;background:#061524d9;border-radius:7px;padding:5px 10px;position:absolute;font-size:12px;left:50%;transform:translateX(-50%);bottom:10px;pointer-events:none;white-space:nowrap}\n#atlas.flat #anatomy{opacity:0;cursor:move}\n#atlas.flat #backView,#atlas.flat #modelHint{display:none}\n#packLine button[aria-pressed=true],#cutTools button[aria-pressed=true]{color:var(--a);border-color:#56bbaa}\n@media(max-width:415px),(max-height:545px){\n #crossInfo{font-size:11px;padding:4px}\n #cutTools{gap:4px}\n #cutTools button{padding:0 6px}\n #cutTools input{min-width:35px;margin:0}\n}\n\n#scanBar,#valveBar{display:flex;align-items:center;gap:7px;color:#a4e4ee;font-size:13px;white-space:nowrap}\n#scanBar button,#valveBar button{height:34px;padding:0 10px;font-size:13px}\n#valveBar input{flex:1;min-width:25px;accent-color:var(--a);touch-action:none}\n#valveBar #runValve{background:var(--a);color:#03212d}\n\n#atlas #ctNow{background:var(--a);color:#03212d}\n#scanBar select{flex:1;max-width:180px}\n#scanBar button{flex:none}\n#atlas #scanBar :disabled{opacity:.48}\n#atlas.ct #bodyStage{background:#030c15}\n#atlas.ct #bodyStage:before{display:none}\n#atlas.ct #viewLabel{background:#061524c7;padding:3px 7px;border-radius:6px}\n@media(max-width:415px),(max-height:545px){\n #scanBar{gap:4px}\n #atlas #scanBar select,#scanBar button{font-size:13px;padding:0 6px;height:32px}\n}\n#tabs #shareView{margin-left:auto;color:var(--a);font-size:13px;padding:0 6px;letter-spacing:0}\n@media(max-width:350px){\n #tabs [data-tab]{padding:0 5px}\n #tabs #shareView{padding:0 4px}\n}\n\n";document.head.append(style)
+ $('#copyright').insertAdjacentHTML('beforeend',`<div>不同标本分开显示。模型经减面、坐标转换、着色、分层和中英文标注校订。网格数含分段及不同标本的同名结构。同一标本内可对照相对位置，图中有个体差异和缺失，模型切片由网格截面绘制，未闭合的轮廓只描边。部分血管、气道等只有外轮廓，截面颜色标识结构范围，不表示管壁厚度或组织密度。独立展区、流向和体内路线为放大示意，速度与比例经过调整。用于学习，不能用于诊断。
 <p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> 4.3，含旧版心房腔，© The Database Center for Life Science，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。</p>
 <p><a href="https://github.com/nqwrc/3d-anatomy/blob/master/public/models/License.txt" target="_blank" rel="noopener">Z-Anatomy</a> 的模型改编按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 分享。BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan · Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0 · “Brainder” and “White matter” from the University of Washington · Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0。未收录该库的肾实质、耳蜗及前庭。</p>
 <p><a href="https://doi.org/10.5281/zenodo.1473724" target="_blank" rel="noopener">OpenEar v2 · DELTA</a> · <a href="https://doi.org/10.1038/sdata.2018.297" target="_blank" rel="noopener">原论文</a>。Daniel Manuel Sieber, Peter Erfurt, Samuel John, Gabriel Ribeiro dos Santos, Daniel Schurzig, Mads Sølvsten Sørensen, Thomas Lenarz，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。选取 13 个网格统一旋转、平移，简化颞骨，量化、压缩并加中文标注。未与全身标本配准。</p>
@@ -4031,9 +4122,12 @@ function bodyAtlas(){
 <p><a href="https://openneuro.org/datasets/ds003900/versions/1.1.1" target="_blank" rel="noopener">TractoInferno · OpenNeuro ds003900 v1.1.1</a> · Poulin, Theaud, Jodoin &amp; Descoteaux，<a href="https://doi.org/10.1038/s41597-022-01833-1" target="_blank" rel="noopener">原论文</a>，CC0。来自同一例扩散磁共振成像的 30 组纤维追踪结果，经抽样、坐标转换和管状显示。线条代表推算的走向，粗细、数量与分组均不能用来测量轴突的直径、密度或确切连接。</p>
 <p><a href="https://doi.org/10.48539/HBM523.RDFD.869" target="_blank" rel="noopener">肾小球 · 3D Glomerulus FTU</a>，Heidi Schlehlein，HuBMAP Human Reference Atlas，2026。<a href="https://3d.nih.gov/entries/3DPX-023604?version=2" target="_blank" rel="noopener">NIH 3D</a>。CC BY 4.0。依据文献制作的放大教学模型，已简化血管网、转换坐标并着色。未展示完整肾小囊和滤过膜各层。未标实测尺寸或身体朝向。</p>
 <p><a href="https://doi.org/10.5281/zenodo.3877625" target="_blank" rel="noopener">单根牙显微 CT · tomo1b</a>，Pereira, Tonelli, Antunes, Miranda &amp; Silveira（2020）。<a href="https://odontoliq.com/models/tooth-scan-LICENSE.txt" target="_blank" rel="noopener">OdontoIQ 分层与平滑处理</a>。CC BY 4.0。按 40 微米采样重建，已重新量化并放大。根表牙骨质与牙本质合并，髓腔仅标空间，牙位和左右未定。</p>
+<p><a href="https://zenodo.org/records/10047292" target="_blank" rel="noopener">TotalSegmentator v2.0.1</a>，Jakob Wasserthal，巴塞尔大学医院，2023。<a href="https://doi.org/10.1148/ryai.230024" target="_blank" rel="noopener">原论文</a>。CC BY 4.0。选用两例公开匿名成人躯干 CT（s0863 与 s0546）。切片在 1.5 mm 网格上裁切、量化显示，叠加色来自分割标注，未标注区域仍显示灰阶。三维表面经过平滑和简化，轮廓与原标注可略有差异。两例姿势和扫描范围不同，不能逐层直接比较或用于临床测量。</p>
+<p><a href="https://doi.org/10.6084/m9.figshare.31239889.v5" target="_blank" rel="noopener">DentVoxel v5</a>，You Zhou, Yan Xu, Mihai-Adrian Tarce（2026），CC BY 4.0。<a href="https://doi.org/10.1038/s41597-026-08868-8" target="_blank" rel="noopener">Zhou, Y., Xu, Y., Khalil, B. et al. Scientific Data</a>。从一份匿名成人锥形束 CT 分割标注（0034）提取 38 个曲面，平滑、简化并着色。上颌局部截断，牙龈、牙周膜、牙髓和下颌管内神经血管未单列。独立单根牙剖面来自另一标本。</p>
+<p>有毛薄皮局部为放大教学模型。各层、管径与细胞间距为便于观察而调整，没有逐一描绘所有细胞。<a href="https://histologylab.ctl.columbia.edu/lab10/skin-slides/" target="_blank" rel="noopener">哥伦比亚大学组织学</a> · <a href="https://ubwp.buffalo.edu/histology/integument-histology-notes/" target="_blank" rel="noopener">布法罗大学皮肤组织学</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482237/" target="_blank" rel="noopener">皮肤附属器</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6969866/" target="_blank" rel="noopener">皮肤血流</a>。</p>
 <p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> · NLM Visible Human · Allen Brain。Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for <a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">Female</a> / <a href="https://doi.org/10.48539/HBM833.WZWN.425" target="_blank" rel="noopener">Male</a>, v1.10. CC BY 4.0。两套器官模型共用 Allen 脑图谱，侧别按身体坐标校正，胎盘和淋巴结剖面独立展示。</p>
 <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></div>`)
- const files={"catalog":"catalog.bin?v=be7ab14fc5bc","bp":"bp.bin?v=8d446e60b41e","z":"z.bin?v=de9d548e0eb9","female10":"female10.bin?v=6a57c95e0e45","male10":"male10.bin?v=0aac2224a944","ear":"ear.bin?v=73f1772c070d","femaleBone":"femaleBone.bin?v=ed849d406dc9","maleBone":"maleBone.bin?v=e090769ab18b","femaleLeg":"femaleLeg.bin?v=fdaecf477054","maleLeg":"maleLeg.bin?v=35fad052400f","tract":"tract.bin?v=9ffcdf31d818","glomerulus":"glomerulus.bin?v=93a032e1dfdc","tooth":"tooth.bin?v=36ea32c107cc","valve":"valve.bin?v=dc416232ef44","valveMotion":"valveMotion.bin?v=87aa46a5230b"}
+ const files={"catalog":"catalog.bin?v=b175f63fb6ae","bp":"bp.bin?v=8d446e60b41e","z":"z.bin?v=de9d548e0eb9","female10":"female10.bin?v=6a57c95e0e45","male10":"male10.bin?v=0aac2224a944","ear":"ear.bin?v=73f1772c070d","femaleBone":"femaleBone.bin?v=ed849d406dc9","maleBone":"maleBone.bin?v=e090769ab18b","femaleLeg":"femaleLeg.bin?v=fdaecf477054","maleLeg":"maleLeg.bin?v=35fad052400f","femaleScan":"femaleScan.bin?v=aa7607641b48","maleScan":"maleScan.bin?v=396f9bc811f2","femaleScanCT":"femaleScanCT.bin?v=19822119afcb","maleScanCT":"maleScanCT.bin?v=08823fc0aa78","skin":"skin.bin?v=26d63ac0b834","dentition":"dentition.bin?v=2161aeed4ac5","tract":"tract.bin?v=9ffcdf31d818","glomerulus":"glomerulus.bin?v=93a032e1dfdc","tooth":"tooth.bin?v=36ea32c107cc","valve":"valve.bin?v=dc416232ef44","valveMotion":"valveMotion.bin?v=87aa46a5230b"}
  const model=new T.Scene(),cam=new T.OrthographicCamera(-500,500,900,-900,1,7000)
  const key=new T.DirectionalLight(0xfff1df,2.06),rim=new T.DirectionalLight(0x89daff,2.2)
  key.position.set(-4,7,6);rim.position.set(4,2,-5)
@@ -4041,16 +4135,19 @@ function bodyAtlas(){
  model.add(cam,new T.HemisphereLight(0xe7f6ff,0x99b3cc,1.27))
  const target=v(),ray=new T.Raycaster()
  const colors={心脏:0xe55254,呼吸:0xf99587,消化:0xf29963,泌尿:0xb96149,生殖:0xf8a690,内分泌:0xf69734,淋巴:0x57d39c,
-  脑部:0xe5a2a5,神经:0xf7c358,感官:0x9bd3e2,动脉:0xf43748,静脉:0x3886d8,骨骼:0xffebcc,关节:0x9edfdc,软骨:0x65ded8,韧带:0xffca68,滑囊:0x7ebce4,肌腱:0xffd5b9,肌肉:0xc95843,筋膜:0x9abecc,体表:0x82d8ee,胎盘标本:0xdd777e,淋巴结标本:0x78d99a,内耳:0x51dfcf,听小骨:0xffd78d,鼓膜:0xf69b8d,外耳:0x90aacc,瓣叶:0xe78682,腱索:0xffe4b8,联络纤维:0x59d7cd,连合纤维:0xf0bc71,投射纤维:0xac99ff,小脑通路:0xfa7890,小动脉:0xfa6a4b,毛细血管:0xf49d89,足细胞:0x9fd391,硬组织:0xffedc5,髓腔:0xd45851}
+  脑部:0xe5a2a5,神经:0xf7c358,感官:0x9bd3e2,动脉:0xf43748,静脉:0x3886d8,骨骼:0xffebcc,关节:0x9edfdc,软骨:0x65ded8,韧带:0xffca68,滑囊:0x7ebce4,肌腱:0xffd5b9,肌肉:0xc95843,筋膜:0x9abecc,体表:0x82d8ee,胎盘标本:0xdd777e,淋巴结标本:0x78d99a,内耳:0x51dfcf,听小骨:0xffd78d,鼓膜:0xf69b8d,外耳:0x90aacc,瓣叶:0xe78682,腱索:0xffe4b8,联络纤维:0x59d7cd,连合纤维:0xf0bc71,投射纤维:0xac99ff,小脑通路:0xfa7890,小动脉:0xfa6a4b,毛细血管:0xf49d89,足细胞:0x9fd391,硬组织:0xffedc5,髓腔:0xd45851,表皮:0xee9293,真皮:0xe38478,皮下组织:0xffc951,毛囊与毛发:0xcf816c,皮脂腺:0xedac4f,立毛肌:0xcf474e,小汗腺:0x39bdba,感觉神经:0xffdb43,上颌牙:0xfff6df,下颌牙:0xffe9c5,颌骨:0xedc29d,下颌管:0xfab353,上颌窦:0x74ccdf}
  const palettes=[1,.25,.105,.048,1].map((opacity,i)=>new T.MeshPhongMaterial({
   color:i===4?0xffbd42:0xffffff,emissive:i===4?0x662701:0,vertexColors:i!==4,shininess:19,specular:0x253344,
   side:opacity===1?T.DoubleSide:T.FrontSide,transparent:opacity!==1,opacity,depthWrite:opacity===1
  }))
- const packs={bp:'男性全身 · BodyParts3D',z:'男性全身 · Z-Anatomy',female10:'女性器官 · HRA',male10:'男性器官 · HRA',femaleBone:'女性骨骼 · CT',maleBone:'男性骨骼 · CT',femaleLeg:'女性下肢 · 肌骨',maleLeg:'男性下肢 · 肌骨',ear:'中耳与内耳 · OpenEar',valve:'三尖瓣闭合 · 模拟',tract:'脑白质纤维束 · 扩散成像',glomerulus:'肾小球 · 放大模型',tooth:'单根牙 · 显微 CT'}
+ const packs={bp:'男性全身 · BodyParts3D',z:'男性全身 · Z-Anatomy',female10:'女性器官 · HRA',male10:'男性器官 · HRA',femaleScan:'女性躯干 · CT',maleScan:'男性躯干 · CT',femaleBone:'女性骨骼 · CT',maleBone:'男性骨骼 · CT',femaleLeg:'女性下肢 · 肌骨',maleLeg:'男性下肢 · 肌骨',ear:'中耳与内耳 · OpenEar',valve:'三尖瓣闭合 · 模拟',tract:'脑白质纤维束 · 扩散成像',glomerulus:'肾小球 · 放大模型',dentition:'恒牙列与颌骨 · 锥形束 CT',tooth:'单根牙 · 显微 CT',skin:'有毛薄皮 · 放大剖面'}
  const chart=$('#chart'),details=$('#details'),query=$('#query'),layersEl=$('#layers'),pack=$('#pack'),status=$('#modelStatus')
  const cut=$('#cut'),cutAt=$('#cutAt'),flip=$('#flip'),area=$('#regionView'),plane=new T.Plane()
  const slice=$('#slice'),crossInfo=$('#crossInfo')
  let flat=false,paths=null,matrix,cutBox=null
+ const scanBar=$('#scanBar'),scanMode=$('#scanMode'),scanWindow=$('#scanWindow'),ctNow=$('#ctNow')
+ const scan=()=>book?.scans[pack.value]
+ let volume,film,lastScan=''
  const organ=$('#organ'),mix=$('#mix'),undo=$('#undoHide'),view=$('#viewLabel'),hint=$('#modelHint')
  const subset=new Set(),byId=new Map(),groups={},all=[],on=new Set(),hidden=new Set()
  for(const [k,title]of Object.entries(packs))pack.add(new Option(title,k))
@@ -4060,8 +4157,8 @@ function bodyAtlas(){
  let w=1,h=1,dirty=true,raf=0,progress=0,flowTime=0,playing=true,clock=0
  let book,mesh,probe,loaded='',loading='',request,desiredId,visible=[],pin,reverse=false
  const current=()=>groups[pack.value]||[]
- const localAxes=()=>['ear','valve','glomerulus','tooth'].includes(pack.value)
- const localPack=()=>localAxes()||pack.value==='tract'||pack.value.endsWith('Leg')
+ const localAxes=()=>['ear','valve','glomerulus','tooth','skin'].includes(pack.value)
+ const localPack=()=>localAxes()||!!scan()||pack.value==='dentition'||pack.value==='tract'||pack.value.endsWith('Leg')
  const standalone=p=>p.type.endsWith('标本')
  const center=p=>p.box.getCenter(v())
  const get=id=>byId.get(id)||byId.get(book?.aliases[id])
@@ -4128,6 +4225,11 @@ function bodyAtlas(){
    if(/网膜|系膜/.test(c))return 0xe9ca84
    if(/肠/.test(c))return /空肠|回肠|十二指肠/.test(c)?0xe99172:0xedaa88
    return 0xe97767
+  }
+  if(p.pack.endsWith('Scan')&&p.type==='呼吸'){
+   if(c.endsWith('肺上叶'))return 0xf6a88b
+   if(c.endsWith('肺中叶'))return 0xf3ba53
+   if(c.endsWith('肺下叶'))return 0xd4758c
   }
   if(p.type==='呼吸'&& !/肺.*叶.*段$|肺.*叶$|肺.*叶.*段（.*）$/.test(c))return 0x74cac9
   if(p.type==='生殖'&&/韧带|系膜/.test(c))return 0xdcb7a1
@@ -4241,7 +4343,7 @@ function bodyAtlas(){
   }else blob=await new Promise((resolve,reject)=>{
    const req=request=new XMLHttpRequest()
    req.open('GET',files[name]);req.responseType='blob';req.timeout=120000
-   req.onprogress=e=>{status.textContent='载入'+(name==='catalog'?'目录':name==='valveMotion'?'三尖瓣模拟':packs[name])+' · '+(e.lengthComputable?Math.floor(100*e.loaded/e.total)+'%':(e.loaded/1e6).toFixed(1)+' MB')}
+   req.onprogress=e=>{status.textContent='载入'+(name==='catalog'?'目录':name==='valveMotion'?'三尖瓣模拟':name.endsWith('ScanCT')?'CT 切片':packs[name])+' · '+(e.lengthComputable?Math.floor(100*e.loaded/e.total)+'%':(e.loaded/1e6).toFixed(1)+' MB')}
    req.onload=()=>req.status===200?resolve(req.response):reject()
    req.onerror=req.ontimeout=req.onabort=reject
    req.send()
@@ -4250,8 +4352,9 @@ function bodyAtlas(){
   return new Response(stream).arrayBuffer()
  }
  async function ensureModel(){
-  const name=book?pack.value:'catalog'
-  if(loading===name)return
+  const needCT=scanMode.value&&loaded===pack.value&&!volume
+  const name=book?pack.value+(needCT?'CT':''):'catalog'
+  if(loading===name){if(needCT)updateLayers();return}
   request?.abort()
   if(mesh)mesh.visible=loaded===pack.value
   dirty=true
@@ -4263,7 +4366,7 @@ function bodyAtlas(){
    status.textContent='此浏览器不支持模型解压，仍可进入展区或查看流向。'
    return
   }
-  status.textContent=name==='catalog'?'正在读取解剖目录…':'正在载入'+packs[name]+'…'
+  status.textContent=name==='catalog'?'正在读取解剖目录…':needCT?'正在载入 CT 切片…':'正在载入'+packs[name]+'…'
   loading=name
   const pending=data(name)
   ensureModel.pending=pending
@@ -4277,13 +4380,19 @@ function bodyAtlas(){
     readCatalog(bytes)
     open(mode,desiredId);return
    }
+   if(needCT){
+    const [x,y,z]=scan().shape
+    if(bytes.byteLength!==2*x*y*z)throw Error('CT 长度异常')
+    volume=new Uint8Array(bytes);status.hidden=true;setCut();return
+   }
    loadGeometry(name,bytes,motion)
    if(motion)moveValve(+phaseAt.value)
-   updateLayers();status.hidden=true
+   status.hidden=true;updateLayers()
+   if(cut.value)frameCut()
   }catch(e){
    if(ensureModel.pending!==pending||loading!==name&&loading)return
    loading=''
-   status.textContent='解剖'+(name==='catalog'?'目录':'模型')+'载入失败'
+   status.textContent=(needCT?'CT 切片':name==='catalog'?'解剖目录':'解剖模型')+'载入失败'
    button('重试',ensureModel,status)
   }
  }
@@ -4298,10 +4407,13 @@ function bodyAtlas(){
   depthButton.setAttribute('aria-pressed',enabled)
   depthButton.textContent=enabled?'退出深层':'看深层'
  }
+ function opposite(p){
+  return p&&get(p.id[0]+(pack.value.startsWith('female')?'M':'F')+p.id.slice(2))
+ }
  const compare=button('',()=>{
   const female=pack.value.startsWith('female')
-  const other=(female?'male':'female')+(pack.value.endsWith('Leg')?'Leg':'Bone')
-  const match=active&&get(active.id[0]+(female?'M':'F')+active.id.slice(2))
+  const other=(female?'male':'female')+pack.value.replace(/^(?:fe)?male/,'')
+  const match=opposite(active)
   const group=organ.value,region=area.value,solo=isolated,angles=[yaw,pitch],layers=[...on]
   setPack(other);query.value=''
   for(const t of layers)on.add(t)
@@ -4319,14 +4431,15 @@ function bodyAtlas(){
  compare.id='compare'
  function setPack(name){
   setDepth()
+  if(loaded!==name)volume=null
   pack.value=name;phaseStart=0
   valveBar.hidden=name!=='valve'||mode!=='parts'
   if(name==='valve')setPhase(0)
   const local=localAxes()
   cut.options[1].text=local?'纵切一':'冠状面';cut.options[2].text=local?'纵切二':'矢状面'
   const bone=name.endsWith('Bone'),leg=name.endsWith('Leg')
-  compare.hidden=!bone&&!leg;mix.hidden=bone;layersEl.hidden=bone||mode!=='parts'
-  compare.textContent='对照'+(name.startsWith('female')?'男':'女')+(leg?'性':'骨')
+  compare.hidden=!bone&&!leg&&!name.endsWith('Scan');mix.hidden=bone;layersEl.hidden=bone||mode!=='parts'
+  compare.textContent='对照'+(name.startsWith('female')?'男':'女')+(bone?'骨':'性')
   mix.textContent=mixed?'叠加中 ✓':leg?'叠加':'叠加图层'
   for(const i of [5,6])area.options[i].hidden=area.options[i].disabled=name.endsWith('10')
   subset.clear()
@@ -4336,12 +4449,14 @@ function bodyAtlas(){
   area.value='0';cut.value='';reverse=false;setCut();reset()
  }
  function overview(p){
+  if(p.pack==='dentition'&&p.type==='颌骨')return cut.value?0:1
+  if(p.pack==='skin')return cut.value?0:book.skinLayers[p.id]
   if(p.pack==='tooth'&&p.type==='硬组织')return cut.value?0:1
   if(p.pack.endsWith('Bone')||p.pack.endsWith('Leg'))return 0
   if(standalone(p)||p.pack==='ear'&&p.id>='E0010')return -1
   if(p.cn==='皮肤')return 3
   if(p.type==='体表'&&p.cn!=='皮肤')return 2
-  if(['骨骼','关节','滑囊','韧带'].includes(p.type))return 1
+  if(['骨骼','软骨','关节','滑囊','韧带'].includes(p.type))return 1
   if(p.type==='肌肉'||p.type==='肌腱'||p.type==='筋膜'||/^(?:大|小)?网膜|腹膜|胸膜|硬脑膜/.test(p.cn))return 3
   if(p.type==='呼吸'&&p.cn.includes('肺')&&!p.cn.includes('气管'))return 1
   return 0
@@ -4359,7 +4474,9 @@ function bodyAtlas(){
   if(active&&overview(p)!==-1)return on.size||subset.size||p.type===active.type?2:3
   if(subset.size){
    if(p.pack==='ear'&&p.id>='E0010')return p.id==='E0013'?1:2
-   if(organ.value==='肺与支气管'&&!p.cn.includes('气管'))return 1
+   if(organ.value==='下颌骨与下颌管'&&p.type==='颌骨')return 1
+   if(p.pack==='skin'&&/毛囊|毛球|开口|末梢|血管袢/.test(organ.value))return overview(p)
+   if(['肺与支气管','气道与肺叶'].includes(organ.value)&&!p.cn.includes('气管'))return 1
    if(organ.value==='子宫及附件'&&/韧带|系膜/.test(p.cn))return 1
    if(p.type==='骨骼'&&(organ.value==='胸廓与膈肌'||p.pack.endsWith('Leg')&&organ.value.endsWith('关节')))return 1
    if(organ.value==='肝胆与门静脉'&&/肝第|肝脏|肝尾状叶$/.test(p.cn))return 1
@@ -4421,7 +4538,7 @@ function bodyAtlas(){
   return [...subset]
  }
  function frameRegion(){
-  if(pack.value==='tooth'||pack.value==='tract'||pack.value.endsWith('Leg'))return fit(current(),1.1)
+  if(scan()||pack.value==='tooth'||pack.value==='tract'||pack.value.endsWith('Leg'))return fit(current(),1.1)
   const i=Number(area.value)
   const [x,y,z,size]=[[0,0,0,pack.value==='male10'||pack.value.endsWith('Bone')?1980:1825],[0,735,0,422],[0,451,0,415],[0,248,0,380],[0,45,0,390],
    [-245,235,0,790],[245,235,0,790],[-91,-431,0,1010],[91,-431,0,1010]][i]
@@ -4431,8 +4548,16 @@ function bodyAtlas(){
  }
  function reset(){
   yaw=pitch=0
-  if(cut.value&&cutBox){frameCut();return}
-  if(mode==='parts'&&pack.value==='valve'){
+  if(cut.value&&cutBox){if(scan()&&!active&&!on.size&&!subset.size)cutBox=range(current());frameCut();return}
+  if(mode==='parts'&&pack.value==='dentition'){
+   const name=organ.value||[...on][0]||''
+   pitch=/^(?:上颌(?:恒牙列|牙|后牙)|[左右]上颌牙)/.test(name)?-1.22:/^(?:下颌(?:恒牙列|牙)|[左右]下颌牙)/.test(name)?1.22:.07
+   yaw=Math.abs(pitch)>1||name==='上下颌恒牙列'?0:name.includes('下颌管')?1.13:.5
+   fit(isolated&&active?[active]:subset.size?[...subset]:current().filter(p=>!on.size||on.has(p.type)),Math.abs(pitch)>1?1.25:1.1)
+  }else if(mode==='parts'&&pack.value==='skin'){
+   yaw=organ.value.includes('毛')?.35:-.23;pitch=.14
+   fit(isolated&&active?[active]:subset.size?[...subset]:current().filter(p=>!on.size||on.has(p.type)),1.1)
+  }else if(mode==='parts'&&pack.value==='valve'){
    pitch=1.35;yaw=-2.4
    fit(isolated&&active?[active]:subset.size?[...subset]:current(),1.16)
   }else if(mode!=='find'&&pack.value==='glomerulus'){
@@ -4464,18 +4589,26 @@ function bodyAtlas(){
   orientCut()
   if(!cutBox)return
   if(!active&&!subset.size&&!on.size&&+area.value&&!localPack())frameRegion()
-  else fit([{box:cutBox}],flat&&pack.value==='tooth'?1.35:1.17)
+  else fit([{box:cutBox}],scanMode.value?1.28:flat&&pack.value==='tooth'?1.35:1.17)
  }
  function setCut(){
-  const axis=cut.value
-  paths=matrix=null
+  const axis=cut.value,meta=scan(),a='xyz'.indexOf(axis)
+  paths=matrix=film=null
+  scanBar.hidden=!axis||!meta
+  ctNow.hidden=!!axis||!meta
+  if(!axis||!flat||!meta)scanMode.value=''
+  if(!scanMode.value&&loading.endsWith('ScanCT')){
+   loading='';ensureModel.pending=null;request?.abort();status.hidden=true
+  }
+  scanWindow.disabled=!scanMode.value
+  atlas.classList.toggle('ct',!!scanMode.value)
   slice.hidden=cutAt.hidden=flip.hidden=!axis
   $('#valveSide').disabled=!!axis
   area.hidden=!!axis||localPack()
   organ.hidden=!!axis
   render.clippingPlanes=axis?[plane]:[]
   if(!axis){
-   flat=false;cutBox=null
+   flat=false;cutBox=null;cutAt.max=1000;lastScan=''
   }else{
    if(!cutBox&&loaded===pack.value&&visible.length){
     cutBox=active?active.box.clone():range(subset.size?groupFrame():visible)
@@ -4486,21 +4619,46 @@ function bodyAtlas(){
     }
    }
    if(cutBox){
-    const pos=T.MathUtils.lerp(cutBox.min[axis],cutBox.max[axis],cutAt.value/1000)
+    const pos=meta?meta.origin[a]+meta.spacing*cutAt.value:T.MathUtils.lerp(cutBox.min[axis],cutBox.max[axis],cutAt.value/1000)
+    $('#scanPrev').disabled=+cutAt.value<=0
+    $('#scanNext').disabled=+cutAt.value>=+cutAt.max
     const sign=reverse?1:-1
     plane.normal.set(0,0,0)[axis]=sign;plane.constant=-pos*sign
-    cutAt.setAttribute('aria-valuetext',Math.round(cutAt.value/10)+'%')
+    cutAt.setAttribute('aria-valuetext',meta?'第 '+(+cutAt.value+1)+' 层':Math.round(cutAt.value/10)+'%')
    }
   }
   atlas.classList.toggle('flat',flat)
   slice.setAttribute('aria-pressed',flat);slice.textContent=flat?'看立体':'看切片'
   crossInfo.hidden=!flat
   dirty=true
+  if(scanMode.value&&loaded===pack.value&&!volume&&!loading)ensureModel()
+ }
+ function centerCut(box){
+  const a='xyz'.indexOf(cut.value),meta=scan()
+  cutAt.max=meta&&a>=0?meta.shape[a]-1:1000
+  cutAt.value=meta&&a>=0&&box?Math.round((box.getCenter(v()).getComponent(a)-meta.origin[a])/meta.spacing):Math.round(cutAt.max/2)
+ }
+ ctNow.onclick=()=>{
+  scanMode.value='blend'
+  scanWindow.value=on.has('骨骼')||active?.type==='骨骼'?'bone':on.has('呼吸')||active?.type==='呼吸'||organ.value.includes('肺')?'lung':'soft'
+  flat=true;query.value='';cut.value='y';cut.onchange()
+ }
+ scanMode.onchange=()=>{
+  if(scanMode.value&&!flat){lastScan=scanMode.value;slice.click();return}
+  setCut()
+  if(!active)partIntro()
+ }
+ scanWindow.onchange=setCut
+ for(const [id,delta] of [['#scanPrev',-1],['#scanNext',1]])$(id).onclick=()=>{
+  cutAt.value=+cutAt.value+delta;setCut()
  }
  cut.onchange=()=>{
   if(depth)active=null
   setDepth()
-  reverse=cut.value==='y';cutAt.value=500;cutBox=null
+  reverse=cut.value==='y';cutBox=null
+  const focus=active?.box||(subset.size?range([...subset]):null)
+  centerCut(focus)
+  if(scan()&&cut.value)cutBox=focus?.clone()||range(current().filter(p=>!on.size||on.has(p.type)))
   updateLayers();setCut()
   if(!active&&book)partIntro()
   if(cut.value)frameCut()
@@ -4511,6 +4669,7 @@ function bodyAtlas(){
  cutAt.oninput=setCut
  flip.onclick=()=>{reverse=!reverse;orientCut();setCut()}
  slice.onclick=()=>{
+  if(scan()){if(flat)lastScan=scanMode.value;else scanMode.value=lastScan}
   flat=!flat;query.value='';setCut();frameCut()
   if(!active)partIntro()
   if(!flat)list()
@@ -4520,19 +4679,29 @@ function bodyAtlas(){
   if(!mesh||loaded!==pack.value||!cutBox){crossInfo.textContent='';return}
   // With an orthographic camera the exposed plane is in front of every retained triangle.
   if(!flat&&cam.getWorldDirection(v()).dot(plane.normal)<.02)return
+  const a='xyz'.indexOf(cut.value)
+  const from=localAxes()?'局部切片':({x:reverse?'从右向左':'从左向右',y:reverse?'从足向头':'从头向足',z:reverse?'从后向前':'从前向后'})[cut.value]
+  if(scanMode.value&&!volume){crossInfo.textContent='';return}
   if(!paths){
-   paths=sectionPaths(mesh,visible,cut.value,plane)
+   const contours=()=>scanMode.value
+    ?(film=scanSection(scan(),volume,a,+cutAt.value,visible,active,tint,scanMode.value==='blend',scanWindow.value)).paths
+    :sectionPaths(mesh,visible,cut.value,plane)
+   paths=contours()
    if(flat&&active&&!isolated&&!paths.some(path=>path.p===active)){
     active=null;partIntro()
-    updateLayers();paths=sectionPaths(mesh,visible,cut.value,plane)
+    updateLayers();paths=contours()
    }
    if(flat&&!query.value)list()
   }
-  const a='xyz'.indexOf(cut.value)
   const origin=plane.coplanarPoint(v())
   const o=project(origin),du=project(origin.clone().setComponent((a+1)%3,1)),dv=project(origin.clone().setComponent((a+2)%3,1))
   matrix=[du[0]-o[0],du[1]-o[1],dv[0]-o[0],dv[1]-o[1],o[0],o[1]]
   ctx.save();ctx.transform(...matrix);ctx.lineCap='round';ctx.lineJoin='round'
+  if(film){
+   film.draw(ctx);ctx.restore()
+   crossInfo.textContent=from+' · '+(+cutAt.value+1)+' / '+scan().shape[a]+' 层 · '+paths.length+' 项'
+   return
+  }
   ctx.lineWidth=span/h
   for(const {p,shape,stroke} of paths){
    const color=p.cn==='皮肤'?'#244257':'#'+tint(p).toString(16).padStart(6,'0')
@@ -4549,11 +4718,11 @@ function bodyAtlas(){
   }
   ctx.restore()
   if(!flat)return
-  const from=localAxes()?'局部切片':({x:reverse?'从右向左':'从左向右',y:reverse?'从足向头':'从头向足',z:reverse?'从后向前':'从前向后'})[cut.value]
   crossInfo.textContent=paths.length?from+' · '+paths.length+' 个截面':'此处无截面，拖动滑杆'
  }
  function pickSection(x,y){
   if(!paths||!matrix)return
+  if(film)return film.pick(new DOMMatrix(matrix).inverse().transformPoint({x,y}))
   ctx.save();ctx.transform(...matrix)
   ctx.lineWidth=3*span/h
   try{
@@ -4598,7 +4767,7 @@ function bodyAtlas(){
   骨头:'骨',脊椎:'脊柱',小臂:'前臂骨',手肘:'肘关节',手腕:'腕骨',手掌:'掌骨',大腿骨:'股骨',胯骨:'髋骨',膝盖:'髌骨',膝盖骨:'髌骨',脚后跟:'跟骨',脚踝:'踝关节',
   手指:'指骨',脚趾:'趾骨',大拇指:'拇指',小拇指:'小指',无名指:'环指',食指:'示指',大脚趾:'拇趾',小脚趾:'第5趾',脚底:'足底',小腿肚:'腓肠肌',腹肌:'腹直肌',胸肌:'胸大肌'
  }
- const packTag={bp:'全身',z:'Z 图谱',female10:'女器官',male10:'男器官',ear:'耳标本',valve:'瓣膜模拟',tract:'脑纤维束',glomerulus:'肾小球',femaleBone:'女骨 CT',maleBone:'男骨 CT',femaleLeg:'女下肢',maleLeg:'男下肢'}
+ const packTag={bp:'全身',z:'Z 图谱',female10:'女器官',male10:'男器官',ear:'耳标本',valve:'瓣膜模拟',tract:'脑纤维束',glomerulus:'肾小球',femaleBone:'女骨 CT',maleBone:'男骨 CT',femaleLeg:'女下肢',maleLeg:'男下肢',maleScan:'男躯干 CT',femaleScan:'女躯干 CT',tooth:'单根牙',skin:'皮肤',dentition:'恒牙列'}
  function partIntro(){
   if(depth){
    view.textContent='看深层 · 点选模型'
@@ -4608,10 +4777,12 @@ function bodyAtlas(){
   const text=organ.value||(on.size?[...on].join(' · '):packs[pack.value])
   view.textContent=text
   const n=subset.size||current().filter(p=>!on.size||on.has(p.type)).length
-  const note=flat?'拖动滑杆逐层查看，点选切片可查看名称。轮廓来自模型，开放边界只描线。':pack.value.endsWith('Leg')?'同一标本中的骨、肌肉、韧带与软骨。可选关节近看，或隐藏表层肌肉。':pack.value.endsWith('Bone')?'保留 CT 扫描姿势。部分肘区有截断，未包含肋软骨。可对照另一标本的同名骨。':subset.size?'拖动模型观察相邻结构，选择剖面可以从内部查看。':on.size?'点选模型或列表中的名称。可隐藏遮挡的部件，也能叠加其他系统。':({
+  const note=scanMode.value?'拖动滑杆或逐层查看，点选标注区域看名称。金色轮廓标出选中结构。':flat?'拖动滑杆逐层查看，点选切片可查看名称。轮廓来自模型，开放边界只描线。':scan()?'同一标本的 CT 和三维分割。点「CT 切片」逐层查看，部分结构超出扫描范围。':pack.value.endsWith('Leg')?'同一标本中的骨、肌肉、韧带与软骨。可选关节近看，或隐藏表层肌肉。':pack.value.endsWith('Bone')?'保留 CT 扫描姿势。部分肘区有截断，未包含肋软骨。可对照另一标本的同名骨。':subset.size?'拖动模型观察相邻结构，选择剖面可以从内部查看。':on.size?'点选模型或列表中的名称。可隐藏遮挡的部件，也能叠加其他系统。':({
    bp:'骨骼和肌肉已淡化。选择图层看细节，或直接在模型上点选。',
    z:'适合观察关节、韧带、颈部血管和淋巴结。此组未收录肾实质、耳蜗及前庭。',
    female10:'可查看子宫、卵巢、乳腺和肾内结构。胎盘、淋巴结剖面为独立标本。',
+   dentition:'同一成人标本的 32 颗恒牙。选上、下颌牙列看咬合面，或搜牙位编号。此例下颌智齿倾斜，上颌骨局部截断。',
+   skin:'有毛薄皮的局部示意。真皮已淡化，可看毛囊、汗腺、神经与血管。选组合看开口或分层。',
    tooth:'外层已淡化，红色为髓腔与根管。选「纵剖牙齿」看内部。牙根表面的牙骨质未单独分割。',
    glomerulus:'放大教学模型。不同颜色的足细胞包绕毛细血管，切换图层可看血管网与两条小动脉。未展示肾小囊壁层。',
    tract:'每条线表示扩散成像推算的纤维走向。拖动旋转，或按纤维类型分层看。粗细和数量是示意。',
@@ -4631,7 +4802,7 @@ function bodyAtlas(){
   hidden.delete(p)
   active=p;view.textContent=p.cn
   if(focus){
-   if(cut.value){cutBox=p.box.clone();cutAt.value=500;orientCut()}
+   if(cut.value){cutBox=p.box.clone();centerCut(cutBox);orientCut()}
    fit([p],1.73)
   }
   details.innerHTML='<h3></h3><small></small><div class="line"></div>'
@@ -4641,7 +4812,7 @@ function bodyAtlas(){
   desc.textContent=[p.en,p.type,p.id,note].filter(Boolean).join(' · ')
   desc.title=[p.code,packs[p.pack]].filter(Boolean).join(' · ')
   const line=details.lastChild
-  button(isolated?(subset.size?'恢复组合':'恢复全身'):'单独查看',()=>{
+  button(isolated?(subset.size?'恢复组合':localPack()?'恢复标本':'恢复全身'):'单独查看',()=>{
    isolated=!isolated
    if(!isolated)on.clear()
    showPart(p)
@@ -4657,6 +4828,9 @@ function bodyAtlas(){
    }else showPart(p)
   },line).id='focusPart'
   if(p.room>=0)button('看展区',()=>{atlas.close();warp(p.room);flash()},line).title=rooms[p.room].name
+  if(p.type==='消化'&&/空肠|^小肠$/.test(p.cn))button('看空肠绒毛',()=>{atlas.close();visitStop(18,0,0)},line)
+  if(p.cn==='皮肤')button('看皮肤剖面',()=>open('parts','skin'),line)
+  if(p.pack!=='dentition'&&/切牙|磨牙|尖牙|牙列|上颌骨|下颌骨|上颌窦|^牙釉质|^牙本质|髓腔/.test(p.cn))button('看恒牙列',()=>open('parts','dentition'),line)
   if(p.pack!=='tooth'&&/切牙|磨牙|尖牙|牙列/.test(p.cn))button('看单根牙',()=>open('parts','tooth'),line)
   if(p.type==='呼吸'&&/肺.*叶/.test(p.cn))button('看肺泡',()=>{
    atlas.close();lung=p.cn.startsWith('右')?-1:1;visitStop(17,0,0)
@@ -4682,7 +4856,7 @@ function bodyAtlas(){
    b.id='entry';b.title=passages[k].title+' · 放大示意';details.prepend(b)
   }
   if($('#loading').dataset.game&&/^https?:$/.test(location.protocol)){
-   const b=button('分享',()=>shareLink('#atlas/'+p.id,p.cn,'解剖链接已复制',b),line)
+   const b=button('分享部件',()=>shareLink('#atlas/'+p.id,p.cn,'解剖链接已复制',b),line)
    b.id='sharePart'
   }
   list();ensureModel();dirty=true
@@ -4740,7 +4914,7 @@ function bodyAtlas(){
     chart.querySelector('.selected')?.scrollIntoView({block:'nearest'})
     return
    }
-   compare.disabled=!!cut.value||active?.id==='BF0027'
+   compare.disabled=!!cut.value||!!active&&!opposite(active)
    const left=layersEl.scrollLeft
    layersEl.replaceChildren()
    const types=new Set(items.map(p=>p.type))
@@ -4751,10 +4925,11 @@ function bodyAtlas(){
     b.setAttribute('aria-pressed',!!b.className)
    }
    layersEl.scrollLeft=left
-   const key=Object.prototype.hasOwnProperty.call(names,q)?names[q]:q
+   const fdi=q.match(/^(?:fdi\s*|牙位\s*)?([1-4][1-8])$/)
+   const key=fdi?'fdi '+fdi[1]:Object.prototype.hasOwnProperty.call(names,q)?names[q]:q
    let hits
    if(q){
-    hits=all.filter(p=>p.search.includes(key)||key!==q&&!/^[a-z]/.test(q)&&p.search.includes(q))
+    hits=all.filter(p=>p.search.includes(key)||!fdi&&key!==q&&!/^[a-z]/.test(q)&&p.search.includes(q))
     const finger=/^[小示食环中拇]指$/.test(key)
     const score=p=>p.id.toLowerCase()===q||p.cn===q?0:p.cn===key||p.cn.replace(/^[左右]/,'')===key||finger&&p.cn.endsWith('指骨')?1:p.cn.includes(key)?2:p.cn.includes(q)?3:4
     hits.sort((a,b)=>score(a)-score(b)||Number(b.pack===pack.value)-Number(a.pack===pack.value)||a.cn.length-b.cn.length)
@@ -4776,6 +4951,11 @@ function bodyAtlas(){
    }
    const related=Object.keys(sets)
    if(q){
+    if(['牙列','牙','牙齿','恒牙','恒牙列','智齿','磨牙','颌骨','上颌窦','下颌管','dentition','fdi'].includes(q))button('恒牙列与颌骨 · 32 颗',()=>open('parts','dentition'),chart,'group')
+    if(['皮肤','薄皮','有毛薄皮','毛囊','真皮','表皮','汗腺','skin'].includes(q))button('有毛薄皮 · 放大剖面',()=>open('parts','skin'),chart,'group')
+    for(const [key,sex]of [['femaleScan','女'],['maleScan','男']]){
+     if(['ct','躯干ct','胸腹ct','ct切片',sex+'ct',sex+'性躯干',sex+'性躯干ct'].includes(q.replace(/\s/g,'')))button(packs[key],()=>open('parts',key),chart,'group')
+    }
     if(['牙齿','牙','根管','髓腔','牙髓','单根牙','牙根','牙髓腔','tooth','root canal'].includes(q))button('单根牙 · 显微 CT',()=>open('parts','tooth'),chart,'group')
     if(['肾小球','肾小体','肾小球血管','肾小球毛细血管','glomerulus'].includes(q))button('肾小球 · 放大模型',()=>open('parts','glomerulus'),chart,'group')
     if(['脑白质','白质','脑纤维','纤维束','脑纤维束','脑白质纤维束','神经纤维束','tract','dmri'].includes(q))button('脑白质纤维束',()=>open('parts','tract'),chart,'group')
@@ -4804,7 +4984,10 @@ function bodyAtlas(){
     if(pack.value==='tooth'){
      button(cut.value?'看完整牙齿':'纵剖牙齿',()=>{cut.value=cut.value?'':'z';cut.onchange()},chart,'group').id='toothCut'
      groupButton('牙釉质与牙本质')
-    }else if(pack.value.endsWith('Leg'))for(const title of ['左膝关节','左髋关节','左踝关节','左股四头肌'])groupButton(title)
+    }else if(scan())for(const title of ['心脏及邻近大血管','气道与肺叶','肝胆胰脾与门静脉','双肾与肾上腺'])groupButton(title)
+    else if(pack.value==='dentition')for(const title of ['上颌恒牙列','下颌恒牙列','下颌骨与下颌管','上颌后牙与上颌窦'])groupButton(title)
+    else if(pack.value==='skin')for(const title of ['表皮四层','毛囊与皮脂腺','从小汗腺到汗孔','皮肤感觉末梢'])groupButton(title)
+    else if(pack.value.endsWith('Leg'))for(const title of ['左膝关节','左髋关节','左踝关节','左股四头肌'])groupButton(title)
     else for(const title of ['心脏与冠脉','肺与支气管','子宫及附件','左肾内部','脑室系统','肝脏分段','鼓膜与听小骨','耳蜗与前庭','脊柱与骶尾骨','胸椎与胸廓','骨盆','左手骨','胼胝体分区','双侧视辐射','双侧锥体束','双侧弓状束','小动脉与毛细血管','入球与出球小动脉','全部足细胞','足细胞与毛细血管'].filter(t=>sets[t]).slice(0,4))groupButton(title)
    }
    let index=0
@@ -4813,7 +4996,8 @@ function bodyAtlas(){
     for(const p of hits.slice(index,index+56)){
      const b=button(p.cn,()=>{isolated=false;showPart(p,!flat||!!q)},chart,p===active?'selected':'')
      b.dataset.id=p.id;b.title=p.en+' · '+p.id
-     if(q||p.ordinal)b.dataset.count=[q&&packTag[p.pack],p.ordinal].filter(Boolean).join(' · ')
+     if(p.pack==='dentition'&&p.code.startsWith('FDI '))b.dataset.count=p.code
+     else if(q||p.ordinal)b.dataset.count=[q&&packTag[p.pack],p.ordinal].filter(Boolean).join(' · ')
      if(hidden.has(p))b.classList.add('muted')
      b.style.setProperty('--dot','#'+tint(p).toString(16).padStart(6,'0'))
     }
@@ -4821,6 +5005,7 @@ function bodyAtlas(){
     if(index<hits.length)button('继续显示 · 还有 '+(hits.length-index)+' 项',page,chart,'more')
    }
    page()
+   if(flat&&active&&!q)chart.querySelector('.selected')?.scrollIntoView({block:'nearest'})
    if(q&&hits.length){
     const suggestions=related.filter(t=>t.includes(q)||active&&sets[t].includes(active))
     for(const title of suggestions.slice(0,4))groupButton(title)
@@ -4853,6 +5038,9 @@ function bodyAtlas(){
    button('定位放大',()=>open('parts',p.id),line,'primary').id='atSite'
   }
   if(i===1)button('看气血屏障',()=>{atlas.close();visitStop(17,0,0)},line)
+  if(i===12)button('看皮肤剖面',()=>open('parts','skin'),line)
+  if(i===6)button('看空肠绒毛',()=>{atlas.close();visitStop(18,0,0)},line)
+  if(i===13)button('看恒牙列',()=>open('parts','dentition'),line)
   if(i===13)button('看单根牙',()=>open('parts','tooth'),line)
   if(i===5)button('看肾小球',()=>open('parts','glomerulus'),line)
   button('独立展区',()=>{atlas.close();warp(i);flash()},line,p?'':'primary').id='jump'
@@ -4926,10 +5114,13 @@ function bodyAtlas(){
  function open(tab,id){
   const lastPart=active
   wide(false);mode=tab;desiredId=id;lesson=null;pin=null;active=null;query.value=''
+  const [key,params]=(id||'').split('?')
+  id=key
+  shareView.hidden=tab!=='parts'||!$('#loading').dataset.game||!/^https?:$/.test(location.protocol)
   chest.hidden=tab!=='flow';atlas.dataset.mode=tab
   atlas.classList.toggle('flow',tab==='flow')
   $('#copyright').open=false
-  $('#tabs').querySelectorAll('button').forEach(b=>{
+  $('#tabs').querySelectorAll('[data-tab]').forEach(b=>{
    b.classList.toggle('selected',b.dataset.tab===mode)
    b.setAttribute('aria-pressed',b.dataset.tab===mode)
   })
@@ -4966,6 +5157,7 @@ function bodyAtlas(){
     startLesson(hit||specimens.find(s=>s.steps.some(step=>!earned.has(step[1])))||specimens[0])
     return
    }
+   if(mode==='parts'&&book&&params){restoreView(get(id),new URLSearchParams(params));return}
    if(mode==='parts'&&get(id)){query.value=id;showPart(get(id));return}
    if(book)partIntro()
    else details.replaceChildren()
@@ -5006,6 +5198,57 @@ function bodyAtlas(){
   stepTo(0,playing)
  }
  for(const b of $('#tabs').children)b.onclick=()=>open(b.dataset.tab)
+ const shareView=button('分享',()=>{
+  const params=new URLSearchParams()
+  if(organ.value)params.set('group',organ.value)
+  if(+area.value)params.set('region',area.value)
+  if(on.size)params.set('layers',[...on].join(','))
+  if(hidden.size)params.set('hide',[...hidden].map(p=>p.id).join(','))
+  if(pack.value==='valve')params.set('phase',phaseAt.value)
+  let id=active?.id||pack.value
+  if(isolated)params.set('solo','1')
+  if(cut.value){
+   if(active&&!cutBox?.equals(active.box)){params.set('pick',active.id);id=pack.value}
+   params.set('cut',cut.value);params.set('at',cutAt.value)
+   if(reverse!==(cut.value==='y'))params.set('flip','1')
+   if(scanMode.value){params.set('scan',scanMode.value);params.set('window',scanWindow.value)}
+   else if(flat)params.set('slice','1')
+  }
+  const extra=params.toString()
+  shareLink('#atlas/'+id+(extra?'?'+extra:''),view.textContent,'解剖定位已复制',shareView)
+ },$('#tabs'))
+ shareView.id='shareView';shareView.title='分享当前图谱、组合或切片'
+ function restoreView(p,params){
+  const group=params.get('group'),axis=params.get('cut'),index=params.get('region')
+  if(Array.isArray(book.organs[pack.value][group]))showGroup(group)
+  else if(params.has('layers')){
+   const layers=(params.get('layers')||'').split(',')
+   for(const part of current())if(layers.includes(part.type))on.add(part.type)
+  }
+  if(!localPack()&&/^[1-8]$/.test(index)&&!area.options[index].disabled)area.value=index
+  for(const id of (params.get('hide')||'').split(',')){
+   const item=get(id)
+   if(item?.pack===pack.value)hidden.add(item)
+  }
+  if(pack.value==='valve'&&/^\d{1,2}$/.test(params.get('phase')))setPhase(Math.min(20,+params.get('phase')))
+  if(p){isolated=params.get('solo')==='1';showPart(p)}
+  else{reset();partIntro();list()}
+  if(['x','y','z'].includes(axis)){
+   cut.value=axis
+   if(scan()&&['gray','blend'].includes(params.get('scan'))){
+    scanMode.value=params.get('scan')
+    scanWindow.value=['bone','lung'].includes(params.get('window'))?params.get('window'):'soft'
+   }
+   flat=!!scanMode.value||params.get('slice')==='1'
+   cut.onchange()
+   if(/^\d{1,4}$/.test(params.get('at')))cutAt.value=params.get('at')
+   if(params.get('flip')==='1')flip.click()
+   else setCut()
+   const pick=get(params.get('pick'))
+   if(pick?.pack===pack.value&&!hidden.has(pick))showPart(pick,false)
+  }
+  ensureModel()
+ }
  atlas.onclose=()=>{if(atlas.open)return;wide(false);fingers.clear();cancelAnimationFrame(raf);$('#cyclePane')?.remove();$('#flowHead')?.remove();last=performance.now()}
  $('#nearer').onclick=()=>{span=Math.max(2,span*.62);dirty=true}
  $('#farther').onclick=()=>{span=Math.min(3500,span*1.55);dirty=true}
@@ -5113,7 +5356,7 @@ function bodyAtlas(){
     ctx.fillText('体'+dir[0],26,top);ctx.fillText('体'+dir[1],w-26,top)
     if(flat&&cut.value==='y')ctx.fillText(reverse?'前':'后',w*.5,top-11)
    }
-   if(['glomerulus','tooth'].includes(pack.value)){
+   if(['glomerulus','tooth','skin'].includes(pack.value)){
     ctx.fillText('放大示意',42,h-20)
    }else{
    const mm=[.1,.2,.5,1,2,5,10,20,50,100,200,500].find(n=>n*h/span>30)||500
@@ -5995,6 +6238,7 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   return mesh
  }
  const tip=name=>spec.detail.find(row=>row[2]===name)?.[3]??spec.tips[spec.section.indexOf(name)]
+ const mark=(name,color,parts,alpha)=>tissue(name,tip(name),color,parts,alpha)
  function lookAtSection(views,project=sectionPoint){
   const gaze=views.map(([t,x,y,d])=>[t,project(x,y,d)])
   root.userData.gaze=t=>{
@@ -6335,7 +6579,6 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
    [6,-6,.86,0],[6.12,-6,.86,0],[6.28,-13,-.45,0],[6.38,-13,-.45,0],[6.52,1,-8.2,3.15],[6.61,1,-8.2,3.15],
    [6.77,8,-8.2,3.2],[6.87,8,-8.2,3.2],[7,5.45,-2.65,-1],[7.2,5.45,-2.65,-1],[7.46,11.6,13.2,-1],[7.62,11.6,13.2,-1],[7.85,8.5,5,0],[8,8.5,5,0]
   ],P)
-  const mark=(name,color,parts,alpha)=>tissue(name,tip(name),color,parts,alpha)
   function oval(x,y,d,w,h,r){
    const p=P(x,y,d)
    return new T.SphereGeometry(1,22,14).scale(w,h,r).translate(p.x,p.y,p.z)
@@ -6460,6 +6703,187 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
      pose.updateMatrix();molecules.setMatrixAt(j,pose.matrix)
     }
     molecules.instanceMatrix.needsUpdate=true
+   }
+  })
+ }
+ if(kind===18){
+  // Longitudinal section. Facing the cut, the crypt openings flank the villus.
+  const P=(x,y,d=0)=>sectionPoint(x+.00085*Math.max(0,y)**2-.041*Math.max(0,y),y,d)
+  lookAtSection([
+   [0,-15.8,19,-.45],[.16,-15.8,19,-.45],[.39,-3.3,49,2],[.49,-3.3,49,2],[.69,4.05,33,-.85],[.8,4.05,33,-.85],
+   [1,14.4,60,-.24],[1.1,14.4,60,-.24],[1.32,15.7,47.25,-.51],[1.45,15.7,47.25,-.51],[1.65,18.76,40.25,0],[1.77,18.76,40.25,0],
+   [2,14.3,26.25,-.9],[2.12,14.3,26.25,-.9],[2.32,16.5,26.25,-1.45],[2.46,16.5,26.25,-1.45],[2.65,20.2,26.25,0],[2.76,20.2,26.25,0],
+   [3,0,64.7,0],[3.1,0,64.7,0],[3.32,-6.4,39,0],[3.43,-6.4,39,0],[3.65,6.25,31,0],[3.76,6.25,31,0],
+   [4,0,36,-1.2],[4.16,0,36,-1.2],[4.45,0,45,-1.2],[4.58,0,45,-1.2],
+   [5,35,-23,3.8],[5.1,35,-23,3.8],[5.22,35,-43,-.4],[5.32,35,-43,-.4],[5.43,32.74,-42.2,-.4],[5.53,32.74,-42.2,-.4],[5.63,27,-51,0],[5.73,27,-51,0],
+   [6,10.5,44.65,-2.5],[6.16,10.5,44.65,-2.5],[6.5,16,44.65,-1],[6.72,9,44.65,-.6],
+   [7,-17.7,30.75,-3.5],[7.12,-17.7,30.75,-3.5],[7.34,-9,30.75,-3.4],[7.44,-9,30.75,-3.4],[7.7,0,-21,-4],[8,0,-21,-4]
+  ],P)
+  function oval(x,y,d,w,h,r,angle=0){
+   const p=P(x,y,d)
+   return new T.SphereGeometry(1,10,7).scale(w,h,r).rotateZ(angle).translate(p.x,p.y,p.z)
+  }
+  const membranes=[],nuclei=[],brush=[],cups=[],granules=[],mucus=[],liningParts=[],stroma=[]
+  // Each band runs from the basal (t=0) to the luminal (t=1) surface of the same epithelium.
+  function band(n,sample,goblets=[],border=false){
+   membranes.push(cord(Array.from({length:2*n+1},(_,i)=>sample(i/(2*n),0)),.14,2*n).translate(0,0,.18))
+   const face=surface(n*6,7,(u,t)=>{
+    const p=sample(u,t)
+    p.z+=.12+.45*Math.abs(sin(PI*n*u))*sin(PI*t)
+    return p
+   },(t,u)=>.56+.39*Math.abs(sin(PI*n*u))**.35+.14*t)
+   for(let j=0;j<n;j++){
+    const u=(j+.5)/n,p=sample(u,.27),a=sample(u,1).sub(p),angle=Math.atan2(a.y,a.x)
+    const goblet=goblets.includes(j)
+    if(!goblet)nuclei.push(new T.SphereGeometry(1,8,6).scale(1.13,.65,.46).rotateZ(angle).translate(p.x,p.y,.43))
+    if(border&&!goblet)for(let k=-3;k<=3;k++){
+     const s=u+k/(7*n),b=sample(s,1),h=1.35+.23*rand()
+     brush.push(new T.CylinderGeometry(.132,.17,h,5,1,true).rotateZ(angle-PI/2).translate(b.x+h*.48*cos(angle),b.y+h*.48*sin(angle),0))
+    }
+   }
+   return face
+  }
+  const cap=(a,t)=>P((12+6*t)*cos(a),56+(12+6*t)*sin(a))
+  const shell=[
+   surface(36,20,(u,t)=>P(18*cos(PI*u),56*t,18*sin(PI*u))),
+   surface(36,14,(u,t)=>P(18*cos(PI*u)*cos(t*PI/2),56+18*sin(t*PI/2),18*sin(PI*u)*cos(t*PI/2)))]
+  liningParts.push(band(16,(u,t)=>cap(PI*u,t),[],true))
+  stroma.push(surface(48,7,(u,t)=>P(12*t*cos(PI*u),56+12*t*sin(PI*u),.26-.38*t)),surface(12,28,(u,t)=>P(24*u-12,56*t,.26-.38*Math.abs(2*u-1))))
+  const crypts=[],stem=[],paneth=[],secretion=[]
+  for(const side of [-1,1]){
+   const goblets=side>0?[2,7,14]:[3,11]
+   const row=band(16,(u,t)=>P(side*(12+6*t),56*u),goblets,true)
+   if(side<0)mark('空肠绒毛',0xf5ac87,[row])
+   else mark('吸收细胞',0xffbb8f,[row])
+   for(const j of goblets){
+    const y=3.5*j+1.75
+    cups.push(surface(16,14,(u,t)=>{
+     const r=.52+1.08*Math.exp(-18*(t-.69)**2)
+     return P(side*(12+6*t),y+r*cos(PI*u),-.4-r*.54*sin(PI*u))
+    }))
+    nuclei.push(oval(side*12.9,y,-.76,.65,.48,.26))
+    for(let k=0;k<7;k++)granules.push(oval(side*(16.5+(k?.72:0)*cos(k*tau/6)),y+(k?.85:0)*sin(k*tau/6),-1.21,.36,.38,.29))
+    mucus.push(oval(side*19.28,y,-.32,1.61,3.4,1.43))
+   }
+   // The two turns at the root lead into a tubular gland, with a closed base above the muscularis mucosae.
+   const Q=(x,y,d)=>P(side*x,y,d)
+   for(const s of [-1,1]){
+    const lip=(x,y)=>Q(35+s*(35-x),y)
+    liningParts.push(band(4,(u,t)=>lip(23-(11-6*t)*cos(PI*u/2),-(11-6*t)*sin(PI*u/2))),
+     band(3,(u,t)=>lip(23+(2+6*t)*sin(PI*u/2),-13+(2+6*t)*cos(PI*u/2))),
+     band(7,(u,t)=>lip(25+6*t,-13-23*u)))
+   }
+   crypts.push(surface(20,10,(u,t)=>{
+    const r=12-8*cos(PI*t/2)
+    return Q(35+r*cos(PI*u),-13+8*sin(PI*t/2),r*sin(PI*u))
+   }),surface(20,8,(u,t)=>Q(35+4*cos(PI*u),-13-23*t,4*sin(PI*u))),
+    surface(20,9,(u,t)=>Q(35+4*cos(PI*u)*cos(PI*t/2),-36-4*sin(PI*t/2),4*sin(PI*u)*cos(PI*t/2))))
+   const base=(a,t,d)=>Q(35+(10-6*t)*sin(a),-36-(10-6*t)*cos(a),d)
+   for(let j=-4;j<=4;j++){
+    const a=j*PI/9
+    const cell=band(1,(u,t)=>base(a+PI*(u-.5)/9,t))
+    if(j%2===0)stem.push(cell)
+    else{
+     paneth.push(cell)
+     for(let k=-1;k<=1;k++){
+      const p=base(a+.085*k,.79+.1*cos(3*k),-.65)
+      secretion.push(bead(p,.36))
+     }
+    }
+   }
+   // Lamina propria follows the basal outline, including the narrow bridges between adjoining crypts.
+   stroma.push(surface(8,24,(u,t)=>Q(u*(23-11*cos(PI*t/2)),-11*sin(PI*t/2),.26-.38*u)),
+    surface(8,18,(u,t)=>Q(u*(23+2*sin(PI*t/2)),-13+2*cos(PI*t/2),.26-.38*u)),
+    surface(8,8,(u,t)=>Q(25*u,-13-37*t,.26-.38*u)),
+    surface(54,4,(u,t)=>Q(35-10*cos(PI*u),-50+t*(14-10*sin(PI*u)),-.12)),
+    surface(4,24,(u,t)=>Q(58-11*u*(1-cos(PI*t/2)),-11*sin(PI*t/2),-.12)),
+    surface(4,18,(u,t)=>Q(58-u*(11+2*sin(PI*t/2)),-13+2*cos(PI*t/2),-.12)),
+    surface(4,4,(u,t)=>Q(45+13*u,-50+37*t,-.12)))
+  }
+  tissue('上皮基膜','一层很薄的基膜托住上皮，在切面上沿绒毛和隐窝的轮廓延伸。',0xf4cf94,membranes)
+  mark('空肠绒毛',0xf5ac87,shell)
+  mark('单层柱状上皮',0xf5b08c,liningParts)
+  mark('刷状缘',0xffdc92,brush)
+  mark('杯状细胞',0x85e6dc,cups)
+  mark('黏原颗粒',0xccffff,granules)
+  mark('黏液',0x99edee,mucus,.56)
+  mark('小肠隐窝',0x814357,crypts)
+  mark('肠上皮干细胞',0x85d5ad,stem)
+  mark('潘氏细胞',0xf7877b,paneth)
+  mark('潘氏细胞',0xed3e49,secretion)
+  tissue('上皮细胞核','每个柱状上皮细胞有一个细胞核。这里用紫色标出切面上的细胞核。',0x773e81,nuclei)
+  mark('绒毛固有层',0xb27474,stroma)
+  const fibers=[],leukocytes=[],smooth=[],muscle=[]
+  for(let j=0;j<48;j++){
+   const y=-44+106*rand(),x=(2*rand()-1)*(y<0?20:8.9)
+   fibers.push(cord([P(x-1.7,y-2,-.17),P(x,y+.5*rand(),-.2),P(x+2,y+1,-.21)],.105,4))
+   if(j%3===0)leukocytes.push(bead(P(x,y,-.29),.68))
+  }
+  mark('绒毛固有层',0xdfa580,fibers)
+  tissue('固有层免疫细胞','固有层中有淋巴细胞等多种免疫细胞，参与肠黏膜免疫。这里用紫色圆形细胞示意。',0x925399,leukocytes)
+  for(const s of [-1,1]){
+   smooth.push(cord([P(7*s,-49),P(4*s,-31,-.4),P(4.15*s,-8,-.48),P(3.91*s,11,-.56),P(4.05*s,33,-.85),P(3.66*s,45,-.42)],.57,20))
+   for(let j=0;j<6;j++)smooth.push(oval(s*4.03,36-14*j,-.69,.72,5.9,.56))
+  }
+  for(let j=0;j<3;j++)muscle.push(cord(Array.from({length:10},(_,k)=>P(-59+118*k/9,-49.25-2.23*j+.39*sin(3.8*k+j))),1.45,32))
+  mark('黏膜肌层',0xc55e67,muscle)
+  mark('绒毛内平滑肌',0xffa1a5,smooth)
+  // The villus arteriole reaches the apex before branching into the subepithelial network.
+  const vessels=[cord(Array.from({length:23},(_,j)=>P(8.7*cos(j*PI/22),56+8.7*sin(j*PI/22))),.69,34)],pericrypt=[]
+  mark('绒毛微动脉',0xe3404d,[cord([P(-6.4,-54),P(-6,-15),P(-6.4,39),P(-6.15,53),P(-4,58)],1.15,32),oval(-4,58,0,1.14,1.14,1.14)])
+  mark('绒毛微静脉',0x8866c6,[cord([P(6.25,-54),P(6.25,2),P(6.25,31),P(6.25,40)],1.31,24),oval(6.25,40,0,1.3,1.3,1.3)])
+  vessels.push(cord([P(-4,58),P(0,60.6),P(4.7,57),P(6.1,48),P(6.25,40)],.79,20),
+   cord([P(9.35,44.65),P(7.45,42.92),P(6.25,40)],.81))
+  for(const s of [-1,1]){
+   const Q=(x,y,d=-.32)=>P(s*x,y,d)
+   vessels.push(cord([P(-4,58),Q(3.9,62),Q(6.7,61.5),Q(8.7,56)],.64,14),
+    cord([Q(9.56,-7),Q(9.3,12),Q(9.5,29),Q(9.35,44.65),Q(8.7,56)],.63,30))
+   for(let y=-7;y<56;y+=9){
+    const outer=11+.27*sin(.53*y),x=y===47?8.7:9.44
+    vessels.push(cord([Q(9.44,y),Q(outer,y+2.7),Q(outer,y+6.65),Q(x,y+9)],.49,11))
+   }
+   for(const s2 of [-1,1]){
+    const R=(x,y)=>Q(35+s2*(35-x),y,-.38)
+    pericrypt.push(cord([R(18,-54),R(18.2,-39),R(17,-29),R(18.6,-19),R(21.8,-14)],.55,18),
+     cord([R(21.8,-14),R(23,-24),R(22.5,-34),R(22.5,-36),R(19.4,-44),R(20.8,-54)],.5,18))
+    for(const [x,y,w] of [[18.2,-39,22.5],[17,-29,23]])pericrypt.push(cord([R(x,y),R(20,y+3),R(w,y+5)],.43))
+   }
+   pericrypt.push(cord([Q(9.56,-7),Q(13.54,-10),Q(17.7,-13),Q(21.8,-14)],.58,12),
+    cord([Q(22.5,-36),Q(26,-44),Q(35,-46.8),Q(44,-44),Q(47.5,-36)],.41,22))
+  }
+  mark('绒毛毛细血管网',0xf16c79,vessels)
+  tissue('隐窝周围毛细血管网','隐窝周围也有毛细血管，分布比绒毛内稀疏。两处血管网在绒毛根部附近相连。',0xcc586e,pericrypt)
+  mark('中央乳糜管',0x47b69f,[surface(24,40,(u,t)=>P(2.66*cos(tau*u),-54+97*t,2.66*sin(tau*u)))])
+  mark('乳糜管盲端',0x70d4b3,[surface(24,10,(u,t)=>P(2.66*cos(tau*u)*cos(PI*t/2),43+4.2*sin(PI*t/2),2.66*sin(tau*u)*cos(PI*t/2)))])
+  // ponytail: paths project onto the cut face. Transport rates and individual molecules require a kinetic model.
+  const paths=[]
+  for(const glucose of [true,false]){
+   const color=glucose?0x6cfeff:0xffcd54,name=glucose?'葡萄糖入血':'长链脂肪吸收'
+   const points=glucose?[[25,44.65],[16,44.65],[9.35,44.65],[6.25,40],[6.25,33],[6.25,-44]]:
+    [[-25,30.75],[-15,30.75],[-9,30.75],[-1.8,30.75],[0,27],[0,-44]]
+   const path=new T.CatmullRomCurve3(points.map(([x,y])=>P(x,y,glucose?-1.86:-2.91)))
+   const p=glucose?P(10.5,44.65,-2.5):P(-17.7,30.75,-3.5)
+   const arrow=mark(name,color,[new T.ConeGeometry(1.16,2.33,12).rotateZ(glucose?PI/2:-PI/2).translate(p.x,p.y,p.z)])
+   arrow.material.emissive.setHex(color).multiplyScalar(.62)
+   const dots=new T.InstancedMesh(new T.SphereGeometry(1,10,7),new T.MeshBasicMaterial({color}),12)
+   dots.frustumCulled=false
+   // Keep the moving tracers out of the picker. The stationary arrows remain selectable.
+   dots.name=name
+   root.add(dots);paths.push({path,dots,glucose})
+  }
+  const end=P(0,-21,-4)
+  mark('乳糜去向',0xffcb56,[new T.ConeGeometry(1.35,2.6,12).rotateZ(PI).translate(end.x,end.y,end.z)]).material.emissive.setHex(0x976015)
+  mark('乳糜微粒',0xffdb50,[oval(-9,30.75,-3.4,1,1,.89)]).material.emissive.setHex(0xba6a1a)
+  return slowMotion(elapsed=>{
+   for(const {glucose,path,dots} of paths){
+    for(let i=0;i<dots.count;i++){
+     const u=(i/dots.count+elapsed*.088)%1
+     path.getPointAt(u,pose.position)
+     const size=glucose?.43:.4+.38*T.MathUtils.smoothstep(pose.position.x,-16,-13.6)
+     pose.scale.setScalar(size*Math.min(1,37*u,28*(1-u)))
+     pose.updateMatrix();dots.setMatrixAt(i,pose.matrix)
+    }
+    dots.instanceMatrix.needsUpdate=true
    }
   })
  }
@@ -6764,7 +7188,7 @@ function createPassage(kind){
  for(const len of seg)dist.push(dist.at(-1)+len)
  const path=lumenPath(kind,dist)
  const length=dist.at(-1),loop=kind===0,R=length/((loop?2:1.72)*Math.PI)
- const oral=kind===1,bloodRoute=loop||spec.exchange!==undefined,study=!!spec.openSpace,eyeRoute=kind===15,earRoute=kind===16,alveolar=kind===17,cutaway=eyeRoute||earRoute||alveolar
+ const oral=kind===1,bloodRoute=loop||spec.exchange!==undefined,study=!!spec.openSpace,eyeRoute=kind===15,earRoute=kind===16,alveolar=kind===17,villus=kind===18,cutaway=eyeRoute||earRoute||alveolar||villus
  const inside=new T.Scene()
  inside.background=new T.Color(spec.fog??(bloodRoute?0x260516:oral?0x360910:kind===2?0x2b0813:kind>=8?0x311816:0x341524))
  inside.fog=new T.FogExp2(inside.background,cutaway?.004:study?.0095:.017)
@@ -6990,9 +7414,11 @@ function createPassage(kind){
     if(eyeRoute&&current===0)actions.push(['看角膜五层',()=>show('角膜五层','从眼表到前房 · 放大示意',
      inside.userData.cornea.map(([name,text],i)=>'<p><b>'+(i+1)+' '+name+'</b>　'+text+'</p>').join(''),[['继续观察']])])
     if(part.name==='左视神经盘')actions.push(['看视神经',()=>openMap('parts','FJ7501M')])
-    if((earRoute||alveolar)&&!reduced)actions.push([inside.userData.paused?'继续慢放':'暂停慢放',()=>{inside.userData.paused=!inside.userData.paused;previous=''}])
+    if((earRoute||alveolar||villus)&&!reduced)actions.push([inside.userData.paused?'继续慢放':'暂停慢放',()=>{inside.userData.paused=!inside.userData.paused;previous=''}])
     if(alveolar&&current!==7)actions.push(['看气体交换',()=>{enter(7,1,.015);auto=false}])
-    show(part.name,alveolar?'气血屏障 · 局部剖切放大示意':earRoute?'耳蜗 · 局部剖切放大示意':eyeRoute?'左眼 · 局部剖切放大示意':spec.end?spec.title+' · 放大示意':'口腔 · 结构定位','<p>'+part.desc+'</p>',actions)
+    if(villus&&current!==6)actions.push(['看葡萄糖',()=>{enter(6,1,.015);auto=false}])
+    if(villus&&current!==7)actions.push(['看长链脂肪',()=>{enter(7,1,.015);auto=false}])
+    show(part.name,villus?'空肠绒毛 · 局部剖切放大示意':alveolar?'气血屏障 · 局部剖切放大示意':earRoute?'耳蜗 · 局部剖切放大示意':eyeRoute?'左眼 · 局部剖切放大示意':spec.end?spec.title+' · 放大示意':'口腔 · 结构定位','<p>'+part.desc+'</p>',actions)
    }
   }
   if(!bloodRoute)return
@@ -7077,7 +7503,8 @@ function createPassage(kind){
   auto=false;release()
   if(spec.end)return show(spec.end,spec.title+' · '+spec.section.at(-1),'<p>'+spec.ending+'</p>',
    [['继续观察'],['查看路线',showPath],['重新出发',()=>enter(0)],['回到入口',outside],
-    ...alveolar?[['看气道侧',()=>beginTrip(2,6,1,.58)],['看血液侧',()=>beginTrip(0,6,1,.6)]]:[]])
+    ...alveolar?[['看气道侧',()=>beginTrip(2,6,1,.58)],['看血液侧',()=>beginTrip(0,6,1,.6)]]:[],
+    ...villus?[['看空肠',()=>beginTrip(1,4,1,.22)],['看肠肝血流',()=>beginTrip(5,1,1,.6)],['跳看乳糜池',()=>beginTrip(12,9)]]:[]])
   show('到达体外',oral?'消化道 · 肛门':'泌尿道 · 尿道外口',
    '<p>'+(oral?'排便时，粪便通过肛管和肛门排出体外。':'排尿时，尿液通过尿道外口排出体外。')+'</p>',
    [['留在这里'],['查看路线',showPath],['回到入口',outside]])
@@ -7424,6 +7851,7 @@ function createPassage(kind){
    $('#inspectHint').hidden=!bloodRoute&&!spec.end&&!(micro&&(magnify||current===0))
    $('#microbes').textContent=magnify?'收起菌群':'看菌群'
    $('#inspectHint').textContent=eyeRoute?'剖切放大示意 · 金色光路 / 青色房水':
+    villus?(inside.userData.paused?'静止':'放大剖面')+' · 青色糖 / 金色脂质':
     alveolar?(inside.userData.paused?'静止':'放大剖面')+' · 青色氧↓ 金色二氧化碳↑':
     earRoute?reduced?'放大剖面 · 点选组织查看作用':inside.userData.paused?'剖面静止 · 点选组织继续慢放':'放大剖面 · 振动慢放 / 金点示意神经信号':
     spec.end?'放大示意 · 点选结构查看作用':micro&&magnify?'点选彩色菌群，观察细菌形态':bloodRoute?'点一下血细胞，查看它的作用':'点选牙齿、舌或上腭，查看结构'
@@ -8333,6 +8761,7 @@ function takePort(p){
   const actions=[[membrane?'换到另一侧':'进入这条路线',run],['留在这里']]
   if(membrane&&[0,2].includes(p.spot[0]))actions.push(['放大气血屏障',()=>visitStop(17,0,0)])
   if(membrane&&[4,7].includes(p.spot[0]))actions.push(['肾小球模型',()=>openMap('parts','glomerulus')])
+  if(membrane&&(p.spot[0]===1||p.spot[0]===5&&p.spot[1]===1))actions.push(['放大空肠绒毛',()=>visitStop(18,0,0)])
   show(p.label,membrane?'交换界面 · 两侧不相通':'咽部 · 选择去向','<p>'+p.note+'</p>',actions)
  }else run()
 }

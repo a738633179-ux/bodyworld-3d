@@ -467,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=751bc5845429" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-game="game.js?v=e420c10819bb" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -618,8 +618,14 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
     <select id="regionView" aria-label="观察区域"></select>
     <select id="organ" aria-label="器官组合"></select>
     <select id="cut" aria-label="选择剖切方向"><option value="">不剖切</option><option value="z">冠状面</option><option value="x">矢状面</option><option value="y">横断面</option></select>
+    <button id="ctNow" hidden>CT 切片</button>
     <input id="cutAt" aria-label="剖面位置" type="range" min="0" max="1000" value="500" hidden>
     <button id="slice" hidden aria-pressed="false">看切片</button><button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
+   </div>
+   <div id="scanBar" hidden>
+    <select id="scanMode" aria-label="切片图像"><option value="">分割模型</option><option value="blend">CT 叠加</option><option value="gray">灰阶 CT</option></select>
+    <select id="scanWindow" aria-label="CT 窗位预设"><option value="soft">软组织窗</option><option value="lung">肺窗</option><option value="bone">骨窗</option></select>
+    <button id="scanPrev" aria-label="上一层">上一层</button><button id="scanNext" aria-label="下一层">下一层</button>
    </div>
    <div id="valveBar" hidden>
     <button id="runValve">播放</button><input id="phaseAt" aria-label="三尖瓣闭合模拟步数" type="range" min="0" max="20" value="0">

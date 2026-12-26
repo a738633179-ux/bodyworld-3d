@@ -467,7 +467,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-inline data-lite data-game="game.js?v=751bc5845429" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-inline data-lite data-game="game.js?v=e420c10819bb" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -618,8 +618,14 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
     <select id="regionView" aria-label="观察区域"></select>
     <select id="organ" aria-label="器官组合"></select>
     <select id="cut" aria-label="选择剖切方向"><option value="">不剖切</option><option value="z">冠状面</option><option value="x">矢状面</option><option value="y">横断面</option></select>
+    <button id="ctNow" hidden>CT 切片</button>
     <input id="cutAt" aria-label="剖面位置" type="range" min="0" max="1000" value="500" hidden>
     <button id="slice" hidden aria-pressed="false">看切片</button><button id="flip" hidden>反向</button><button id="undoHide" hidden>撤销</button>
+   </div>
+   <div id="scanBar" hidden>
+    <select id="scanMode" aria-label="切片图像"><option value="">分割模型</option><option value="blend">CT 叠加</option><option value="gray">灰阶 CT</option></select>
+    <select id="scanWindow" aria-label="CT 窗位预设"><option value="soft">软组织窗</option><option value="lung">肺窗</option><option value="bone">骨窗</option></select>
+    <button id="scanPrev" aria-label="上一层">上一层</button><button id="scanNext" aria-label="下一层">下一层</button>
    </div>
    <div id="valveBar" hidden>
     <button id="runValve">播放</button><input id="phaseAt" aria-label="三尖瓣闭合模拟步数" type="range" min="0" max="20" value="0">
@@ -849,7 +855,27 @@ passages.push(
    [7,.46,'二氧化碳净扩散','流入的血液中二氧化碳分压较高。二氧化碳向肺泡净扩散，随呼气排出。它和氧可以同时向相反方向净扩散。']],
   note:'肺泡隔局部放大剖面。壁厚、细胞和分子大小分别放大。镜头沿切面观察，青色代表氧，金色代表二氧化碳。箭头表示正常换气时的净扩散方向。',
   sources:[['肺泡','https://histology.leeds.ac.uk/home/respiratory/alveoli/'],['肺泡细胞','https://www.ncbi.nlm.nih.gov/books/NBK557542/'],['表面活性物质','https://pmc.ncbi.nlm.nih.gov/articles/PMC7175631/'],['气血屏障','https://histology.siu.edu/crr/rsguide.htm'],['气体交换','https://www.ncbi.nlm.nih.gov/books/NBK539907/'],['二氧化碳','https://www.ncbi.nlm.nih.gov/books/NBK532988/']],
-  end:'双向气体交换',ending:'氧经过表面液层、肺泡上皮、基膜和毛细血管内皮进入血浆，再进入红细胞。二氧化碳沿相反方向净扩散。切换视角可以分别从气道或血管里观察这里。'}
+  end:'双向气体交换',ending:'氧经过表面液层、肺泡上皮、基膜和毛细血管内皮进入血浆，再进入红细胞。二氧化碳沿相反方向净扩散。切换视角可以分别从气道或血管里观察这里。'},
+ {title:'空肠绒毛吸收',section:['空肠绒毛','单层柱状上皮','杯状细胞','绒毛毛细血管网','中央乳糜管','小肠隐窝','葡萄糖入血','长链脂肪吸收'],
+  sizes:[152,122,126,148,106,165,135,143],radii:[14,9,6,8,8,9,7,9],link:Array(8).fill(6),fog:0x211122,openSpace:[0,1,2,3,4,5,6,7],
+  tips:['空肠黏膜向肠腔伸出许多细长的绒毛，扩大吸收面积。沿一根绒毛纵切，看表面、内部和根部的结构。','一层高柱状的上皮细胞覆盖绒毛表面。顶端面向肠腔，基底面通过基膜与固有层相邻。','杯状细胞散布在吸收细胞之间。它的顶端膨大，储存黏液的成分，细胞核位于较窄的基底部。','上皮下面有一张毛细血管网。葡萄糖和氨基酸经过上皮进入组织液，再进入网内的血液。','淡绿色的中央乳糜管是绒毛内的毛细淋巴管，位于血管网内侧。吸收脂肪后，管内淋巴含有大量乳糜微粒。','相邻绒毛之间的上皮向下凹陷，形成小肠腺，也叫隐窝。腺腔向上开口于肠腔，底部靠近黏膜肌层。','青点代表葡萄糖。它与钠离子一起经顶端的 SGLT1 进入吸收细胞，再经基底外侧的 GLUT2 离开，穿过组织液进入毛细血管。','金色小点代表长链脂肪酸和单酰甘油。它们是脂肪消化后的产物，先从肠腔进入吸收细胞。'],
+  detail:[[0,.39,'绒毛固有层','绒毛内的疏松结缔组织支撑上皮。血管、毛细淋巴管、免疫细胞和少量平滑肌都分布在这里。'],
+   [0,.69,'绒毛内平滑肌','细长的平滑肌束从黏膜肌层伸入绒毛，收缩时能缩短绒毛，帮助淋巴流动。'],
+   [1,.32,'吸收细胞','吸收细胞占绒毛上皮的大多数。椭圆形细胞核通常靠近基底部，朝向肠腔的一端布满微绒毛。'],
+   [1,.65,'刷状缘','单个吸收细胞顶端有许多微绒毛，在光镜下合起来像一排刷毛。这些更细小的突起进一步扩大吸收面积。'],
+   [2,.32,'黏原颗粒','杯状细胞顶端的颗粒储存黏蛋白。它们可通过胞吐把内容物释放到肠腔。'],
+   [2,.65,'黏液','分泌出来的黏蛋白吸水后形成黏液，润滑并保护肠上皮。这里仅画出杯状细胞附近的一小片。'],
+   [3,.32,'绒毛微动脉','微动脉从绒毛根部上行，通常到达绒毛顶端附近才分支，向上皮下的毛细血管网供血。'],
+   [3,.65,'绒毛微静脉','微静脉收集毛细血管的血液，向绒毛根部回流。空肠的静脉血经肠系膜上静脉、肝门静脉流入肝脏。'],
+   [4,.45,'乳糜管盲端','中央乳糜管朝绒毛顶端的一头封闭。乳糜微粒从周围组织液进入管内，随淋巴流向绒毛根部。'],
+   [5,.22,'肠上皮干细胞','隐窝底部有细长的干细胞，夹在潘氏细胞之间。它们不断分裂，补充肠上皮。'],
+   [5,.43,'潘氏细胞','也叫帕内特细胞。它们位于隐窝底部，朝向腺腔的一端有粗大的分泌颗粒，可释放抗菌物质。'],
+   [5,.63,'黏膜肌层','隐窝底部下方是一薄层平滑肌。它标志着黏膜的深界，再往深处就是黏膜下层。'],
+   [7,.34,'乳糜微粒','吸收细胞把长链脂肪酸和单酰甘油重新合成甘油三酯，与蛋白质等组装成乳糜微粒。金色大点从细胞基底外侧释放，经过组织液进入乳糜管。这里的金点画在血管前方。'],
+   [7,.7,'乳糜去向','乳糜经肠壁和肠系膜内的淋巴管、淋巴结及肠干回流，常经乳糜池入胸导管，最后汇入左静脉角附近的静脉。']],
+  note:'空肠黏膜局部纵切放大示意。细胞、微绒毛和颗粒分别放大，数量简化。青色和金色标记投影在切面上，分别表示葡萄糖和脂质的吸收方向。',
+  sources:[['空肠绒毛','https://histology.siu.edu/erg/GI037b.htm'],['上皮与隐窝','https://vmicro.iusm.iu.edu/hs_vm/docs/lab12_9.htm'],['隐窝细胞','https://cbs-histology02.oit.umn.edu/slideview/MHS-219-jejunum/14-slide-1.html'],['微循环','https://pmc.ncbi.nlm.nih.gov/articles/PMC10697212/'],['葡萄糖吸收','https://www.ncbi.nlm.nih.gov/books/NBK597379/'],['乳糜微粒','https://www.ncbi.nlm.nih.gov/books/NBK343489/'],['乳糜管','https://pmc.ncbi.nlm.nih.gov/articles/PMC6396431/'],['淋巴回流','https://pmc.ncbi.nlm.nih.gov/articles/PMC9892216/']],
+  end:'两条吸收路径',ending:'葡萄糖进入毛细血管，随门静脉血到肝脏。多数长链脂肪的消化产物在吸收细胞内组装成乳糜微粒，进入中央乳糜管。跳看乳糜池会略过其间的肠壁和肠系膜淋巴管、淋巴结及肠干。'}
 )
 function spotName([k,i,u]){
  const stops=anatomyStops[k]
@@ -1033,6 +1059,12 @@ function lumenPath(kind,dist){
       [[-14,7,-14],[-10,6,-15],[-5,4,-16]],[[-6,-5,-22],[-15,-19,-30],[-12,-28,-33],[-9,-15,-28]],
       [[-10,-5,-23],[-13,-2,-19],[-6,-3,-17],[1,-6,-16],[6,-6,-49]],
       [[11,-3,-51],[15,1,-48],[19,8,-44],[14,9,-35]]],
+  18:[[[-8,17,-144],[-6,22,-90],[3,36,-66],[10,51,-47]],
+      [[16,55,-33],[22,49,-23],[25,42,-18]],[[23,26,-15],[21,26,-15],[16,46,-33]],
+      [[5,55,-50],[-9,41,-41],[1,31,-37]],[[7,33,-27],[10,44,-33],[19,12,-52],[28,-11,-47]],
+      [[38,-32,-29],[28,-44,-20],[18,-38,-46],[12,23,-38]],
+      [[14,36,-29],[12,47,-23],[7,40,-32],[-8,35,-39]],
+      [[-17,32,-33],[-14,28,-27],[-6,18,-34],[0,3,-42],[1,-13,-36]]],
   1:[[[0,0,0],[0,0,-43],[0,5,-80]],
      [[0,34,-106],[0,92,-110],[7,142,-102]],
      [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
@@ -1052,7 +1084,7 @@ function lumenPath(kind,dist){
  const path=routes[kind],knots=[path[0][0]],ends=[0]
  for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
  if(kind===0)knots.pop()
- const project=kind===15||kind===16||kind===17?sectionPoint:bodyVector
+ const project=[15,16,17,18].includes(kind)?sectionPoint:bodyVector
  const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>project(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
  const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
  curve.arcLengthDivisions=arcs.length-1
@@ -1216,6 +1248,21 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
   c.font='bold 16px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
   c.fillText('空气',75,45);c.fillText('肺泡隔',75,232)
   const pin=[[73,66],[28,169],[48,111],[53,107],[33,117],[36,116],[34,108],[57,121],[59,124],[56,127],[60,128],[72,127],[72,132],[53,170],[63,195],[67,136],[60,139],[76,149],[86,149],[83,143],[100,93]]
+  mark(...pin[stopIndex(anatomyStops[kind],index,u)])
+  c.restore();return
+ }
+ if(kind===18){
+  silhouette('M4 209V143Q18 143 18 157V189Q24 202 30 189V157Q30 146 43 146Q49 146 49 138V57A26 26 0 0 1 101 57V138Q101 146 107 146Q120 146 120 157V189Q126 202 132 189V157Q132 143 146 143V209Z','#975567','#ffc39e',6)
+  silhouette('M71 205V74A4 4 0 0 1 79 74V205','#62c3b1','#b6f9d8',2)
+  silhouette('M5 210H145V219H5Z','#d77980','#ffc39e')
+  c.lineWidth=4
+  c.strokeStyle='#ff5a57';c.stroke(new Path2D('M65 205V66M65 137Q55 105 62 68Q59 47 75 47'))
+  c.strokeStyle='#ab9cff';c.stroke(new Path2D('M85 205V66M85 137Q95 105 88 68Q91 47 75 47'))
+  c.strokeStyle='#6cfeff';c.stroke(new Path2D('M119 75H87M94 69L87 75L94 81'))
+  c.strokeStyle='#ffcd71';c.stroke(new Path2D('M31 94H75M68 88L75 94L68 100M75 145V178M69 170L75 178L81 170'))
+  c.font='bold 16px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
+  c.fillText('肠腔',75,21);c.fillText('黏膜肌层',75,239)
+  const pin=[[73,36],[60,121],[69,95],[98,62],[97,68],[102,79],[96,100],[99,100],[105,100],[76,47],[65,85],[85,89],[75,91],[75,74],[126,168],[126,199],[120,194],[113,214],[91,75],[49,94],[62,94],[75,174]]
   mark(...pin[stopIndex(anatomyStops[kind],index,u)])
   c.restore();return
  }
