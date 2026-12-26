@@ -348,7 +348,38 @@ passages.push(
    [11,.74,'肌纤维动作电位','当去极化达到阈值，肌膜产生动作电位，向两侧传播并深入横小管，促使肌浆网释放钙离子，引发肌肉收缩。']],
   note:'一条参与右手食指外展的示例。大脑和右上肢取正面观，颈髓横断面前方朝下。不同区域分别放大，神经分支和周围结构有省略。金色示意电活动，青点示意递质。各局部独立慢放。',
   sources:[['皮质脊髓束','https://www.ncbi.nlm.nih.gov/books/NBK534818/'],['内囊','https://www.ncbi.nlm.nih.gov/books/NBK542181/'],['脊髓前角','https://www.ncbi.nlm.nih.gov/books/NBK11008/'],['手肌直接投射研究','https://pubmed.ncbi.nlm.nih.gov/1593472/'],['颈神经','https://www.ncbi.nlm.nih.gov/books/NBK538136/'],['臂丛','https://www.ncbi.nlm.nih.gov/books/NBK531473/'],['尺神经','https://www.ncbi.nlm.nih.gov/books/NBK547735/'],['手肌','https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/first-dorsal-interosseous-muscle-of-hand/17985'],['郎飞结','https://www.ncbi.nlm.nih.gov/books/NBK537273/'],['终板','https://www.ncbi.nlm.nih.gov/books/NBK470413/'],['兴奋与收缩','https://www.ncbi.nlm.nih.gov/books/NBK28140/']],
-  end:'右手肌肉收缩',ending:'本例先在右侧脊髓前角传递信号，再由下运动神经元沿尺神经把指令送到肌肉。运动终板接收乙酰胆碱，引发肌纤维兴奋。可以切换到纤维束、手部肌群或肌节标本继续观察。'}
+  end:'右手肌肉收缩',ending:'本例先在右侧脊髓前角传递信号，再由下运动神经元沿尺神经把指令送到肌肉。运动终板接收乙酰胆碱，引发肌纤维兴奋。可以切换到纤维束、手部肌群或肌节标本继续观察。'},
+ {title:'右手精细触觉',section:['右食指指腹','触觉小体板层','右指掌侧固有神经','右正中神经','右臂丛外侧束','右第七颈神经前支','假单极神经元','右侧楔束','右侧楔束核','内弓状纤维','左丘脑腹后外侧核','左内囊后肢感觉纤维'],
+  sizes:[141,152,164,156,124,126,152,148,140,141,131,167],radii:[9,6,8,9,8,7,6,9,6,7,6,9],link:[12,12,2,2,2,2,2,2,9,9,9,9],fog:0x0b1a2f,openSpace:Array.from({length:12},(_,i)=>i),
+  tips:['轻擦右手食指靠中指一侧的指腹。无毛的指腹上有突起的皮嵴，下面是真皮乳头。这里选一条对轻擦敏感的传入纤维，跟踪它带来的触觉信息。','触觉小体内有许多扁平的板层细胞，像一叠薄片。神经末梢的分支穿插在薄片之间。','切回手掌正面。亮线沿右食指的尺侧，也就是靠中指的一侧向掌心延伸。这束神经含有来自指腹的感觉纤维。','正中神经含有感觉和运动纤维。沿亮线向上追踪本例的感觉信息，它在前臂朝肘部传导。','解剖姿势下，臂丛外侧束位于腋动脉第二段外侧。看主线怎样经过外侧束，在画面左边绕过动脉。','脊神经前支是混合性的。来自手指的感觉纤维经过前支，接着走向脊神经和后根。注意区分前支与前根。','放大脊神经节内的一个初级感觉神经元。它的胞体通过一小段突起接在传导路径的侧面。','在颈髓横断面上，前方朝下，画面左边是人体右侧。手部感觉纤维进入后索外侧的楔束，继续在右边上行。','来到延髓下部的右后方。来自右手的初级感觉纤维在楔束核内与二级神经元形成突触。这里放大了一个连接。','二级感觉神经元的轴突从右侧楔束核发出，向腹侧和内侧弯行。这里把脑干前方的部分组织移开，露出深部纤维。','左侧丘脑的腹后外侧核（VPL）接收来自右侧身体的这路信息。这里把核团和一个中继突触放大。','从左丘脑发出的感觉纤维通过内囊后肢，在丘脑与豆状核之间向皮质走行。运动纤维也经过内囊后肢，两者方向不同。'],
+  detail:[[0,.32,'真皮乳头','真皮的结缔组织向上突入表皮，形成乳头。有些乳头内可见毛细血管袢，有些含有触觉小体。'],
+   [0,.64,'迈斯纳小体','迈斯纳小体也叫触觉小体，位于无毛皮肤的真皮乳头内。它对轻擦、滑动等变化很敏感，持续不动的压力引起的反应会很快减弱。'],
+   [1,.32,'机械感受末梢','皮肤形变牵动感觉末梢，使膜上的机械敏感通道开放，形成局部感受器电位。末梢变亮表示这一步，达到阈值后才会触发动作电位。'],
+   [1,.64,'Aβ传入纤维','末梢进入小体时失去髓鞘。往深处看，有髓的 Aβ 传入纤维把动作电位传向中枢。金环示意电活动。'],
+   [2,.32,'右指掌侧总神经','这里的指掌侧总神经分向食指与中指相邻的两侧。沿食指一侧往回看，感觉纤维经总神经进入正中神经。'],
+   [2,.65,'右腕管','腕骨围成凹槽，屈肌支持带横跨其上。正中神经与九条屈肌腱一起通过腕管，支持带局部剖开以便观察。'],
+   [3,.32,'右肘窝','正中神经从肘前的肘窝经过，在肱动脉内侧。这里可以对照运动路线里从肘后绕过的尺神经。'],
+   [3,.67,'正中神经外侧根','臂丛外侧束和内侧束各发出一根，共同组成正中神经。本例的感觉信息经外侧根向臂丛传导。'],
+   [4,.32,'右臂丛中干前股','上干和中干的前股汇成外侧束。本例选一条经中干前股的纤维追踪，沿途没有更换神经元。'],
+   [4,.65,'右臂丛中干','中干通常由第七颈神经前支延续而来。食指感觉可涉及 C6、C7 等相邻节段，本例选 C7 的一条纤维。'],
+   [5,.32,'右第七颈神经','前根与后根汇合成短的混合性脊神经，再分成前支和后支。来自手指的这条纤维由前支经脊神经进入后根。'],
+   [5,.65,'右脊神经节','后根上的这处膨大容纳很多感觉神经元的胞体。这条纤维在脊神经节内保持连续，主要上行通路的首次突触中继在延髓。'],
+   [6,.32,'T 形分叉','假单极神经元的短突起分成周围突和中枢突。沿亮线看，动作电位可从周围突直接传到中枢突，途经分叉。'],
+   [6,.65,'右侧后根','中枢突随右侧后根进入颈髓。部分侧支参与脊髓局部回路，这里跟踪直接上行的一支。'],
+   [7,.32,'右侧薄束','同一侧的薄束更靠近正中线，主要传递下半身的信息。右手的这路信息走旁边的楔束。'],
+   [7,.65,'右后索上行纤维','现在转到沿身体长轴的剖面。亮线沿右侧楔束上行到延髓，在脊髓内始终没有越过中线。'],
+   [8,.32,'楔束核突触','初级感觉神经元的动作电位到达末梢，促使递质释放。青点示意递质穿过突触间隙，作用于二级感觉神经元。'],
+   [8,.65,'二级感觉神经元','这个细胞的胞体位于右侧楔束核。它整合输入，达到阈值后产生自己的动作电位，轴突随后越过中线。'],
+   [9,.32,'内侧丘系交叉','内弓状纤维在延髓越过中线，称为内侧丘系交叉，也叫感觉交叉。来自右手的信息从这里转到左边。运动路线的锥体交叉更靠近脊髓。'],
+   [9,.65,'左内侧丘系','交叉后的纤维在左侧汇成内侧丘系，经延髓、脑桥和中脑被盖上行，终止于左丘脑。这里省略了纤维束沿途的旋转细节。'],
+   [10,.32,'丘脑中继突触','左内侧丘系的纤维在这里形成突触。递质进入间隙，作用于丘脑神经元，完成这条通路的第二次主要中继。'],
+   [10,.65,'三级感觉神经元','三级神经元的胞体位于左丘脑腹后外侧核。达到阈值后，它会沿自己的轴突把信息送向左侧大脑皮质。'],
+   [11,.25,'丘脑皮质投射','经过内囊后，纤维随放射冠向皮质散开。这里跟踪投向左侧中央后回手部代表区的一支。'],
+   [11,.5,'皮质第四层','初级躯体感觉皮质的第四层较发达，接收许多来自丘脑的输入。剖面突出显示一簇丘脑纤维末梢和附近的细胞。'],
+   [11,.74,'左中央后回手区','中央后回位于中央沟后方。右手的触觉在左侧初级躯体感觉皮质有相应的代表区。辨别位置、方向和物体特征需要许多神经元共同参与。']],
+  note:'右手指腹轻擦的一个例子。无毛指腹与图谱中的有毛薄皮可对照观察。正面观时画面左边是人体右侧，颈髓横断面前方朝下。各处分别放大和慢放，亮线追踪选中的纤维，金环表示电活动，青点表示递质。',
+  sources:[['触觉小体','https://pmc.ncbi.nlm.nih.gov/articles/PMC8959428/'],['Aβ 纤维','https://www.ncbi.nlm.nih.gov/books/NBK547731/'],['感受器电位','https://www.ncbi.nlm.nih.gov/books/NBK11162/'],['手指神经','https://journals.publisso.de/de/publisso_gold/export/chapter/42/pdf/lhhs000029.pdf'],['正中神经','https://www.ncbi.nlm.nih.gov/books/NBK448084/'],['食指的节段分布','https://www.us.elsevierhealth.com/media/wysiwyg/us/pdf/sample-chapter-20-9780323661805.pdf'],['臂丛','https://www.ncbi.nlm.nih.gov/books/NBK531473/'],['脊神经节','https://pmc.ncbi.nlm.nih.gov/articles/PMC10115609/'],['后索和内侧丘系','https://www.ncbi.nlm.nih.gov/books/NBK507888/'],['延髓切面','https://nba.uth.tmc.edu/NEUROANATOMY/L2/Lab02p22_index.html'],['感觉皮质','https://www.ncbi.nlm.nih.gov/books/NBK555915/']],
+  end:'右手触觉到达',ending:'右手的这路信息先沿右侧楔束上行，在延髓经过突触中继后交叉到左边，再经左丘脑传到左侧中央后回。可以看皮肤、楔束和脑部标本，或切换到运动路线对照两处交叉。'}
 )
 function spotName([k,i,u]){
  const stops=anatomyStops[k]
@@ -558,6 +589,18 @@ function lumenPath(kind,dist){
       [[-106,-205,-29],[-92,-200,-25],[-79,-202,-19],[-66,-208,-18],[-36,-208,-28]],
       [[-33,-209,-31],[-26,-208,-21],[-21,-212,-15],[-17,-215,-15]],
       [[-21,-215,-13],[-18,-218,-12],[-12,-222,-15],[-5,-218,-13]]],
+  21:[[[-75,-199,-38],[-70,-204,-25],[-74,-207,-18],[-70,-208,-14]],
+      [[-68,-210,-12],[-70,-213,-16],[-73,-217,-18],[-77,-218,-24],[-90,-208,-39],[-115,-189,-26]],
+      [[-118,-179,-22],[-108,-165,-21],[-106,-151,-18],[-106,-135,-31]],
+      [[-100,-119,-24],[-106,-102,-32],[-100,-92,-26],[-94,-80,-30]],
+      [[-84,-79,-25],[-76,-72,-24],[-67,-65,-28],[-59,-58,-30]],
+      [[-49,-55,-27],[-42,-47,-20],[-36,-43,-16],[-33,-45,-13]],
+      [[-36,-41,-15],[-31,-36,-22],[-23,-31,-32],[-10,-33,-50]],
+      [[-3,-32,-30],[-2,-23,-40],[-6,-7,-27],[-7,12,-21]],
+      [[-5,14,-14],[-7,17,-12],[-4,19,-16],[-3,21,-25]],
+      [[0,22,-21],[4,34,-32],[11,47,-31],[8,61,-25]],
+      [[10,64,-15],[9,67,-13],[14,70,-19],[18,74,-33]],
+      [[24,83,-32],[36,95,-23],[34,101,-16],[32,105,-13]]],
   1:[[[0,0,0],[0,0,-43],[0,5,-80]],
      [[0,34,-106],[0,92,-110],[7,142,-102]],
      [[51,168,-90],[79,210,-72],[49,252,-51],[-2,239,-52]],
@@ -577,7 +620,7 @@ function lumenPath(kind,dist){
  const path=routes[kind],knots=[path[0][0]],ends=[0]
  for(const part of path){knots.push(...part.slice(knots.length===1?1:0));ends.push(knots.length-1)}
  if(kind===0)knots.pop()
- const project=[15,16,17,18,19,20].includes(kind)?sectionPoint:bodyVector
+ const project=[15,16,17,18,19,20,21].includes(kind)?sectionPoint:bodyVector
  const curve=new T.CatmullRomCurve3(knots.map(([x,y,z])=>project(x,y,z).multiplyScalar(kind===0?1.4:1)),kind===0)
  const scale=40,arcs=curve.getLengths(ends.at(-1)*scale)
  curve.arcLengthDivisions=arcs.length-1
@@ -781,21 +824,42 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
   mark(...pin[stopIndex(anatomyStops[kind],index,u)])
   c.restore();return
  }
- if(kind===20){
+ if(kind===20||kind===21){
+  const sensory=kind===21
   c.font='bold 17px system-ui,sans-serif';c.textAlign='center';c.fillStyle='#d3eeff'
-  if(index<4){
+  if(sensory?index>=8:index<4){
    c.fillText('右',23,24);c.fillText('左',127,24);c.fillText('正面观',75,232)
    silhouette('M75 44C43 4 0 48 10 85Q22 129 58 104H92C141 139 164 54 120 37Q96 22 75 44Z','#945474','#ffc4be',3)
    silhouette('M57 94H93L88 112Q110 133 86 147L84 201H66L64 147Q40 133 62 112Z','#8372a0','#cfbbf2',2)
-   c.strokeStyle='#9bc0fd';c.lineWidth=4;c.stroke(new Path2D('M42 44Q72 88 68 146L68 163L82 181V201'))
-   c.strokeStyle='#ffd26a';c.lineWidth=5;c.stroke(new Path2D('M108 44Q78 88 82 146L82 163L68 181V201'))
-  }else if(index<9){
+   if(sensory){
+    c.strokeStyle='#6aeae3';c.lineWidth=5;c.stroke(new Path2D('M67 200V168L83 149V116Q85 76 108 44'))
+    silhouette('M56 175Q55 153 68 154Q79 157 74 177Z','#a476a9','#ffddd8',2)
+    silhouette('M76 89Q70 62 88 65Q101 68 95 87Z','#a476a9','#ffddd8',2)
+   }else{
+    c.strokeStyle='#9bc0fd';c.lineWidth=4;c.stroke(new Path2D('M42 44Q72 88 68 146L68 163L82 181V201'))
+    c.strokeStyle='#ffd26a';c.lineWidth=5;c.stroke(new Path2D('M108 44Q78 88 82 146L82 163L68 181V201'))
+   }
+  }else if(sensory?index>=2:index<9){
    c.fillText('后',94,21);c.fillText('前',94,116);c.fillText('右手',99,224)
    silhouette('M45 62C45 16 141 16 141 62C141 99 45 108 45 62Z','#8b90aa','#dbebff',3)
    silhouette('M66 41L93 62L120 41L111 64Q130 84 108 82L93 70L78 82Q56 84 75 64Z','#795276','#f7b1b9',2)
    silhouette('M18 180V207L10 216L17 222L14 236L38 232L46 211L35 184Z','#754558','#ffb289',2)
-   c.strokeStyle='#9bc0fd';c.lineWidth=3;c.stroke(new Path2D('M62 44Q24 33 23 69M11 113L37 95L48 112'))
-   c.strokeStyle='#ffd26a';c.lineWidth=5;c.stroke(new Path2D('M58 53L77 74L56 85Q35 81 23 69L37 95L39 127L42 148L31 196L19 210'))
+   if(sensory){
+    c.strokeStyle='#dda6a4';c.lineWidth=3;c.stroke(new Path2D('M24 69Q46 94 71 76M17 108L34 94L51 104'))
+    silhouette('M31 45Q44 35 51 50Q51 64 33 63Z','#a476a9','#ffddd8',2)
+    c.strokeStyle='#6aeae3';c.lineWidth=5;c.stroke(new Path2D('M21 230L29 204L33 180L32 128L20 104L34 94L24 69Q40 43 58 40L79 42M39 52L46 58'))
+   }else{
+    c.strokeStyle='#9bc0fd';c.lineWidth=3;c.stroke(new Path2D('M62 44Q24 33 23 69M11 113L37 95L48 112'))
+    c.strokeStyle='#ffd26a';c.lineWidth=5;c.stroke(new Path2D('M58 53L77 74L56 85Q35 81 23 69L37 95L39 127L42 148L31 196L19 210'))
+   }
+  }else if(sensory){
+   c.fillText('右手指腹',75,26);c.fillText('感觉纤维',75,233)
+   silhouette('M10 49Q73 33 140 49V202H10Z','#a65d70','#ffcebb',2)
+   silhouette('M10 49Q73 33 140 49V139Q115 176 106 112Q100 52 75 65Q47 54 41 119Q36 174 10 139Z','#d69578','#ffe2cb',2)
+   silhouette('M55 123C53 58 98 57 95 123Q90 163 75 163Q56 163 55 123Z','#674c77','#fbcea2',2)
+   c.strokeStyle='#ecbb92';c.lineWidth=6
+   for(let y=94;y<=145;y+=12)c.stroke(new Path2D('M62 '+y+'H88'))
+   c.strokeStyle='#6aeae3';c.lineWidth=4;c.stroke(new Path2D('M75 204V155L87 136L62 124L89 112L62 100L84 86'))
   }else{
    c.fillText('运动轴突',75,26);c.fillText('肌纤维',75,233)
    silhouette('M64 37H86V68H64ZM64 78H86V110H64Z','#5fa6b1','#a7e3ea',3)
@@ -804,7 +868,10 @@ function drawLocator(name,kind=-1,index,u,dir=1,lung=1,mouth=false){
    c.strokeStyle='#ffd26a';c.lineWidth=5;c.stroke(new Path2D('M75 37V123M75 167H15M75 167H135'))
    c.strokeStyle='#5bfcfe';c.stroke(new Path2D('M56 148H61M75 148H80M89 148H94'))
   }
-  const pin=[[108,44],[105,49],[98,65],[88,82],[82,108],[82,130],[82,156],[75,172],[68,191],
+  const pin=sensory?[[75,41],[50,90],[75,81],[66,106],[78,118],[75,183],
+   [21,230],[29,204],[33,180],[32,152],[32,129],[23,110],[20,103],[25,100],[34,94],[28,80],[24,69],[33,58],[46,58],[39,52],[55,41],[79,42],[90,40],[80,32],
+   [64,175],[67,169],[66,161],[70,164],[75,158],[83,122],[91,84],[86,80],[86,74],[96,71],[101,58],[106,48],[108,44]]:
+   [[108,44],[105,49],[98,65],[88,82],[82,108],[82,130],[82,156],[75,172],[68,191],
    [78,77],[65,60],[69,65],[76,73],[55,84],[26,71],[31,83],[37,95],[37,102],[38,113],[39,128],[42,148],[31,196],[25,203],[19,210],
    [75,39],[82,48],[65,61],[75,73],[77,145],[75,120],[81,136],[75,149],[74,156],[86,156],[77,178],[116,167]]
   mark(...pin[stopIndex(anatomyStops[kind],index,u)])
@@ -4287,6 +4354,98 @@ const specimens = [
     ],
     source: 'https://histology.leeds.ac.uk/home/urinary/renal_corpuscle/',
   },
+  {
+    name: '心脏 CT · 四个心腔', pack: 'heartbeat', context: '', view: [0.58, 0.22],
+    steps: [
+      ['右心室血池', 'HB0002', '正面看，哪个心腔在前方，占据心脏前面的大部分？', '图里显示的是心腔内血液所占的空间。右心室向肺动脉送血。'],
+      ['左心室血池', 'HB0001', '哪一侧心室向下延伸至心尖附近？', '左心室把血液泵入主动脉。这里隐去了左心室心肌，可以直接比较两侧室腔的形状。'],
+      ['右心房血池', 'HB0004', '转到人体右侧，找右心室上方接收体循环回流的心腔。', '右心房接收来自上下腔静脉和冠状窦的血液，经三尖瓣通向右心室。'],
+      ['左心房血池', 'HB0003', '旋转到背面，找接收肺静脉血的心腔。', '左心房位于心脏后方，经二尖瓣通向左心室。回到解剖图，点播放可比较各时相。'],
+    ],
+    source: 'https://www.nhlbi.nih.gov/health/heart/blood-flow',
+  },
+  {
+    name: '心脏 CT · 大动脉与心肌', pack: 'heartbeat', context: '', view: [-0.92, 0.72],
+    steps: [
+      ['左心室心肌', 'HB0005', '哪一层厚壁包围着左心室腔？', '只显示左心室心肌，其他心腔的肌壁没有单独分割。'],
+      ['升主动脉腔', 'HB0006', '从左心室向上找通向体循环的大动脉。', '这里包括主动脉根部和一段升主动脉，主动脉弓超出了扫描范围。'],
+      ['肺动脉腔', 'HB0007', '从右心室发出、经过升主动脉前方的血管是哪一条？', '肺动脉把血送往肺。图中只包含门控扫描覆盖的一段。'],
+      ['降主动脉腔', 'HB0008', '在心脏后方找一段上下走向、看起来独立的血管。', '这段胸主动脉通过主动脉弓与升主动脉相连。扫描没拍全中间部分，所以模型保留了断开的位置。'],
+    ],
+    source: 'https://www.nhlbi.nih.gov/health/heart/blood-flow',
+  },
+  {
+    name: '肝内的门静脉与肝静脉', pack: 'liver', context: 'LV0016', view: [0.36, 0.39],
+    steps: [
+      ['门静脉主干及汇入段', 'LV0010', '找从肝下方向上，分出左右两支的静脉。', '门静脉把消化道等处的静脉血送到肝。这里主干和部分汇入段一起标记。'],
+      ['门静脉右支', 'LV0012', '从主干的分叉处沿人体右侧追踪。', '右支在右半肝内继续分支，把血液送入相应的区域。'],
+      ['门静脉左支', 'LV0011', '在主干另一侧，哪组分支通向左半肝？', '门静脉左支朝左半肝延伸。可回到肝段与门静脉的组合，对照它与肝实质的位置。'],
+      ['肝静脉三支', 'LV0013 LV0014 LV0015', '另外三组血管从肝内汇向同一大血管，点其中一支。', '肝左、中、右静脉将肝内血液引向下腔静脉，在这里分别保留各自的分支。'],
+      ['下腔静脉', 'LV0017', '在肝后方，找接收肝静脉的粗大血管。', '这段下腔静脉沿肝后方上行，血液再向右心房回流。'],
+    ],
+    source: 'https://www.openanatomy.org/atlas-pages/atlas-spl-liver.html',
+  },
+  {
+    name: '肝段 CT · 下方看左右半肝', pack: 'liver', context: 'LV0004 LV0005 LV0008 LV0009', view: [0.15, -1.16],
+    steps: [
+      ['尾状叶（第 I 段）', 'LV0001', '从下往上看，肝脏中间偏后的独立小块在哪里？', '尾状叶位于肝脏后方，邻近下腔静脉，在这张图谱中标为第 I 段。'],
+      ['左外上段（第 II 段）', 'LV0002', '沿人体左侧找到最靠外侧、靠近膈的一段。', '第 II、III 段属于左外侧区。这个视角下，两者在左叶外侧相邻。'],
+      ['左外下段（第 III 段）', 'LV0003', '紧邻第 II 段，哪一块更靠肝脏下缘和前方？', '第 III 段位于左外侧区下方。转回前面，可以和第 II 段比较上下关系。'],
+      ['右前下段（第 V 段）', 'LV0006', '在右半肝，找与胆囊窝相邻、位于前下方的一段。', '第 V 段和第 VIII 段同属右前区，第 V 段在下方。'],
+      ['右后下段（第 VI 段）', 'LV0007', '沿着右半肝的下缘往后走，找位于后下方的一段。', '第 VI 段和第 VII 段同属右后区，第 VI 段在下方。'],
+    ],
+    source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6106153/',
+  },
+  {
+    name: '密质骨里的通道', pack: 'osteon', context: 'OS0007 OS0010', view: [-0.13, 0.31],
+    steps: [
+      ['中央管小动脉', 'OS0021', '在两条纵向中央管里，找连向动脉分支的细管。', '中央管内有血管、神经和结缔组织。这里把小动脉和两个中央管间的横向分支分开着色。'],
+      ['穿通管动脉分支', 'OS0024', '哪组横向分支和上一题的纵行动脉直接相接？', '这些分支沿穿通管把不同中央管之间以及骨膜侧的动脉连接起来。'],
+      ['小静脉及其分支', 'OS0022 OS0025', '哪条血管也有横支、和小动脉并行？', '小静脉收集回流的血液。动静脉都可经过中央管与穿通管。'],
+      ['神经纤维及其分支', 'OS0023 OS0026', '错开角度看，哪组最细的线条跟着血管一起走？', '神经随血管进入骨内。图中省略了更细的分支。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab04/bone/',
+  },
+  {
+    name: '骨髓里的幼红细胞岛', pack: 'marrow', context: '', view: [0.15, 0.27],
+    steps: [
+      ['中央巨噬细胞', 'MA0022', '哪一个分枝较多的大细胞位于岛的中央？', '幼红细胞围绕中央巨噬细胞聚集。中央巨噬细胞能帮助清除排出的细胞核。'],
+      ['较早期的幼红细胞', 'MA0023', '在围绕中央的两群细胞中，找较大的那一类。', '红系细胞在成熟过程中通常逐渐变小，细胞核越来越致密。颜色用来区分阶段。'],
+      ['较晚期的幼红细胞', 'MA0024', '同一圈细胞里，较小的是哪一群？', '这些较晚阶段的幼红细胞仍有细胞核。成熟红细胞没有细胞核。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab07/hematopoiesis/',
+  },
+  {
+    name: '骨髓血窦里的细胞', pack: 'marrow', context: '', view: [0.15, 0.27],
+    steps: [
+      ['成熟红细胞', 'MA0013', '在血窦里找中间略凹的圆盘形细胞。', '成熟红细胞是双凹圆盘状，能携带氧。这里隐藏了血窦壁以便查看。'],
+      ['中性粒细胞', 'MA0014', '比红细胞大、近似球形的白细胞在哪里？', '中性粒细胞的细胞核可以分成数叶。回到血窦组合可分开查看胞体和核。'],
+      ['血小板', 'MA0019', '找明显比红细胞小的细胞碎片。', '血小板来源于巨核细胞的胞质。模型保留了部分血小板并放大了它们。'],
+      ['前血小板突起', 'MA0018', '从血窦外伸进来的细长分枝是哪一个？', '巨核细胞的突起伸入血窦，可以进一步释放血小板。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab07/hematopoiesis/',
+  },
+  {
+    name: '淋巴结内的流动顺序', pack: 'node', context: '', view: [0.21, 0.14],
+    steps: [
+      ['输入淋巴管', 'LN0012', '从淋巴结凸面进入的几条管道在哪里？', '多条输入淋巴管穿过被膜，把淋巴液送至被膜下窦。'],
+      ['被膜下窦', 'LN0002', '沿着淋巴结外缘，找到从输入管接住淋巴液的空间。', '被膜下窦沿浅层皮质外侧分布，也叫边缘窦。'],
+      ['皮质淋巴窦', 'LN0011', '淋巴液顺着哪些细窦从边缘向深部流？', '这些窦位于小梁旁边，连通被膜下窦和髓窦。'],
+      ['髓窦', 'LN0014', '在门部附近，哪组窦汇集从皮质流来的淋巴液？', '髓窦位于髓索之间，向淋巴结门处的输出淋巴管汇集。'],
+      ['输出淋巴管', 'LN0016', '在凹陷的门部，淋巴液从哪一条管道离开？', '输出淋巴管从淋巴结门离开，淋巴液还可以继续流向下一站淋巴结。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab08/lymph-nodes/',
+  },
+  {
+    name: '淋巴结门与血管', pack: 'node', context: 'LN0016', view: [0.21, 0.14],
+    steps: [
+      ['淋巴结门', 'LN0006', '底部三条管道出入的凹陷处，哪块组织围绕着管道？', '淋巴结门有结缔组织，动脉从这里进入，静脉和输出淋巴管从这里离开。'],
+      ['门部动脉及其分支', 'LN0018', '沿着门部的血管，找向结内分出小支的一组。', '动脉的分支进入结内，供应淋巴组织。它与灰色的输出淋巴管属于不同的系统。'],
+      ['高内皮微静脉', 'LN0021', '在较细血管和静脉之间找较短的一段。', '高内皮微静脉的内皮细胞比较高，是许多淋巴细胞从血液进入淋巴结的地方。'],
+      ['门部静脉及其属支', 'LN0019', '哪些血管把血液汇集后经门部送出？', '静脉收集毛细血管床的回流。不同颜色仅用于标出这几组管道。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab08/lymph-nodes/',
+  },
 ]
 
 // Intersect triangles, joining contours only along shared mesh edges.
@@ -4411,6 +4570,8 @@ function atlasReference(k=voyage?.kind,i=voyage?.index,label=$('#name').textCont
   心肌毛细血管:'心室壁',肝内胆管:'右肝管',胆总管:'胆总管',胰腺小导管:'胰腺',主胰管:'胰管'
  }
  let ref=anchors[name]??name
+ if(k===21)ref=({右食指指腹:'角质层',机械感受末梢:'皮肤感觉神经纤维',Aβ传入纤维:'皮肤感觉神经纤维',右指掌侧总神经:'右正中神经指掌侧总支',右腕管:'右腕屈肌支持带',右臂丛中干前股:'右臂丛中干前股',右脊神经节:'右脊神经节',右侧后根:'右脊神经后根',右侧薄束:'薄束',左内侧丘系:'脑桥',左内囊后肢感觉纤维:'左内囊',丘脑皮质投射:'左内囊'})[name]||
+  ['真皮乳头层','真皮乳头层','右正中神经指掌侧固有支','右正中神经','右臂丛中干','右臂丛根','右脊神经节','楔束','延髓','延髓','左丘脑','左中央后回'][i]
  if(k===20)ref=({左大脑脚底:'左大脑脚底',左延髓锥体:'左延髓锥体',右皮质脊髓侧束:'皮质脊髓侧束',右臂丛下干前股:'右臂丛下干前股',右手第一骨间背侧肌:'右手骨间背侧肌'})[name]||
   ['左中央前回','左内囊','脑桥','延髓','脊髓前角','右脊神经前根','右臂丛下干','右尺神经','右尺神经深支','右尺神经深支','右手骨间背侧肌','右手骨间背侧肌'][i]
  if(k===19)ref='肝第Ⅶ段'
@@ -4454,6 +4615,12 @@ function bodyAtlas(){
 <p><a href="https://doi.org/10.6084/m9.figshare.31239889.v5" target="_blank" rel="noopener">DentVoxel v5</a>，You Zhou, Yan Xu, Mihai-Adrian Tarce（2026），CC BY 4.0。<a href="https://doi.org/10.1038/s41597-026-08868-8" target="_blank" rel="noopener">Zhou, Y., Xu, Y., Khalil, B. et al. Scientific Data</a>。从一份匿名成人锥形束 CT 分割标注（0034）提取 38 个曲面，平滑、简化并着色。上颌局部截断，牙龈、牙周膜、牙髓和下颌管内神经血管未单列。独立单根牙剖面来自另一标本。</p>
 <p><a href="https://doi.org/10.5281/zenodo.13893419" target="_blank" rel="noopener">NasalSeg</a> · Yichi Zhang，Jing Wang，Tan Pan，Quanlin Jiang，Jingjie Ge，Xin Guo，Chen Jiang，Jie Lu，Jianning Zhang，Xueling Liu，Mei Tian，Yuan Qi，Yuan Cheng，Chuantao Zuo，CC BY 4.0。<a href="https://doi.org/10.1038/s41597-024-04176-1" target="_blank" rel="noopener">数据论文</a>。 同一名成人的左右鼻腔、鼻咽和两侧上颌窦。彩色曲面勾勒腔内空间，可隐藏上颌窦查看两侧鼻腔如何在后方通向鼻咽。已提取分割表面、平移转向、平滑量化并加中文标注。鼻咽下端在标注边缘截止。上颌窦口、部分狭窄通道在标注中不连续，不能据此判断通气状态。未单独标出鼻甲、鼻中隔、其他鼻窦、骨壁或黏膜。</p>
 <p><a href="https://doi.org/10.5281/zenodo.20414338" target="_blank" rel="noopener">MR-Eye v3</a> · Jaime Barranco Hernandez，Adrian Konstantin Luyken，Philipp Stachs，Oscar Esteban，Yasser Aleman-Gomez，Felix Streckenbach，Oliver Stachs，Sonke Langner，Benedetta Franceschiello，Meritxell Bach Cuadra，CC BY 4.0。<a href="https://doi.org/10.1371/journal.pone.0352257" target="_blank" rel="noopener">数据论文</a>。© 2024 Medical Image Analysis Laboratory, Department of Radiology, Lausanne University Hospital (CHUV) and University of Lausanne (UNIL), Lausanne, Switzerland &amp; CIBM Center for Biomedical Imaging. 1,210 名健康成人的右眼眶 MRI 群体图谱。可分别观察晶状体、眼球、视神经局部、四条直肌和肌锥内外脂肪。建议先隐藏脂肪，再从后方查看视神经与四条直肌。已提取分割表面、平移转向、平滑量化并加中文标注。这是一份群体平均模板的人工分割，个体形态会有差异。未分割斜肌、眼球壁各层、眼眶骨壁及完整视路，局部肌腱附着和脂肪边界仅供示意。</p>
+<p><a href="https://github.com/Project-MONAI/monai-physio/blob/7eb0fe9a952d5f63c9b8763393572d07fa96e7af/data/Duke-Heart-4DLabelmaps/README.md" target="_blank" rel="noopener">Duke Heart 4D Labelmaps</a> · Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University. CC BY · <a href="https://doi.org/10.1002/mp.17945" target="_blank" rel="noopener">Malin 等，Medical Physics，2025</a>。从同一例门控 CT 的 10 个时相独立提取、简化并标注，按原时相循环慢放，未在帧间补形。四腔血池与大动脉是腔内空间，仅显示左心室心肌。主动脉弓在扫描范围外，血管可被截断。分割存在空隙和重叠，画面中的相对大小由各心腔标签体素数与该腔最大值比较，仅供教学，不可推算心率或诊断。</p>
+<p><a href="https://doi.org/10.6084/m9.figshare.26878867.v6" target="_blank" rel="noopener">AirRC Dataset v6</a> · Jian Liu, Zheng Zhang, Bing Niu, Shuai Kang, Juan Ren, Lei Wang, Kai Xu，<a href="https://doi.org/10.1038/s41597-025-06074-6" target="_blank" rel="noopener">Scientific Data，2025</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。原影像来自 <a href="https://doi.org/10.1016/j.media.2017.06.015" target="_blank" rel="noopener">LUNA16</a> 和 <a href="https://doi.org/10.1118/1.3528204" target="_blank" rel="noopener">LIDC-IDRI</a>。使用一例成人胸部 CT 的公开分割，按主连通区重建、平滑、减面、配色及翻译。气道腔和壁经形态学估算，壁厚不代表实测值。只展示部分可见血管和气道，未包含肺实质。</p>
+<p><a href="https://www.openanatomy.org/atlas-pages/atlas-spl-liver.html" target="_blank" rel="noopener">SPL Liver Atlas</a> · M. Jakab, S. Pujol, K. Shaffer, R. Kikinis，2014。根据原始标签重新提取、平滑和简化曲面，调整配色并添加中英文标注。原图谱未说明个体年龄和健康状况，肾脏和部分大血管仅见局部。仅供教学。</p>
+<details><summary>肝脏图谱改编及许可全文</summary><div id="splNotice" lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></details>
+<p>淋巴结的剖面将血管、淋巴通道和免疫细胞分开显示。参考<a href="https://histologylab.ctl.columbia.edu/lab08/lymph-nodes/" target="_blank" rel="noopener">淋巴结组织学</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7063836/" target="_blank" rel="noopener">淋巴结内细胞定位</a>。细胞已放大，滤泡数量和位置随个体与免疫活动变化。</p>
+<p>密质骨与松质骨为独立放大示意。骨单位剖开后显示骨陷窝与骨细胞，细小管道已加粗。红骨髓显示血窦及部分造血细胞，细胞数量、比例和间距经过简化。参考哥伦比亚大学的<a href="https://histologylab.ctl.columbia.edu/lab04/bone/" target="_blank" rel="noopener">骨组织</a>和<a href="https://histologylab.ctl.columbia.edu/lab07/hematopoiesis/" target="_blank" rel="noopener">造血组织</a>，以及<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9293977/" target="_blank" rel="noopener">巨核细胞相关资料</a>。</p>
 <p>骨骼肌放大剖面展示平行肌束、结缔组织、肌纤维内的横纹和一处神经肌接头。各部位放大比例有差异。<a href="https://histologylab.ctl.columbia.edu/lab06/skeletal-muscle/" target="_blank" rel="noopener">骨骼肌组织学</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4888529/" target="_blank" rel="noopener">微循环</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK470413/" target="_blank" rel="noopener">神经肌接头</a>。</p>
 <p>肌节滑行演示按<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5793755/" target="_blank" rel="noopener">肌肉收缩综述</a>、<a href="https://histology.siu.edu/ssb/muscle.htm" target="_blank" rel="noopener">肌组织图谱</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6928692/" target="_blank" rel="noopener">肌丝排列示意</a>制作。仅示意两端向中线靠近及重叠范围的变化，数量、长度和步数用来讲解。未模拟横桥循环及张力。</p>
 <p>视网膜放大模型展示中央凹以外的有血管区域。中间的观察窗口用于展示连接，层厚、细胞间距和数量作了调整，暗光和亮光各选一条通路。<a href="https://histology.oit.duke.edu/NormalBody/EyeEar/EyeEar.html" target="_blank" rel="noopener">杜克大学眼组织学</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK11533/" target="_blank" rel="noopener">Webvision</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5968360/" target="_blank" rel="noopener">视杆与视锥通路</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5301488/" target="_blank" rel="noopener">血管分层</a>。</p>
@@ -4461,7 +4628,8 @@ function bodyAtlas(){
 <p>有毛薄皮局部为放大教学模型。各层、管径与细胞间距为便于观察而调整，没有逐一描绘所有细胞。<a href="https://histologylab.ctl.columbia.edu/lab10/skin-slides/" target="_blank" rel="noopener">哥伦比亚大学组织学</a> · <a href="https://ubwp.buffalo.edu/histology/integument-histology-notes/" target="_blank" rel="noopener">布法罗大学皮肤组织学</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482237/" target="_blank" rel="noopener">皮肤附属器</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6969866/" target="_blank" rel="noopener">皮肤血流</a>。</p>
 <p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> · NLM Visible Human · Allen Brain。Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for <a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">Female</a> / <a href="https://doi.org/10.48539/HBM833.WZWN.425" target="_blank" rel="noopener">Male</a>, v1.10. CC BY 4.0。两套器官模型共用 Allen 脑图谱，侧别按身体坐标校正，胎盘和淋巴结剖面独立展示。</p>
 <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></div>`)
- const files={"catalog":"catalog.bin?v=6931f9ac2359","bp":"bp.bin?v=8d446e60b41e","z":"z.bin?v=de9d548e0eb9","female10":"female10.bin?v=6a57c95e0e45","male10":"male10.bin?v=0aac2224a944","ear":"ear.bin?v=73f1772c070d","femaleBone":"femaleBone.bin?v=ed849d406dc9","maleBone":"maleBone.bin?v=e090769ab18b","femaleLeg":"femaleLeg.bin?v=fdaecf477054","maleLeg":"maleLeg.bin?v=35fad052400f","femaleScan":"femaleScan.bin?v=aa7607641b48","maleScan":"maleScan.bin?v=396f9bc811f2","femaleScanCT":"femaleScanCT.bin?v=19822119afcb","maleScanCT":"maleScanCT.bin?v=08823fc0aa78","skin":"skin.bin?v=26d63ac0b834","retina":"retina.bin?v=d2744ed5db08","pelvis":"pelvis.bin?v=f5e2cad31a27","head":"head.bin?v=4d9fda7969c8","orbit":"orbit.bin?v=ed9fe3c67c5c","muscle":"muscle.bin?v=22955edf8874","sarcomere":"sarcomere.bin?v=313074025ada","sarcomereMotion":"sarcomereMotion.bin?v=ef85926a696e","dentition":"dentition.bin?v=2161aeed4ac5","tract":"tract.bin?v=9ffcdf31d818","glomerulus":"glomerulus.bin?v=93a032e1dfdc","tooth":"tooth.bin?v=36ea32c107cc","valve":"valve.bin?v=dc416232ef44","valveMotion":"valveMotion.bin?v=87aa46a5230b"}
+ $('#splNotice').textContent="All or portions of this licensed product (such portions are the “Software”) have been obtained under license from The Brigham and Women’s Hospital, Inc. and are subject to the following terms and conditions:\n\nPART B. DOWNLOADING AGREEMENT License from Brigham with Right to Sublicense (“Software License”).\n\n1. As used in this Software License, “you” means the individual downloading and/or using, reproducing, modifying, displaying and/or distributing the Software and the institution or entity which employs or is otherwise affiliated with such individual in connection therewith. The Brigham and Women’s Hospital, Inc. (“Brigham”) hereby grants you, with right to sublicense, with respect to Brigham’s rights in the software, and data, if any, which is the subject of this Software License (collectively, the “Software”), a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software, provided that:\n(a) you accept and adhere to all of the terms and conditions of this Software License;\n(b) in connection with any copy of or sublicense of all or any portion of the Software, all of the terms and conditions in this Software License shall appear in and shall apply to such copy and such sublicense, including without limitation all source and executable forms and on any user documentation, prefaced with the following words: “All or portions of this licensed product (such portions are the “Software”) have been obtained under license from The Brigham and Women’s Hospital, Inc. and are subject to the following terms and conditions:”\n(c) you preserve and maintain all applicable attributions, copyright notices and licenses included in or applicable to the Software;\n(d) modified versions of the Software must be clearly identified and marked as such, and must not be misrepresented as being the original Software; and\n(e) you consider making, but are under no obligation to make, the source code of any of your modifications to the Software freely available to others on an open source basis.\n\n2. The license granted in this Software License includes without limitation the right to (i) incorporate the Software into proprietary programs (subject to any restrictions applicable to such programs), (ii) add your own copyright statement to your modifications of the Software, and (iii) provide additional or different license terms and conditions in your sublicenses of modifications of the Software; provided that in each case your use, reproduction or distribution of such modifications otherwise complies with the conditions stated in this Software License.\n\n3. This Software License does not grant any rights with respect to third party software, except those rights that Brigham has been authorized by a third party to grant to you, and accordingly you are solely responsible for (i) obtaining any permissions from third parties that you need to use, reproduce, make derivative works of, display and distribute the Software, and (ii) informing your sublicensees, including without limitation your end-users, of their obligations to secure any such required permissions.\n\n4. The Software has been designed for research purposes only and has not been reviewed or approved by the Food and Drug Administration or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any commercialization of the Software is at the sole risk of the party or parties engaged in such commercialization. You further agree to use, reproduce, make derivative works of, display and distribute the Software in compliance with all applicable governmental laws, regulations and orders, including without limitation those relating to export and import control.\n\n5. The Software is provided “AS IS” and neither Brigham nor any contributor to the software (each a “Contributor”) shall have any obligation to provide maintenance, support, updates, enhancements or modifications thereto. BRIGHAM AND ALL CONTRIBUTORS SPECIFICALLY DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL BRIGHAM OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY RELATED TO THE SOFTWARE, EVEN IF BRIGHAM OR ANY CONTRIBUTOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS, DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO INDEMNIFY AND HOLD HARMLESS BRIGHAM AND ALL CONTRIBUTORS FROM AND AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS ARISING THEREFROM.\n\n6. None of the names, logos or trademarks of Brigham or any of Brigham’s affiliates or any of the Contributors, or any funding agency, may be used to endorse or promote products produced in whole or in part by operation of the Software or derived from or based on the Software without specific prior written permission from the applicable party.\n\n7. Any use, reproduction or distribution of the Software which is not in accordance with this Software License shall automatically revoke all rights granted to you under this Software License and render Paragraphs 1 and 2 of this Software License null and void.\n\n8. This Software License does not grant any rights in or to any intellectual property owned by Brigham or any Contributor except those rights expressly granted hereunder.\n\nPART C. MISCELLANEOUS This Agreement shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts without regard to principles of conflicts of law. This Agreement shall supercede and replace any license terms that you may have agreed to previously with respect to Slicer.\n\nModified educational data based on SPL Liver Atlas, February 2014.\nOriginal authors: M. Jakab, S. Pujol, K. Shaffer, R. Kikinis.\nOther contributors: Matthew D’Artista, Alex Kikinis, Tobias Penzkofer.\nSurgical Planning Laboratory, Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA, USA.\nDepartment of Radiology, Boston Medical Center, Boston, MA, USA.\nOriginal data: https://www.openanatomy.org/atlas-pages/atlas-spl-liver.html\nLicense: https://www.openanatomy.org/atlas-pages/slicer-license.html\n3D Slicer Contribution and Software License Agreement, Version 1.0 (December 20, 2005), Parts B and C.\n\nNew surfaces were extracted from the original label map, smoothed, simplified, recentered, annotated in Chinese and English, recolored and compressed. The modified model is for educational visualization only. It is not the original SPL Liver Atlas. No endorsement by the original authors, institutions or funding agencies is implied.\n"
+ const files={"catalog":"catalog.bin?v=282852f517ee","bp":"bp.bin?v=8d446e60b41e","z":"z.bin?v=de9d548e0eb9","female10":"female10.bin?v=6a57c95e0e45","male10":"male10.bin?v=0aac2224a944","ear":"ear.bin?v=73f1772c070d","femaleBone":"femaleBone.bin?v=ed849d406dc9","maleBone":"maleBone.bin?v=e090769ab18b","femaleLeg":"femaleLeg.bin?v=fdaecf477054","maleLeg":"maleLeg.bin?v=35fad052400f","femaleScan":"femaleScan.bin?v=aa7607641b48","maleScan":"maleScan.bin?v=396f9bc811f2","femaleScanCT":"femaleScanCT.bin?v=19822119afcb","maleScanCT":"maleScanCT.bin?v=08823fc0aa78","skin":"skin.bin?v=26d63ac0b834","retina":"retina.bin?v=d2744ed5db08","pelvis":"pelvis.bin?v=f5e2cad31a27","head":"head.bin?v=4d9fda7969c8","orbit":"orbit.bin?v=ed9fe3c67c5c","muscle":"muscle.bin?v=22955edf8874","osteon":"osteon.bin?v=e4e600fb0470","marrow":"marrow.bin?v=e87c9e0ee063","node":"node.bin?v=9b00a8bcbc67","liver":"liver.bin?v=e40bf3a9ccf8","pulmonary":"pulmonary.bin?v=dd5c9890e149","heartbeat":"heartbeat.bin?v=220892a9177b","heartbeatMotion":"heartbeatMotion.bin?v=8b2f684962e7","sarcomere":"sarcomere.bin?v=313074025ada","sarcomereMotion":"sarcomereMotion.bin?v=ef85926a696e","dentition":"dentition.bin?v=2161aeed4ac5","tract":"tract.bin?v=9ffcdf31d818","glomerulus":"glomerulus.bin?v=93a032e1dfdc","tooth":"tooth.bin?v=36ea32c107cc","valve":"valve.bin?v=dc416232ef44","valveMotion":"valveMotion.bin?v=87aa46a5230b"}
  const model=new T.Scene(),cam=new T.OrthographicCamera(-500,500,900,-900,1,7000)
  const key=new T.DirectionalLight(0xfff1df,2.06),rim=new T.DirectionalLight(0x89daff,2.2)
  key.position.set(-4,7,6);rim.position.set(4,2,-5)
@@ -4474,7 +4642,7 @@ function bodyAtlas(){
   color:i===4?0xffbd42:0xffffff,emissive:i===4?0x662701:0,vertexColors:i!==4,shininess:19,specular:0x253344,
   side:opacity===1?T.DoubleSide:T.FrontSide,transparent:opacity!==1,opacity,depthWrite:opacity===1
  }))
- const packs={bp:'男性全身 · BodyParts3D',z:'男性全身 · Z-Anatomy',female10:'女性器官 · HRA',male10:'男性器官 · HRA',femaleScan:'女性躯干 · CT',maleScan:'男性躯干 · CT',femaleBone:'女性骨骼 · CT',maleBone:'男性骨骼 · CT',femaleLeg:'女性下肢 · 肌骨',maleLeg:'男性下肢 · 肌骨',ear:'中耳与内耳 · OpenEar',valve:'三尖瓣闭合 · 模拟',tract:'脑白质纤维束 · 扩散成像',glomerulus:'肾小球 · 放大模型',dentition:'恒牙列与颌骨 · 锥形束 CT',tooth:'单根牙 · 显微 CT',skin:'有毛薄皮 · 放大剖面',pelvis:'女性盆底与盆腔脏器',retina:'眼球壁与视网膜 · 放大剖面',head:'鼻腔与上颌窦 · CT',orbit:'右眼眶与眼外肌 · MRI',sarcomere:'肌节收缩 · 模拟',muscle:'骨骼肌纤维 · 放大剖面'}
+ const packs={bp:'男性全身 · BodyParts3D',z:'男性全身 · Z-Anatomy',female10:'女性器官 · HRA',male10:'男性器官 · HRA',femaleScan:'女性躯干 · CT',maleScan:'男性躯干 · CT',femaleBone:'女性骨骼 · CT',maleBone:'男性骨骼 · CT',femaleLeg:'女性下肢 · 肌骨',maleLeg:'男性下肢 · 肌骨',ear:'中耳与内耳 · OpenEar',valve:'三尖瓣闭合 · 模拟',tract:'脑白质纤维束 · 扩散成像',glomerulus:'肾小球 · 放大模型',dentition:'恒牙列与颌骨 · 锥形束 CT',tooth:'单根牙 · 显微 CT',skin:'有毛薄皮 · 放大剖面',pelvis:'女性盆底与盆腔脏器',retina:'眼球壁与视网膜 · 放大剖面',head:'鼻腔与上颌窦 · CT',orbit:'右眼眶与眼外肌 · MRI',sarcomere:'肌节收缩 · 模拟',muscle:'骨骼肌纤维 · 放大剖面',osteon:'密质骨与骨单位',marrow:'松质骨与红骨髓',node:'淋巴结 · 放大剖面',liver:'肝段与肝内血管 · CT',pulmonary:'气道与肺血管树 · CT',heartbeat:'心动周期 · 门控 CT'}
  const chart=$('#chart'),details=$('#details'),query=$('#query'),layersEl=$('#layers'),pack=$('#pack'),status=$('#modelStatus')
  const cut=$('#cut'),cutAt=$('#cutAt'),flip=$('#flip'),area=$('#regionView'),plane=new T.Plane()
  const slice=$('#slice'),crossInfo=$('#crossInfo')
@@ -4486,10 +4654,10 @@ function bodyAtlas(){
  const subset=new Set(),byId=new Map(),groups={},all=[],on=new Set(),hidden=new Set()
  for(const [label,keys]of [
   ['全身与系统',['bp','z','female10','male10']],
-  ['躯干 CT 与分层影像',['femaleScan','maleScan']],
+  ['断层影像与心动周期',['femaleScan','maleScan','heartbeat','liver','pulmonary']],
   ['骨骼、关节与肌肉',['femaleBone','maleBone','femaleLeg','maleLeg']],
   ['局部解剖',['pelvis','head','orbit','ear','dentition','tract']],
-  ['放大剖面与动态模型',['skin','retina','glomerulus','tooth','valve','muscle','sarcomere']]
+  ['放大剖面与动态模型',['skin','retina','glomerulus','tooth','valve','muscle','sarcomere','osteon','marrow','node']]
  ]){
   const group=document.createElement('optgroup')
   group.label=label
@@ -4502,9 +4670,9 @@ function bodyAtlas(){
  let w=1,h=1,dirty=true,raf=0,progress=0,flowTime=0,playing=true,clock=0
  let book,mesh,probe,loaded='',loading='',request,desiredId,visible=[],pin,reverse=false
  const current=()=>groups[pack.value]||[]
- const enlarged=()=>['glomerulus','tooth','skin','retina','muscle','sarcomere'].includes(pack.value)
+ const enlarged=()=>['glomerulus','tooth','skin','retina','muscle','sarcomere','osteon','marrow','node'].includes(pack.value)
  const localAxes=()=>enlarged()||pack.value==='ear'||pack.value==='valve'
- const localPack=()=>localAxes()||!!scan()||['dentition','tract','pelvis','orbit','head'].includes(pack.value)||pack.value.endsWith('Leg')
+ const localPack=()=>localAxes()||!!scan()||['dentition','tract','pelvis','orbit','head','heartbeat','liver','pulmonary'].includes(pack.value)||pack.value.endsWith('Leg')
  const standalone=p=>p.type.endsWith('标本')
  const center=p=>p.box.getCenter(v())
  const get=id=>byId.get(id)||byId.get(book?.aliases[id])
@@ -4595,25 +4763,27 @@ function bodyAtlas(){
   if(standalone(p)&&/静脉/.test(c))return 0x4b93d4
   return colors[p.type]
  }
- const animated=()=>pack.value==='valve'||pack.value==='sarcomere'
+ const animated=()=>['valve','sarcomere','heartbeat'].includes(pack.value)
  const valveBar=$('#valveBar'),phaseAt=$('#phaseAt'),runValve=$('#runValve'),phaseLabel=$('#phaseLabel')
  let applyPhase,phaseStart=0
  function setPhase(i){
   phaseAt.value=i
   const phase=pack.value==='sarcomere'?(i===0?'舒张示意':i===20?'缩短末':'滑行缩短'):(i===0?'舒张末':i===20?'收缩末':'合拢模拟')
-  phaseLabel.textContent=phase+' '+i+'/20'
+  const beat=pack.value==='heartbeat'
+  phaseLabel.textContent=beat?'R–R '+i*10+'%':phase+' '+i+'/20'
   phaseAt.setAttribute('aria-valuetext',phaseLabel.textContent)
-  if(i===20)phaseStart=0
-  runValve.textContent=phaseStart?'暂停':i===20?'重播':'播放'
+  if(i===+phaseAt.max&&!beat)phaseStart=0
+  runValve.textContent=phaseStart?'暂停':!beat&&i===+phaseAt.max?'重播':'播放'
   if(loaded===pack.value)applyPhase?.(i)
  }
  phaseAt.oninput=()=>{phaseStart=0;setPhase(+phaseAt.value)}
  runValve.onclick=()=>{
-  const i=+phaseAt.value%20
+  const i=pack.value==='heartbeat'?+phaseAt.value:+phaseAt.value%20
   phaseStart=phaseStart?0:performance.now()-i*230
   setPhase(i)
  }
  $('#valveSide').onclick=()=>{
+  if(pack.value==='heartbeat'){showGroup(organ.value==='四个心腔'?'':'四个心腔');return}
   if(pack.value==='sarcomere'){
    yaw=Math.abs(Math.sin(yaw))>.87?0:Math.PI/2;pitch=0
    fit(isolated&&active?[active]:subset.size?[...subset]:current().filter(p=>!on.size||on.has(p.type)),1.16)
@@ -4643,7 +4813,7 @@ function bodyAtlas(){
   }
  }
  // All positions in a pack share one millimetre frame. Reuse the same buffers for every dissection.
- function loadGeometry(name,bytes,motion){
+ function loadGeometry(name,bytes,dynamic=false){
   const parts=groups[name],n=parts.reduce((s,p)=>s+p.count*3,0),m=parts.reduce((s,p)=>s+p.len,0)
   if(bytes.byteLength!==2*(n+m))throw Error('模型长度异常')
   if(mesh){
@@ -4675,9 +4845,7 @@ function bodyAtlas(){
   geo.setAttribute('color',new T.BufferAttribute(rgb,3,true))
   geo.setIndex(new T.BufferAttribute(idx,1).setUsage(T.DynamicDrawUsage))
   geo.computeVertexNormals();geo.computeBoundingSphere()
-  applyPhase=null
-  if(motion)applyPhase=prepareMotion(geo,motion)
-  else{
+  if(!dynamic){
    // Signed normal bytes keep a full pack within a phone's graphics budget.
    const normals=geo.attributes.normal.array,packed=new Int8Array(n)
    for(let i=0;i<n;i++)packed[i]=Math.round(normals[i]*127)
@@ -4696,7 +4864,7 @@ function bodyAtlas(){
   }else blob=await new Promise((resolve,reject)=>{
    const req=request=new XMLHttpRequest()
    req.open('GET',files[name]);req.responseType='blob';req.timeout=120000
-   req.onprogress=e=>{status.textContent='载入'+(name==='catalog'?'目录':name.endsWith('Motion')?'模拟动画':name.endsWith('ScanCT')?'CT 切片':packs[name])+' · '+(e.lengthComputable?Math.floor(100*e.loaded/e.total)+'%':(e.loaded/1e6).toFixed(1)+' MB')}
+   req.onprogress=e=>{status.textContent='载入'+(name==='catalog'?'目录':name==='heartbeatMotion'?'心动时相':name.endsWith('Motion')?'模拟动画':name.endsWith('ScanCT')?'CT 切片':packs[name])+' · '+(e.lengthComputable?Math.floor(100*e.loaded/e.total)+'%':(e.loaded/1e6).toFixed(1)+' MB')}
    req.onload=()=>req.status===200?resolve(req.response):reject()
    req.onerror=req.ontimeout=req.onabort=reject
    req.send()
@@ -4738,7 +4906,21 @@ function bodyAtlas(){
     if(bytes.byteLength!==2*x*y*z)throw Error('CT 长度异常')
     volume=new Uint8Array(bytes);status.hidden=true;setCut();return
    }
-   loadGeometry(name,bytes,motion)
+   if(name==='heartbeat'){
+    // Each gated phase has its own triangulation. Decode a fresh copy before changing indices in place.
+    let last=-1
+    applyPhase=i=>{
+     if(i===last)return
+     const [start,end,sizes]=book.beats[i]
+     groups.heartbeat.forEach((p,j)=>{p.count=sizes[2*j];p.len=sizes[2*j+1]})
+     loadGeometry(name,(i?motion:bytes).slice(start,end))
+     last=i
+     updateLayers()
+    }
+   }else{
+    loadGeometry(name,bytes,!!motion)
+    applyPhase=motion?prepareMotion(mesh.geometry,motion):null
+   }
    if(motion)applyPhase(+phaseAt.value)
    status.hidden=true;updateLayers()
    if(cut.value)frameCut()
@@ -4789,7 +4971,8 @@ function bodyAtlas(){
   atlas.classList.toggle('specimen',localPack()&&!scan())
   valveBar.hidden=!animated()||mode!=='parts'
   if(animated()){
-   phaseAt.setAttribute('aria-label',(name==='valve'?'三尖瓣闭合':'肌节收缩')+'模拟步数')
+   phaseAt.max=name==='heartbeat'?9:20
+   phaseAt.setAttribute('aria-label',name==='heartbeat'?'心电门控 CT 时相':(name==='valve'?'三尖瓣闭合':'肌节收缩')+'模拟步数')
    setPhase(0)
   }
   const local=localAxes()
@@ -4806,6 +4989,13 @@ function bodyAtlas(){
   area.value='0';cut.value='';reverse=false;setCut();reset()
  }
  function overview(p){
+  if(p.id==='PA0002'&&!cut.value)return -1
+  if(p.pack==='liver'){
+   if(p.type==='邻近器官'||p.id==='LV0023')return -1
+   if(p.type==='肝段'&&!cut.value)return 1
+   return 0
+  }
+  if(p.id==='HB0005'&&!cut.value)return 1
   if(p.pack==='dentition'&&p.type==='颌骨')return cut.value?0:1
   if(p.pack==='orbit'&&p.type==='眶脂肪')return -1
   if(p.pack==='orbit'&&p.id==='HD0101'&&!cut.value)return -1
@@ -4835,15 +5025,19 @@ function bodyAtlas(){
   if(mode==='parts'&&on.size&&!on.has(p.type))return -1
   if(standalone(p)&&!(active?.type===p.type||on.has(p.type)))return -1
   if(active&&standalone(active)&&active.type!==p.type)return -1
+  if(p.id==='PA0002'&&on.size&&!active&&!cut.value)return 1
+  if(p.pack==='liver'&&on.size&&!active)return 0
   if(active&&overview(p)!==-1)return on.size||subset.size||p.type===active.type?2:3
   if(subset.size){
+   if(p.id==='LN0002'&&organ.value==='淋巴液经过的通路')return 1
+   if(p.pack==='liver'&&p.type==='肝段'&&/静脉|半肝/.test(organ.value))return overview(p)
    if(p.pack==='ear'&&p.id>='E0010')return p.id==='E0013'?1:2
    if(p.pack==='pelvis'&&['骨盆与脏器','会阴膜与浅层肌','闭孔内肌与肛提肌腱弓'].includes(organ.value))return overview(p)
    if(p.pack==='orbit'){
     if(p.type==='眶脂肪')return p.id==='HD0105'?2:1
     if(p.id==='HD0102'&&!cut.value&&organ.value.includes('晶状体'))return 1
    }
-   if(['retina','muscle','sarcomere'].includes(p.pack))return overview(p)
+   if(['retina','muscle','sarcomere','osteon','marrow','node','heartbeat'].includes(p.pack))return overview(p)
    if(organ.value==='下颌骨与下颌管'&&p.type==='颌骨')return 1
    if(p.pack==='skin'&&/毛囊|毛球|开口|末梢|血管袢/.test(organ.value))return overview(p)
    if(['肺与支气管','气道与肺叶'].includes(organ.value)&&!p.cn.includes('气管'))return 1
@@ -4919,8 +5113,14 @@ function bodyAtlas(){
  function reset(){
   yaw=pitch=0
   if(cut.value&&cutBox){if(scan()&&!active&&!on.size&&!subset.size)cutBox=range(current());frameCut();return}
-  if(mode==='parts'&&['head','orbit','muscle','sarcomere'].includes(pack.value)){
+  if(mode==='parts'&&['head','orbit','muscle','sarcomere','osteon','marrow','node','heartbeat','liver','pulmonary'].includes(pack.value)){
    const name=organ.value||[...on][0]||''
+   if(pack.value==='pulmonary')[yaw,pitch]=[.22,.07]
+   if(pack.value==='liver')[yaw,pitch]=name==='肝段分区'||name==='肝段'||name==='肝与胆囊'?[.15,-1.22]:/静脉|血管/.test(name)?[.36,.39]:[-.48,.28]
+   if(pack.value==='heartbeat')[yaw,pitch]=/心腔|心房|左右心室/.test(name)?[.58,.22]:[-.92,.72]
+   if(pack.value==='osteon')[yaw,pitch]=name.includes('同心')?[0,1.48]:/中央管|间骨板/.test(name)?[0,0]:name.includes('小管')?[.29,.24]:[-.32,.43]
+   if(pack.value==='marrow')[yaw,pitch]=[.15,.27]
+   if(pack.value==='node')[yaw,pitch]=[.21,.14]
    if(pack.value==='head')[yaw,pitch]=name.startsWith('右')?[-1.24,.21]:name.startsWith('左')?[1.24,.21]:name==='左右上颌窦'?[0,0]:[.3,1.18]
    if(pack.value==='orbit')[yaw,pitch]=name==='眼球与晶状体'||name==='眼球'?[-1.18,.14]:[-2.75,.94]
    if(pack.value==='muscle')[yaw,pitch]=/接头|终板/.test(name)?[.17,.35]:/肌浆网/.test(name)?[.31,.22]:/肌纤维/.test(name)?[.39,.2]:[.56,.24]
@@ -5147,14 +5347,14 @@ function bodyAtlas(){
   左房:'左心房',右房:'右心房',左室:'左心室',右室:'右心室',左主干:'左冠状动脉主干',左冠:'左冠状动脉主干',右冠:'右冠状动脉主干',冠状静脉窦:'冠状窦',冠脉回旋支:'冠状动脉旋支',冠脉前降支:'冠状动脉前降支',
   肝:'肝脏',肺叶:'双肺',气道:'气管与支气管',胰腺管:'胰管',横膈膜:'膈肌',双肾:'双肾与肾区血管',肾盏:'肾盏、肾盂与输尿管',脑垂体:'垂体',扁桃腺:'扁桃体',牙:'牙齿与颌骨',门牙:'切牙',虎牙:'恒尖牙',犬齿:'恒尖牙',小舌头:'悬雍垂',
   眼白:'巩膜',眼珠:'眼球与眼外肌',视盘:'视神经盘',盲点:'视神经盘',视神经乳头:'视神经盘',黄斑区:'视网膜黄斑',耳咽管:'咽鼓管',耳蜗神经:'蜗神经',脊梁骨:'脊柱',肩袖:'肩带与肩袖',腋下:'腋窝',淋巴腺:'淋巴结群',四头肌:'股四头肌',膝盖软骨:'膝关节软骨',脚背:'足背',
-  肾脏:'肾',脑子:'脑部结构',脑袋:'头颅',脑:'脑部结构',大脑:'脑部结构',脑干:'脑干与小脑',头骨:'颅骨',颅脑:'脑部结构',
+  感觉交叉:'内侧丘系交叉',运动交叉:'锥体交叉',肾脏:'肾',脑子:'脑部结构',脑袋:'头颅',脑:'脑部结构',大脑:'脑部结构',脑干:'脑干与小脑',头骨:'颅骨',颅脑:'脑部结构',
   心脏:'心脏与冠脉',心肌:'心室壁',肺:'双肺',肺部:'双肺',血管:'动脉',冠脉:'冠状动脉',前降支:'冠状动脉前降支',回旋支:'冠状动脉旋支',
   脾脏:'脾',胃部:'胃',食道:'食管',舌头:'舌',胆管:'胆总管',胆胰:'胆道与胰管',门静脉:'肝门静脉',胰脏:'胰腺',子宫附件:'子宫及附件',乳房:'乳腺',
   耳朵:'外耳',耳膜:'鼓膜',耳蜗:'耳蜗与前庭',眼睛:'眼球与眼外肌',眼球:'眼球与眼外肌',眼角膜:'角膜',鼻子:'鼻腔与鼻窦',嗓子:'喉与咽',喉咙:'喉与咽',咽喉:'喉与咽',
   骨头:'骨',脊椎:'脊柱',小臂:'前臂骨',手肘:'肘关节',手腕:'腕骨',手掌:'掌骨',大腿骨:'股骨',胯骨:'髋骨',膝盖:'髌骨',膝盖骨:'髌骨',脚后跟:'跟骨',脚踝:'踝关节',
   手指:'指骨',脚趾:'趾骨',大拇指:'拇指',小拇指:'小指',无名指:'环指',食指:'示指',大脚趾:'拇趾',小脚趾:'第5趾',脚底:'足底',小腿肚:'腓肠肌',腹肌:'腹直肌',胸肌:'胸大肌'
  }
- const packTag={bp:'全身',z:'Z 图谱',female10:'女器官',male10:'男器官',ear:'耳标本',valve:'瓣膜模拟',tract:'脑纤维束',glomerulus:'肾小球',femaleBone:'女骨 CT',maleBone:'男骨 CT',femaleLeg:'女下肢',maleLeg:'男下肢',maleScan:'男躯干 CT',femaleScan:'女躯干 CT',tooth:'单根牙',skin:'皮肤',dentition:'恒牙列',pelvis:'女盆底',retina:'视网膜',head:'鼻腔 CT',orbit:'右眼眶',sarcomere:'肌节',muscle:'骨骼肌'}
+ const packTag={bp:'全身',z:'Z 图谱',female10:'女器官',male10:'男器官',ear:'耳标本',valve:'瓣膜模拟',tract:'脑纤维束',glomerulus:'肾小球',femaleBone:'女骨 CT',maleBone:'男骨 CT',femaleLeg:'女下肢',maleLeg:'男下肢',maleScan:'男躯干 CT',femaleScan:'女躯干 CT',tooth:'单根牙',skin:'皮肤',dentition:'恒牙列',pelvis:'女盆底',retina:'视网膜',head:'鼻腔 CT',orbit:'右眼眶',sarcomere:'肌节',muscle:'骨骼肌',osteon:'密质骨',marrow:'红骨髓',node:'淋巴结',liver:'肝脏 CT',pulmonary:'肺部 CT',heartbeat:'心脏 CT'}
  function partIntro(){
   if(depth){
    view.textContent='看深层 · 点选模型'
@@ -5164,10 +5364,16 @@ function bodyAtlas(){
   const text=organ.value||(on.size?[...on].join(' · '):packs[pack.value])
   view.textContent=text
   const n=subset.size||current().filter(p=>!on.size||on.has(p.type)).length
-  const note=scanMode.value?'拖动滑杆或逐层查看，点选标注区域看名称。金色轮廓标出选中结构。':flat?'拖动滑杆逐层查看，点选切片可查看名称。轮廓来自模型，开放边界只描线。':scan()?'同一标本的 CT 和三维分割。点「CT 切片」逐层查看，部分结构超出扫描范围。':pack.value.endsWith('Leg')?'同一标本中的骨、肌肉、韧带与软骨。可选关节近看，或隐藏表层肌肉。':pack.value.endsWith('Bone')?'保留 CT 扫描姿势。部分肘区有截断，未包含肋软骨。可对照另一标本的同名骨。':subset.size?'拖动模型观察相邻结构，选择剖面可以从内部查看。':on.size?'点选模型或列表中的名称。可隐藏遮挡的部件，也能叠加其他系统。':({
+  const note=pack.value==='heartbeat'&&!cut.value&&subset.size&&organ.value!=='心脏邻近大血管'?'曲线为所示心腔的分割体积相对自身峰值的变化。点选可切换，小屏点「大图」看曲线。':pack.value==='liver'&&organ.value==='肝段分区'&&!cut.value?'从下方观察肝脏。第 IV 段分成 IVa、IVb。点数字查看肝段，旋转可隐藏标记。':scanMode.value?'拖动滑杆或逐层查看，点选标注区域看名称。金色轮廓标出选中结构。':flat?'拖动滑杆逐层查看，点选切片可查看名称。轮廓来自模型，开放边界只描线。':scan()?'同一标本的 CT 和三维分割。点「CT 切片」逐层查看，部分结构超出扫描范围。':pack.value.endsWith('Leg')?'同一标本中的骨、肌肉、韧带与软骨。可选关节近看，或隐藏表层肌肉。':pack.value.endsWith('Bone')?'保留 CT 扫描姿势。部分肘区有截断，未包含肋软骨。可对照另一标本的同名骨。':subset.size?'拖动模型观察相邻结构，选择剖面可以从内部查看。':on.size?'点选模型或列表中的名称。可隐藏遮挡的部件，也能叠加其他系统。':({
    bp:'骨骼和肌肉已淡化。选择图层看细节，或直接在模型上点选。',
    z:'适合观察关节、韧带、颈部血管和淋巴结。此组未收录肾实质、耳蜗及前庭。',
    female10:'可查看子宫、卵巢、乳腺和肾内结构。胎盘、淋巴结剖面为独立标本。',
+   pulmonary:'同一例 CT 标出的气道、肺动脉树和肺静脉树。气道壁厚度按一个体素估计，管腔与管壁可分别查看，末端分支不完整。',
+   liver:'同一份 CT 的肝段、门静脉和肝静脉。第 IV 段分成上、下两区。选「肝段分区」可从下方观察，肝动脉和胆管未单独分割。',
+   heartbeat:'同一颗心脏的 10 个门控 CT 时相。拖动滑杆，对比心腔在心动周期内的大小。R–R 表示相邻两次心电 R 波的间隔。',
+   osteon:'骨单位沿中央管排列。剖去前半部可看见骨板、骨陷窝和穿通管。选择「骨陷窝与骨小管」放大骨细胞。',
+   node:'从凸面输入淋巴管进入被膜下窦，经皮质淋巴窦、髓窦，从门部输出。血液与淋巴各有通路。',
+   marrow:'骨小梁之间是红骨髓。选择「血窦内外」看血细胞，或打开「幼红细胞岛」观察中央巨噬细胞和周围的幼红细胞。',
    muscle:'从结缔组织和肌束逐层放大，看到多核肌纤维和细胞内的肌原纤维。神经肌接头和横小管已加粗。',
    head:'成人鼻腔与上颌窦的空间轮廓。鼻甲、骨壁与黏膜未单独标注，部分细小开口不连续。',
    orbit:'右眼眶 MRI 群体平均模板。默认隐藏脂肪和晶状体，选组合看内部。未单独分割斜肌。',
@@ -5221,6 +5427,7 @@ function bodyAtlas(){
    }else showPart(p)
   },line).id='focusPart'
   if(p.room>=0)button('看展区',()=>{atlas.close();warp(p.room);flash()},line).title=rooms[p.room].name
+  if(p.id==='SK0021'||p.cn==='左中央后回'||p.cn==='右正中神经')button('跟随指尖触觉',()=>{atlas.close();visitStop(21,0,0)},line)
   if(p.id==='WT0025'||p.cn==='左中央前回')button('跟运动指令去右手',()=>{atlas.close();visitStop(20,0,0)},line)
   if(p.pack==='muscle'&&p.type==='神经肌接头')button('看信号传到肌肉',()=>{atlas.close();visitStop(20,10,0)},line)
   if(p.pack==='muscle')button('看肌节收缩',()=>open('parts','sarcomere?group=粗细肌丝滑行'),line)
@@ -5233,6 +5440,10 @@ function bodyAtlas(){
   if(p.pack==='retina')button('跟随入眼光线',()=>{atlas.close();visitStop(15,5,0)},line)
   else if(p.pack==='orbit'&&p.type==='眼球'||/视网膜|脉络膜|黄斑|巩膜/.test(p.cn))button('看视网膜十层',()=>open('parts','retina'),line)
   if(p.pack!=='pelvis'&&p.pack.startsWith('female')&&/子宫|阴道|尿道|膀胱|肛提肌|直肠|会阴/.test(p.cn))button('看女性盆底',()=>open('parts','pelvis'),line)
+  if(p.pack==='pulmonary')button('到肺泡换气处',()=>{atlas.close();visitStop(17,0,0)},line)
+  if(p.pack!=='pulmonary'&&/^[左右]?(?:主支气管|肺(?:上叶|下叶|中叶|动脉|静脉)|气管)/.test(p.cn))button('看气道与肺血管',()=>open('parts','pulmonary'),line)
+  if(p.pack==='liver'&&p.type==='肝段')button('看肝小叶',()=>{atlas.close();visitStop(19,0,0)},line)
+  if(p.pack!=='liver'&&/^(肝脏|肝第|肝门静脉|门静脉|肝[左右]叶|胆囊)/.test(p.cn))button('看肝段与血管',()=>open('parts','liver'),line)
   if(p.type==='消化'&&/^肝脏|^肝第|^肝[左右]叶|^肝内胆管/.test(p.cn))button('看肝小叶',()=>{atlas.close();visitStop(19,0,0)},line)
   if(p.type==='消化'&&/空肠|^小肠$/.test(p.cn))button('看空肠绒毛',()=>{atlas.close();visitStop(18,0,0)},line)
   if(p.cn==='皮肤')button('看皮肤剖面',()=>open('parts','skin'),line)
@@ -5242,6 +5453,12 @@ function bodyAtlas(){
    atlas.close();lung=p.cn.startsWith('右')?-1:1;visitStop(17,0,0)
   },line)
   if(p.pack!=='glomerulus'&&/^[左右]肾(?:皮质)?$/.test(p.cn))button('看肾小球',()=>open('parts','glomerulus'),line)
+  if(p.pack!=='heartbeat'&&(p.type==='心脏'||p.cn==='心脏'))button('看心脏搏动',()=>open('parts','heartbeat'),line)
+  if(p.pack==='heartbeat')button('看血液流向',()=>open('flow'),line)
+  if(p.pack!=='node'&&p.cn.includes('淋巴结'))button('看结内结构',()=>open('parts','node'),line)
+  if(p.pack==='node')button('沿淋巴管走',()=>{atlas.close();visitStop(12,0,0)},line)
+  if(p.pack==='marrow'||p.type==='骨骼')button('看骨单位',()=>open('parts','osteon'),line)
+  if(p.pack==='osteon'||p.type==='骨骼')button('看红骨髓',()=>open('parts','marrow'),line)
   if(p.pack!=='valve'&&p.cn.includes('三尖瓣'))button('看闭合',()=>open('parts','valve'),line)
   if(p.pack!=='tract'&&/胼胝体|白质|视辐射|内囊/.test(p.cn))button('看纤维束',()=>open('parts','tract'),line)
   const entry=p.pack==='pelvis'&&p.cn==='尿道'?null:entries.get(p.pack==='valve'?'三尖瓣':p.cn)
@@ -5362,9 +5579,16 @@ function bodyAtlas(){
     if(['眼眶','右眼','右眼眶','眼外肌','直肌','orbit','眼肌'].includes(q))button(packs.orbit,()=>open('parts','orbit'),chart,'group')
     if(['骨骼肌','肌纤维','骨骼肌纤维','肌束','横纹肌','肌原纤维','skeletal muscle'].includes(q))button(packs.muscle,()=>open('parts','muscle'),chart,'group')
     if(['神经肌接头','神经肌肉接头','神经肌肉连接','nmj'].includes(q))button('神经肌接头放大',()=>open('parts','muscle?group=神经肌接头放大'),chart,'group')
+    if(['气道树','支气管树','肺血管','肺动脉树','肺静脉树','肺部ct','肺ct','肺循环血管'].includes(q))button(packs.pulmonary,()=>open('parts','pulmonary'),chart,'group')
+    if(['肝段','肝段分区','肝脏ct','肝脏 ct','肝内血管','肝脏分段','肝内静脉','couinaud'].includes(q))button(packs.liver,()=>open('parts','liver?group=肝段分区'),chart,'group')
+    if(['心跳','心动周期','心脏搏动','心脏ct','心脏 ct','跳动的心脏','心脏四腔','heartbeat','cardiac ct'].includes(q))button(packs.heartbeat,()=>open('parts','heartbeat'),chart,'group')
+    if(['淋巴结剖面','淋巴结内部','淋巴结结构','免疫细胞','淋巴滤泡','lymph node'].includes(q))button(packs.node,()=>open('parts','node'),chart,'group')
+    if(['骨单位','哈弗斯系统','哈佛系统','哈弗管','骨板','骨细胞','密质骨','骨密质','osteon'].includes(q))button(packs.osteon,()=>open('parts','osteon'),chart,'group')
+    if(['红骨髓','骨髓','松质骨','造血','骨松质','bone marrow','骨小梁'].includes(q))button(packs.marrow,()=>open('parts','marrow'),chart,'group')
     if(['肌丝','肌小节','肌节','肌节收缩','滑丝','肌肉收缩','sarcomere'].includes(q))button(packs.sarcomere,()=>open('parts','sarcomere'),chart,'group')
     if(['视网膜','视杆','视锥','眼底','感光细胞','视网膜十层','retina'].includes(q))button('视网膜十层 · 放大剖面',()=>open('parts','retina'),chart,'group')
     if(['女性盆腔','盆底','女性盆底','盆底肌','肛提肌','会阴体','pelvic floor'].includes(q))button('女性盆底与盆腔脏器',()=>open('parts','pelvis'),chart,'group')
+    if(['精细触觉','右手触觉','触觉','触觉传导','右手到左脑','指尖触觉'].includes(q))button('进入 · 右手精细触觉',()=>{atlas.close();visitStop(21,0,0)},chart,'group')
     if(['运动指令','锥体束传导','运动传导','随意运动'].includes(q))button('进入 · 左脑到右手',()=>{atlas.close();visitStop(20,0,0)},chart,'group')
     if(['肝小叶','肝小叶剖面','liver lobule'].includes(q))button('进入 · 肝小叶剖面',()=>{atlas.close();visitStop(19,0,0)},chart,'group')
     if(['牙列','牙','牙齿','恒牙','恒牙列','智齿','磨牙','颌骨','上颌窦','下颌管','dentition','fdi'].includes(q))button('恒牙列与颌骨 · 32 颗',()=>open('parts','dentition'),chart,'group')
@@ -5401,6 +5625,12 @@ function bodyAtlas(){
      button(cut.value?'看完整牙齿':'纵剖牙齿',()=>{cut.value=cut.value?'':'z';cut.onchange()},chart,'group').id='toothCut'
      groupButton('牙釉质与牙本质')
     }else if(scan())for(const title of ['心脏及邻近大血管','气道与肺叶','肝胆胰脾与门静脉','双肾与肾上腺'])groupButton(title)
+    else if(pack.value==='pulmonary')for(const title of ['气道内腔','气道管壁','气道与肺动脉','肺动脉与肺静脉'])groupButton(title)
+    else if(pack.value==='liver')for(const title of ['肝段分区','肝内两套静脉','肝段与门静脉','肝段与肝静脉'])groupButton(title)
+    else if(pack.value==='heartbeat')for(const title of ['四个心腔','左心室与心肌','左心室与升主动脉','右心室与肺动脉'])groupButton(title)
+    else if(pack.value==='osteon')for(const title of ['骨单位的同心环','中央管与穿通管','骨陷窝与骨小管','骨内血管和神经'])groupButton(title)
+    else if(pack.value==='node')for(const title of ['淋巴液经过的通路','滤泡与生发中心','淋巴结门的三种管道','副皮质与 T 细胞'])groupButton(title)
+    else if(pack.value==='marrow')for(const title of ['幼红细胞岛','破骨细胞与吸收陷窝','血窦内外','巨核细胞与血小板'])groupButton(title)
     else if(pack.value==='muscle')for(const title of ['肌束与肌纤维','单条肌纤维内部','横小管与肌浆网','神经肌接头放大'])groupButton(title)
     else if(['head','orbit','sarcomere'].includes(pack.value))for(const title of (pack.value==='sarcomere'?['粗细肌丝滑行','横断面排列','Z 盘与 M 线','细肌丝与调节蛋白']:related.slice(0,4)))groupButton(title)
     else if(pack.value==='retina')for(const title of ['视网膜十层','视杆与视锥','视杆暗光通路示例','眼底两套血供'])groupButton(title)
@@ -5451,18 +5681,28 @@ function bodyAtlas(){
   details.querySelector('h3').textContent=here?.label||r.name
   details.querySelector('p').textContent=here?$('#insideInfo').textContent:scanned.has(i)?r.info:r.tip
   details.querySelector('small').textContent=here&&p?(here.label===here.ref?'金色为该结构':'金色为定位参照 · '+p.cn):r.system+'　·　'+(scanned.has(i)?'已扫描':'待扫描')+'　·　样本 '+localCount(i)+' / 2'
+  if(here&&voyage.kind===21&&p?.pack==='skin')details.querySelector('small').textContent='金色为有毛薄皮的对应结构 · 无毛指腹见触觉路线'
   const line=details.lastChild
   if(p){
    active=p;pin=center(p)
    if(p.cn==='皮肤')pin.set(251,211,2)
    button('定位放大',()=>open('parts',p.id),line,'primary').id='atSite'
   }
+  if(i===1||i===17)button('看气道与肺血管',()=>open('parts','pulmonary'),line)
   if(i===1)button('看气血屏障',()=>{atlas.close();visitStop(17,0,0)},line)
+  if(i===12)button('从指尖到大脑',()=>{atlas.close();visitStop(21,0,0)},line)
   if(i===12)button('看皮肤剖面',()=>open('parts','skin'),line)
   if(i===3)button('看肌纤维',()=>open('parts','muscle'),line)
+  if(i===23)button('看淋巴结剖面',()=>open('parts','node'),line)
+  if(i===0)button('看心脏搏动',()=>open('parts','heartbeat'),line)
+  if(i===7){
+   button('看密质骨',()=>open('parts','osteon'),line)
+   button('看红骨髓',()=>open('parts','marrow'),line)
+  }
   if(i===3)button('看肌节收缩',()=>open('parts','sarcomere'),line)
   if(i===10)button('看右眼眶',()=>open('parts','orbit'),line)
   if(i===17||i===13)button('看鼻腔 CT',()=>open('parts','head'),line)
+  if(i===4)button('看肝段与血管',()=>open('parts','liver'),line)
   if(i===4)button('看肝小叶剖面',()=>{atlas.close();visitStop(19,0,0)},line)
   if(i===10)button('看视网膜十层',()=>open('parts','retina'),line)
   if(i===20)button('看女性盆底',()=>open('parts','pelvis'),line)
@@ -5684,7 +5924,7 @@ function bodyAtlas(){
    const item=get(id)
    if(item?.pack===pack.value)hidden.add(item)
   }
-  if(animated()&&/^\d{1,2}$/.test(params.get('phase')))setPhase(Math.min(20,+params.get('phase')))
+  if(animated()&&/^\d{1,2}$/.test(params.get('phase')))setPhase(Math.min(+phaseAt.max,+params.get('phase')))
   if(p){isolated=params.get('solo')==='1';showPart(p)}
   else{reset();partIntro();list()}
   if(['x','y','z'].includes(axis)){
@@ -5819,6 +6059,48 @@ function bodyAtlas(){
    ctx.fillText(mm>=10?mm/10+' cm':mm+' mm',(a+b)/2,y-12)
    }
   }
+  if(loaded==='heartbeat'&&mode==='parts'){
+   phaseLabel.textContent='R–R '+phaseAt.value*10+'%'
+   phaseAt.setAttribute('aria-valuetext',phaseLabel.textContent)
+  }
+  if(loaded==='heartbeat'&&mode==='parts'&&!flat){
+   const chamber=active||visible.find(p=>p.id<='HB0004')
+   if(chamber&&chamber.id<='HB0004'){
+    const j=+chamber.id.slice(2)-1,i=+phaseAt.value,data=book.bloodVolumes
+    const y=h-(h>420?42:19),x=Math.min(w-87,Math.max(172,w/2+4))
+    const name=['左室','右室','左房','右房'][j],percent=data[i][j]
+    phaseAt.setAttribute('aria-valuetext',phaseLabel.textContent+'，'+name+'血池为峰值的 '+percent+'%')
+    if(h<190||w<252){
+     phaseLabel.textContent=i*10+'% · '+name+' '+percent+'%'
+     return
+    }
+    ctx.save()
+    ctx.fillStyle='#031320ec'
+    ctx.fillRect(x-78,y-24,164,29)
+    ctx.fillStyle='#e0f8ff'
+    ctx.fillText(name+' / 峰值 '+percent+'%',x-29,y-10)
+    ctx.strokeStyle=j%2?'#68cdff':'#ff9384'
+    ctx.lineWidth=1.7;ctx.beginPath()
+    for(const [k,v] of data.entries())ctx.lineTo(x+14+7*k,y-19*v[j]/100)
+    ctx.stroke()
+    ctx.beginPath();ctx.arc(x+14+7*i,y-19*percent/100,3,0,Math.PI*2);ctx.fill()
+    ctx.restore()
+   }
+  }
+  if(loaded==='liver'&&mode==='parts'&&organ.value==='肝段分区'&&!cut.value&&!active&&!depth&&
+     Math.abs(yaw-.15)<.02&&Math.abs(pitch+1.22)<.02&&h/span>.85){
+   // Visible surface landmarks in the inferior preset, in the same millimetre frame as the mesh.
+   const sites=[[-13,7,0],[51,39,45],[-2,6,81],[-29,22,18],[-69,-19,79],[-89,-67,29],[-91,-49,-52],[-53,-2,-76],[-44,12,6]]
+   ctx.save();ctx.font='bold 12px system-ui';ctx.fillStyle='white';ctx.strokeStyle='#101828';ctx.lineWidth=3
+   for(const [i,site] of sites.entries()){
+    const part=groups.liver[i],label=part.cn.split(' ')[1]
+    const [x,y]=project(v(...site))
+    if(hidden.has(part)||x<12||x>w-12||y<27||y>h-12)continue
+    ctx.strokeText(label,x,y);ctx.fillText(label,x,y)
+    labels.push({part,x,y,half:ctx.measureText(label).width/2+1})
+   }
+   ctx.restore()
+  }
   if(loaded==='sarcomere'&&mode==='parts'&&!active&&!cut.value&&!on.size&&!hidden.size&&
      (!organ.value||organ.value==='粗细肌丝滑行')&&Math.cos(yaw)>.9&&Math.abs(pitch)<.32&&h>175){
    const [disc,a,zone]=book.bands[+phaseAt.value]
@@ -5876,7 +6158,8 @@ function bodyAtlas(){
  function draw(ms){
   if(!atlas.open)return
   if(phaseStart){
-   const next=clamp(Math.floor((ms-phaseStart)/230),0,20)
+   const tick=Math.max(0,Math.floor((ms-phaseStart)/230))
+   const next=pack.value==='heartbeat'?tick%10:Math.min(tick,20)
    if(next!==+phaseAt.value)setPhase(next)
   }
   const ww=el.clientWidth,hh=el.clientHeight
@@ -5896,6 +6179,7 @@ function bodyAtlas(){
    cam.lookAt(target);cam.updateProjectionMatrix()
    ctx.clearRect(0,0,w,h)
    if(pack.value==='sarcomere')$('#valveSide').textContent=Math.abs(Math.sin(yaw))>.87?'看纵向':'看横向'
+   if(pack.value==='heartbeat')$('#valveSide').textContent=organ.value==='四个心腔'?'看全貌':'看四腔'
    if(pack.value==='valve')$('#valveSide').textContent=pitch>1?'看腱索':'看瓣环'
    if(flat)cam.updateMatrixWorld()
    else render.render(model,cam)
@@ -7557,7 +7841,8 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
    }
   })
  }
- if(kind===20){
+ if(kind===20||kind===21){
+  const tactile=kind===21
   const P=(x,y,d=0)=>sectionPoint(x,y,d),gold=0xffb74d,paths=[]
   const oval=(x,y,d,w,h,r)=>new T.SphereGeometry(1,14,10).scale(w,h,r).translate(x,y,-d)
   const points=p=>p.map(a=>P(...a))
@@ -7565,13 +7850,19 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   function fiber(name,pts,r=.99){
    const path=points(pts)
    paths.push(path)
-   mark(name,gold,[cord(path,r,pts.length*5),bead(path[0],r*.96),bead(path.at(-1),r*.97)])
+   return mark(name,tactile?0x5cdad8:gold,[cord(path,r,pts.length*5),bead(path[0],r*.96),bead(path.at(-1),r*.97)])
   }
   function cut(pts,d,z=4){
    const edge=new T.CatmullRomCurve3(points(pts),true).getPoints(pts.length*3)
    return new T.ExtrudeGeometry(new T.Shape(edge),{depth:z,bevelSegments:2,bevelThickness:.35,bevelSize:.25}).translate(0,0,-d-z)
   }
-  const targets=[
+  const targets=tactile?[
+   [-70,-201.18,.05],[-73.45,-207.37,1.07],[-70,-205.42,-.31],[-71.2,-207.71,-1.59],[-70,-208.39,-1.93],[-70,-218,-.65],
+   [-113.72,-188,-1.72],[-111.3,-165,-1.57],[-108,-151,-2.17],[-106,-132,-1.29],[-102,-118,-1.03],[-99,-91,-1.82],
+   [-93,-79,-1.3],[-82,-75,-1.01],[-73,-70,-1.24],[-58,-57,-.86],[-47,-54,-.87],[-39.46,-42.58,.38],
+   [-33.6,-45.5,-1.24],[-37,-41.53,-1.25],[-26,-33.71,-1.1],[-8,-30,-1.29],[-3,-30,1.1],[-5.73,-4,-1],
+   [-8.17,14.23,1.01],[-5.7,14.34,-1.44],[-5.7,17.26,-1.49],[-4,20.3,-1.55],[0,21.7,-1.54],[4.6,37,-1.52],
+   [11.93,63.91,1.02],[9.4,63.74,-1.44],[9.4,66.66,-1.49],[16,71,-1.38],[24,85,-1.36],[32,102.87,-2.62],[32,107,-.66]]:[
    [32,107,-.66],[32,99,-1.85],[24,85,-.96],[16,69,-.78],[8.5,51,-.68],[5.4,37,-.76],[3.7,18,-1.1],[0,6,-1.1],[-6.3,-5,-1.1],
    [-6.8,-48.7,-.4],[-14,-43,-1.7],[-14,-45.2,-1.34],[-11,-50.5,-1.65],[-24,-59,-1.21],[-47,-54,-.83],[-58,-57,-.84],
    [-72,-70,-1],[-79,-76,-1.61],[-87,-84,-1],[-96,-100,-1],[-98.7,-122.2,2.63],[-100,-151,-1],[-108,-160,-1],[-120,-170,-.86],
@@ -7585,17 +7876,17 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
    hemispheres.push(cut(flip([[2,105],[9,111],[23,110],[36,106],[48,100],[55,90],[56,79],[51,72],[51,62],[44,54],[34,54],[26,58],[15,53],[4,55],[1,66],[1,80]]),4.4,17))
    const cortex=flip([[2,95],[6,101],[6,108],[13,109],[14,103],[19,103],[21,110],[28,108],[26,101,1.68],[31,102,2.4],[39,104,2.14],[45,101],[43,94],[49,95],[54,89],[51,83],[45,84],[46,79],[53,79],[51,73],[44,70],[45,66],[49,64],[43,57],[38,60],[35,65],[31,62],[25,60]])
    gyri.push(thread(cortex,3.19,106))
-   peduncles.push(thread(flip([[12,55,4.85],[9,50,4.57],[6,46,4.95]]),4.48,12))
+   if(!tactile)peduncles.push(thread(flip([[12,55,4.85],[9,50,4.57],[6,46,4.95]]),4.48,12))
    thalami.push(oval(8.1*side,68,2.4,5.7,8.2,3.5))
    lentiform.push(oval(25.4*side,71,2.4,6.83,8.86,3.81))
    for(let j=0;j<9;j++){
     const x=7+j*4.64
     corona.push(thread(flip([[x,100-.015*(x-16)**2,2],[16+j*1.75,85,1.32],[15.3+.31*j,73,.35],[12.4,58,.6]]),.38,18))
    }
-   for(let j=0;j<5;j++)other.push(thread(flip([[12+j*.78,58],[8+j*.65,51],[3+j*1.64,42],[4+1.23*j,33],[2.7+.52*j,18],[3+.43*j,11],[0,6,.22],[-5.96-.24*j,0],[-6-.24*j,-8]]),.34,46))
+   if(!tactile)for(let j=0;j<5;j++)other.push(thread(flip([[12+j*.78,58],[8+j*.65,51],[3+j*1.64,42],[4+1.23*j,33],[2.7+.52*j,18],[3+.43*j,11],[0,6,.22],[-5.96-.24*j,0],[-6-.24*j,-8]]),.34,46))
   }
   tissue('大脑半球白质','剖面露出大脑半球内的白质。许多有髓神经纤维在其中穿行。',0xcca991,hemispheres)
-  tissue('大脑皮质','脑沟和脑回增加皮质表面积。这里沿中央前回附近剖开。',0xbd747b,gyri)
+  tissue('大脑皮质','脑沟和脑回增加皮质表面积。这里沿中央'+(tactile?'后':'前')+'回附近剖开。',0xbd747b,gyri)
   tissue('放射冠','内囊向上延续的投射纤维呈放射状展开。',0xf3d2aa,corona)
   tissue('丘脑','在这个冠状切面上，丘脑位于内囊后肢内侧。',0x947fa1,thalami)
   tissue('豆状核','豆状核位于内囊外侧，由壳核和苍白球组成。',0xbc7876,lentiform)
@@ -7604,9 +7895,252 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   tissue('侧脑室体部','侧脑室在这个切面上位于胼胝体下方、丘脑上方。',0x655074,
    [-1,1].map(s=>thread([[2.25*s,79.4,2.1],[5*s,82.5,2.1],[11*s,82,2.1],[14*s,80,2.1]],2.03,16)))
   tissue('中脑','中脑上接间脑，下连脑桥。',0xb6898d,[oval(0,51,8.2,13.23,8.41,5.17)])
-  tissue('大脑脚底','左右大脑脚底位于中脑腹侧。',0xbc8a8b,peduncles)
-  tissue('脑桥','脑桥位于中脑与延髓之间，腹侧隆起。局部剖开显示下行纤维。',0xaa7486,[oval(0,37.4,9.12,16.33,11.5,7.24)])
-  tissue('延髓橄榄','橄榄位于同侧延髓锥体的外侧。',0xc58a8c,[-1,1].map(s=>oval(8.51*s,21,2.1,2.76,5.76,2.21)))
+  if(!tactile)tissue('大脑脚底','左右大脑脚底位于中脑腹侧。',0xbc8a8b,peduncles)
+  tissue('脑桥','脑桥位于中脑与延髓之间，腹侧隆起。这里局部剖开以显示经过的纤维。',0xaa7486,[oval(0,37.4,9.12,16.33,11.5,7.24)])
+  if(!tactile)tissue('延髓橄榄','橄榄位于同侧延髓锥体的外侧。',0xc58a8c,[-1,1].map(s=>oval(8.51*s,21,2.1,2.76,5.76,2.21)))
+  // Cervical cord viewed from the feet, anterior down.
+  const cross=[[0,-23],[11,-24],[22,-29],[28,-36],[27,-48],[20,-56],[9,-61],[2,-62],[0,-55]]
+  const horn=[[0,-41],[7,-40],[14,-32],[17,-29],[16,-36],[12,-42],[16,-49],[14,-54],[8,-55],[5,-49],[4,-45],[0,-44]]
+  const mirror=half=>half.concat(half.slice(1,-1).reverse().map(([x,y])=>[-x,y]))
+  tissue('颈髓白质','颈髓横断面中，白质包围灰质。较深的正中裂位于前方。',0xc4bdb0,[cut(mirror(cross),3.1,7)])
+  tissue('颈髓灰质','脊髓中央的灰质呈蝶形。朝后的角较细长，朝前的角含有运动神经元。',0x967092,[cut(horn,.6,2.7),cut(horn.map(([x,y])=>[-x,y]),.59,2.7)])
+  tissue('中央管','脊髓中央的小管位于灰质连合内。',0x483f6d,[oval(0,-42.45,.08,.84,.82,.4)])
+  const roots=[],sensory=[]
+  for(let i=0;i<5;i++){
+   if(!tactile)sensory.push(thread([[-15-i*.72,-26.3-i*.55,2],[-28,-33-i*.8,1],[-36,-40,.26]],.53,15))
+   roots.push(thread([[-13-i,-59+1.1*i,1],[-25,-58.5+i*.51,.22],[-37,-56.43,.2],[-44,-54]],.57,14))
+  }
+  const bone=0xe2c7ab
+  tissue('右肱骨','肱骨形成上臂的骨性支架。这里保留了肘关节附近的骨性标志。',bone,
+   [oval(-108,-86,4.6,5.36,5.14,4.88),thread([[-108,-87,4.6],[-107,-98,4],[-105,-116,4]],3.18),oval(-105,-115,4.1,4.1,4.61,3.81),oval(-105,-118,3.82,5.62,3.48,3.63)])
+  tissue('右肱骨内上髁','内上髁位于肘关节内侧。尺神经绕过它的后方。',bone,[oval(-99.21,-117.52,.22,3.46,2.74,3.4)],.39)
+  tissue('右尺骨','解剖姿势下，尺骨在前臂的小指侧。',bone,[thread([[-102,-121,4.3],[-102,-132,4.1],[-101,-148,3.2]],1.89),oval(-102,-122,4.16,2.82,3.34,2.36),oval(-102,-119,6.56,1.88,3.52,2.1),oval(-101,-148,3.18,2.11,2,2.33)])
+  tissue('右桡骨','解剖姿势下，桡骨在前臂的拇指侧。',bone,[thread([[-109,-122,4.23],[-110,-135,4.1],[-112,-148,3.2]],1.85),oval(-112,-147.26,3.25,3.49,3.19,2.37),oval(-109,-122.32,4.23,2.56,1.92,2.13)])
+  tissue('腕骨','腕骨在前臂和掌骨之间分成两排。这里只标出与手部走向有关的骨性轮廓。',bone,
+   [[-112,-151],[-108,-151],[-104,-150],[-114,-154],[-110,-154],[-106,-154],[-102,-154]].map(([x,y])=>oval(x,y,3.4,2.29,1.81,2.24)))
+  const palm=[]
+  for(const [i,x] of [-126,-116,-109,-103,-98].entries()){
+   const y=i?-174-3*sin(PI*i/4):-168,a=-114+i*3.58
+   palm.push(thread([[a,-155,2.55],[i?-116+i*4:-120,-161,2.18],[x,y,1.37]],1.34,12),
+    oval(x,y,1.37,1.99,1.89,1.8),oval(a,-155,2.55,1.95,1.91,1.86))
+  }
+  tissue('右手掌骨','手掌朝向观察者，第一掌骨在拇指侧，第二掌骨与食指相连。',bone,palm)
+  tissue('右食指近节指骨','食指近节指骨与第二掌骨在掌指关节相接。第一骨间背侧肌的一部分肌腱附着在指骨底的桡侧。',bone,[thread([[-116,-178,1.34],[-116,-182,1.32],[-116,-186,1.25]],1.21),oval(-116,-179,1.29,1.65,1.25,1.57),oval(-116,-186,1.25,1.28,1.12,1.2)])
+  const line=parts=>new T.CatmullRomCurve3(parts.flatMap((p,i)=>i?p.slice(1):p))
+  const pulses=new T.InstancedMesh(new T.TorusGeometry(1,.29,6,16),new T.MeshBasicMaterial({color:0xffec86}),20)
+  const release=new T.InstancedMesh(new T.SphereGeometry(1,9,6),new T.MeshBasicMaterial({color:0x50f6ff}),30)
+  const axis=v(0,0,1),horizontal=v(1,0,0)
+  pulses.frustumCulled=release.frustumCulled=false;root.add(pulses,release)
+  function shine(p,r,dir=horizontal){
+   pose.position.copy(p);pose.scale.setScalar(r)
+   pose.quaternion.setFromUnitVectors(axis,dir)
+   pose.updateMatrix();pulses.setMatrixAt(pulses.count++,pose.matrix)
+  }
+  function flash(curve,u,r){
+   if(u>=0&&u<1)shine(curve.getPointAt(u),r,curve.getTangentAt(u))
+  }
+  function transmit(x,y,d,u,sign=-1){
+   for(let i=0;i<6;i++){
+    const t=u-(i%3)*.12
+    if(t<=0||t>=1)continue
+    pose.position.copy(P(x+.35*(i-2.5)+.08*sin(t*PI+i),y+sign*1.36*t,d))
+    pose.scale.setScalar(.18*sin(PI*t)**.37)
+    pose.updateMatrix();release.setMatrixAt(release.count++,pose.matrix)
+   }
+  }
+  if(tactile){
+   // Finger pad in longitudinal section. A papilla lies under the middle ridge.
+   const ridges=(x,d)=>cos(tau*(x+70+.028*d*d)/14.7)
+   const top=(x,d)=>-200.87+.85*ridges(x,d)
+   const basal=x=>-204.66-8.52*((1-ridges(x,0))*.5)**1.52
+   function band(y0,y1){
+    const F=(x,d,t)=>P(x,y0(x,d)*(1-t)+y1(x,d)*t,d)
+    return [...[0,10].map(d=>surface(87,4,(u,t)=>F(-92+44*u,d,t))),
+     ...[-92,-48].map(x=>surface(16,4,(u,t)=>F(x,10*u,t)))]
+   }
+   const outer=(x,d)=>top(x,d)-1.64
+   const skin=mark('右食指指腹',0xf2b989,[surface(87,16,(u,t)=>P(-92+44*u,top(-92+44*u,t*10),t*10)),...band(top,outer)])
+   const epidermis=tissue('指腹表皮','无毛的指腹有厚角质层。深处的表皮嵴与真皮乳头交错排列。',0xc57977,band(outer,basal))
+   mark('真皮乳头',0xc99784,[...band(basal,()=>-223),surface(8,2,(u,t)=>P(-92+44*u,-223,t*10))])
+   const cells=[],caps=[],veins=[]
+   for(let i=1;i<73;i++){
+    const x=-92+44*i/73
+    cells.push(oval(x,basal(x)+.52,-.04,.26,.43,.24))
+   }
+   tissue('表皮基底层','基底层细胞沿表皮与真皮交界排列。',0x8d5473,cells)
+   for(const x of [-84.69,-55.31]){
+    caps.push(thread([[x-1.41,-223,-.47],[x-1.25,-212,-.47],[x-.84,-207.66,-.47],[x,-206.37,-.5]],.39,15))
+    veins.push(thread([[x,-206.37,-.5],[x+1,-207.66,-.47],[x+1.4,-215,-.47],[x+1.78,-223,-.47]],.47,15))
+   }
+   tissue('乳头毛细血管袢','真皮的毛细血管在乳头内形成袢。表皮没有血管，营养物质从真皮扩散到表皮。',0xd24750,caps)
+   tissue('毛细血管袢的回流侧','毛细血管袢弯回真皮深处，血液流向小静脉。',0x7663a4,veins)
+   // The open face exposes the flattened cells and the sensory axon winding between them.
+   mark('迈斯纳小体',0x85507a,[oval(-70,-209.75,.92,3.13,4.63,1.35),
+    new T.TorusGeometry(1,.074,6,45).scale(3.11,4.55,.99).translate(-70,-209.75,.33)])
+   const lamellae=[],nuclei=[],axon=[]
+   for(let i=0;i<6;i++){
+    const x=-70,y=-206.42-1.29*i,w=2.64-.132*(i-2.5)**2,s=i%2?1:-1
+    lamellae.push(oval(x,y,-.65,w,.47,1.65))
+    nuclei.push(oval(x+s*(w-.62),y,-1.81,.5,.25,.24))
+    axon.push([x-s*(w-.27),y+.53,-1.84],[x,y+.61,-1.93],[x+s*(w-.18),y+.58,-1.88])
+   }
+   mark('触觉小体板层',0xffb875,lamellae)
+   mark('触觉小体板层',0xbc6a68,nuclei)
+   axon.push([-70,-213.6,-.72],[-70,-214.67,-.65])
+   const ending=fiber('机械感受末梢',axon,.214)
+   fiber('Aβ传入纤维',[[-70,-214.67,-.65],[-70,-218,-.65],[-69,-221,-.63],[-65,-222.76,-.51]],.66)
+   mark('Aβ传入纤维',0xa2dccd,[thread([[-70,-214.9,-.63],[-70,-216,-.65],[-70,-217.3,-.65]],.94),
+    thread([[-69.95,-218.57,-.65],[-69,-221,-.63],[-65,-222.76,-.51]],.94)])
+   // A shallow shear of the skin changes the position of the contact patch.
+   const pad=tissue('轻擦指腹','软头在皮嵴上移动，表皮和下方组织会随之变形。这里用局部慢放示意轻擦的过程。',0x98bbd8,
+    [oval(-70,-198.7,2.6,2.74,1.4,1.81),thread([[-71,-198,2.6],[-75,-196,2.6],[-80,-195,2.6]],.68)])
+   for(const mesh of [skin,epidermis]){
+    const g=mesh.geometry,pos=g.attributes.position,delta=new Float32Array(pos.count*3)
+    for(let j=0;j<pos.count;j++){
+     const x=pos.getX(j)+70,d=-pos.getZ(j)-2.6
+     const a=Math.exp(-.055*x*x-.047*d*d)*T.MathUtils.smoothstep(pos.getY(j),-204.6,-200.5)
+     delta[3*j]=a*.79;delta[3*j+1]=-a*.78
+    }
+    g.morphTargetsRelative=true;g.morphAttributes.position=[new T.BufferAttribute(delta,3)];mesh.updateMorphTargets()
+   }
+   // The same afferent viewed at the scale of the hand, then the arm and plexus.
+   tissue('右食指中节和远节指骨','食指的中节、远节指骨通过远侧指间关节相接。指腹位于远节指骨掌侧。',bone,
+    [thread([[-116,-188,1.3],[-116,-190,1.26],[-116,-192,1.26]],1.01),oval(-116,-188,1.3,1.28,1.02,1.15),
+     oval(-116,-192,1.26,1.16,.89,1.11),oval(-116,-195.6,1.26,1.03,1.99,.93)])
+   tissue('右中指指骨','面对右手手掌，中指位于食指的小指侧。这里只展示与两支指神经相邻的指骨。',bone,
+    [thread([[-109,-179,1.32],[-109,-184,1.3],[-109,-188,1.21]],1.22),oval(-109,-179,1.31,1.65,1.16,1.55),
+     oval(-109,-188,1.23,1.29,.96,1.12),thread([[-109,-190,1.28],[-109,-193,1.27],[-109,-195,1.28]],1.03),
+     oval(-109,-190,1.27,1.28,1.16,1.15),oval(-109,-195,1.23,1.16,.91,1.11),oval(-109,-198.59,1.23,1.03,1.99,.93)])
+   tissue('右食指指腹末梢','浅蓝色细支分布到食指指腹的皮肤。这里示意指神经末梢分支，触觉小体另行放大。',0x97d8cc,
+    [-1,0,1].map(i=>thread([[-115.7,-195.88,-1.02],[-116+.83*i,-196.44,-1.79],[-116+1.36*i,-197.17,-2.41]],.22)))
+   fiber('右指掌侧固有神经',[[-115.7,-195.88,-1.02],[-113.81,-193,-1.46],[-113.72,-188,-1.72],[-113.73,-180,-1.72],[-112,-172,-1.66]],.76)
+   fiber('右指掌侧总神经',[[-112,-172,-1.66],[-111.3,-165,-1.57],[-108.87,-159,-1.65],[-108,-155,-1.87]],.93)
+   tissue('右中指的指掌侧固有神经','同一条指掌侧总神经还分出通往中指桡侧的分支。',0xbaada3,
+    [thread([[-112,-172,-1.66],[-111.03,-177,-1.64],[-111.24,-185,-1.57],[-111.18,-195,-1.39],[-109,-198.9,-1.1]],.56,18)])
+   const tendons=[]
+   for(let i=0;i<9;i++){
+    const x=i===8?-111.84:-105.17-1.54*(i%4)
+    const d=i<4?.86:-.41
+    tendons.push(thread([[x,-142,d+1],[x,-152,d],[x-.11*(i%4),-157,d],[x-(i===8?6:i%4-1.31),-162,d]],.54,14))
+   }
+   tissue('腕管内的屈肌腱','四条指浅屈肌腱、四条指深屈肌腱和一条拇长屈肌腱与正中神经共同穿过腕管。',0xe3af93,tendons)
+   tissue('右腕屈肌支持带','屈肌支持带构成腕管的顶。这里切开中央部分，露出深面的正中神经和屈肌腱。',0xc37a76,
+    [-1,1].map(s=>surface(14,8,(u,t)=>P(-108+s*(2.15+5.19*u),-154+6*t,-3.7+3.65*u*u))))
+   fiber('右腕管',[[-108,-155,-1.87],[-108,-151,-2.17],[-107.51,-146,-1.72]],1.08)
+   fiber('右正中神经',[[-107.51,-146,-1.72],[-106,-132,-1.29],[-103.58,-123,-1.06]],1.06)
+   fiber('右肘窝',[[-103.58,-123,-1.06],[-102,-118,-1.03],[-101,-112,-1.07]],1.08)
+   fiber('右正中神经',[[-101,-112,-1.07],[-100.1,-104,-2.47],[-101,-97,-1.53],[-100,-93,-1.66]],1.18)
+   tissue('右肱动脉','肱动脉和正中神经在上臂相伴。正中神经通常从动脉前方越过，由外侧转到内侧。',0xb54c5c,
+    [thread([[-98,-92,.81],[-99.4,-100,.85],[-102.67,-109,.68],[-105,-118,.48],[-104.1,-121,.54]],1.37,24)])
+   fiber('正中神经外侧根',[[-100,-93,-1.66],[-99,-91,-1.82],[-97,-85,-1.56]],1.05)
+   tissue('右腋动脉','臂丛外侧束、内侧束和后束按它们与腋动脉第二段的位置关系命名。',0xb24760,
+    [thread([[-79,-63,4],[-87,-75,4],[-93,-84,3],[-98,-92,.81]],1.87,20)])
+   tissue('正中神经的内侧根','内侧束发出的这一根在腋动脉前方接近外侧根。',0xd6b187,
+    [thread([[-87,-84,-.35],[-91,-89,-1.23],[-96,-91,-1.66],[-100,-93,-1.66]],1.03)])
+   fiber('右臂丛外侧束',[[-97,-85,-1.56],[-93,-79,-1.3],[-87,-75.73,-1.17]],1.46)
+   fiber('右臂丛中干前股',[[-87,-75.73,-1.17],[-82,-75,-1.01],[-77,-72,-1.32]],1.17)
+   tissue('右臂丛上干前股','上干前股与中干前股汇合成为外侧束。',0xbaadc6,
+    [thread([[-72,-56],[-79,-62],[-84,-69],[-87,-75.73,-1.17]],1.29)])
+   tissue('右臂丛中干后股','中干后股与上、下干的后股会合组成后束。',0xa58ead,
+    [thread([[-77,-72,-1.32],[-82,-78,4.8],[-92,-85,6.3]],1.15)])
+   fiber('右臂丛中干',[[-77,-72,-1.32],[-73,-70,-1.24],[-68,-68,-1.01]],1.56)
+   fiber('右第七颈神经前支',[[-68,-68,-1.01],[-64,-63,-1],[-58,-57,-.86],[-52,-54,-.85]],1.25)
+   tissue('右第七颈神经后支','脊神经分出的后支主要分布到背侧的皮肤和深层肌肉。',0xb99e93,
+    [thread([[-52,-54,-.85],[-54,-50],[-57,-47]],.9)])
+   fiber('右第七颈神经',[[-52,-54,-.85],[-47,-54,-.87],[-44,-54,-.94]],1.45)
+   tissue('右侧前根','从脊髓前角出来的运动纤维经过前根，来自手部的感觉纤维经后根进入脊髓。',0xe6b589,roots)
+   mark('右脊神经节',0x90668b,[oval(-36.91,-42.5,1.8,5.25,5.9,2.25)])
+   const drg=[]
+   for(const [x,y] of [[-36,-47],[-31.6,-43],[-33,-39.42],[-40,-40.74],[-41,-43.5],[-39.5,-45.6]]){
+    drg.push(oval(x,y,-.14,1.1,1.21,.59))
+   }
+   mark('右脊神经节',0xc17e85,drg)
+   fiber('右脊神经节',[[-44,-54,-.94],[-41,-50,-1.02],[-38,-45.57,-1.11],[-37,-41.53,-1.25]],1.01)
+   mark('假单极神经元',0xf4ad77,[oval(-33.6,-45.5,-1.24,2.01,2.06,1.6),
+    thread([[-33.6,-45.5,-1.24],[-34.1,-43,-1.31],[-35.52,-41.97,-1.28],[-37,-41.53,-1.25]],.63)])
+   mark('假单极神经元',0xf8d29e,[oval(-33.6,-45.5,-2.7,.93,.97,.6)])
+   mark('T 形分叉',0x56e8d4,[oval(-37,-41.53,-1.42,1.41,1.39,1.09)])
+   fiber('右侧后根',[[-37,-41.53,-1.25],[-34,-37,-1.13],[-26,-33.71,-1.1],[-16.57,-27.46,-1.02]],1.02)
+   // At cervical level cuneate is lateral to gracile, on the right of the subject.
+   for(const side of [-1,1]){
+    const mirrorX=p=>p.map(([x,y])=>[x*side,y])
+    const medial=cut(mirrorX([[.61,-24.1],[4.65,-24.63],[4.96,-32.75],[2.91,-39.1],[.61,-39.42]]),1.14,1.7)
+    const lateral=cut(mirrorX([[5.63,-24.6],[11.67,-25.39],[15.24,-27.68],[11.39,-32.76],[4.11,-38.64],[5.73,-32.6]]),1.12,1.7)
+    if(side<0){
+     mark('右侧薄束',0xd6a776,[medial])
+     mark('右侧楔束',0x52959c,[lateral])
+    }else{
+     tissue('左侧薄束','薄束在脊髓后索中靠近后正中隔。',0xd3b58c,[medial])
+     tissue('左侧楔束','左手的这类触觉信息可随左侧楔束上行。',0x759997,[lateral])
+    }
+   }
+   fiber('右侧楔束',[[-16.57,-27.46,-1.02],[-12,-28.55,-1.12],[-8,-30,-1.29]],.99)
+   const cuneate=paths.length
+   // The cable below and this enlarged brainstem are shown at different scales.
+   tissue('延髓和颈髓上端','前面的组织已局部剖开，可见上行的后索纤维和延髓内弓状纤维。',0xb296a7,
+    [cut([[-10,29],[10,29],[10,20],[8,9],[9,-9],[-9,-9],[-8,9],[-10,20]],2.23,12)])
+   const neighbor=[]
+   for(const s of [-1,1])for(let i=0;i<3;i++){
+    const x=s*(1.32+.61*i)
+    neighbor.push(thread([[x,-8,1],[x,1,1],[x,10,1],[x,14,-.07]],.3,17))
+   }
+   tissue('薄束和薄束核','延髓后方，薄束核靠近正中线，楔束核在其外侧。',0xe3b57e,
+    [...neighbor,oval(-1.51,14.3,.16,1.38,2.71,1.08),oval(1.51,14.3,.16,1.38,2.71,1.08)])
+   tissue('左侧楔束和楔束核','这里可对照左侧楔束及其同侧的楔束核。',0xaa788a,
+    [thread([[5.7,-8,.43],[5.7,2,.41],[5.7,13,.33]],1.41),oval(5.7,15.6,1,3.31,4.52,1.71)])
+   function relay(region,cleft,neuron,x,y){
+    mark(region,0xb15e7c,[oval(x,y+2.42,1.15,3.54,4.79,1.61)])
+    mark(region,0x67ccc2,[oval(x,y-.17,-1.41,1.46,.88,1.12)])
+    mark(cleft,0x50bdd2,[surface(16,4,(u,t)=>P(x-1.43+2.86*u,y+.7+1.36*t,-1.44))],.39)
+    const cell=[oval(x,y+4.26,-1.49,1.69,1.41,1.36),thread([[x,y+4.28,-1.49],[x,y+3.14,-1.44],[x,y+2.42,-1.41]],.47),
+     thread([[x-1.48,y+2.46,-1.39],[x,y+2.37,-1.42],[x+1.48,y+2.46,-1.37]],.29)]
+    for(const s of [-1,1])for(const a of [-1,1])cell.push(thread([[x+s,y+4.26,-1.38],[x+2*s,y+4.26+.47*a,-1.32],[x+2.62*s,y+4.26+1.51*a,-1.26]],.21))
+    mark(neuron,0xe29369,cell)
+    mark(neuron,0xffda9b,[oval(x,y+4.26,-2.76,.65,.68,.44)])
+   }
+   fiber('右后索上行纤维',[[-5.7,-8,-1],[-5.73,-4,-1],[-5.62,4,-1.13],[-5.7,13,-1.41]],1.15)
+   relay('右侧楔束核','楔束核突触','二级感觉神经元',-5.7,13)
+   fiber('内弓状纤维',[[-5.7,18.32,-1.47],[-5.38,19.27,-1.49],[-4,20.3,-1.55],[-2,21.24,-1.54]],.87)
+   fiber('内侧丘系交叉',[[-2,21.24,-1.54],[0,21.7,-1.54],[2,22.65,-1.6]],.97)
+   fiber('左内侧丘系',[[2,22.65,-1.6],[3.4,27,-1.52],[4.6,37,-1.52],[7.76,50,-1.46],[8.34,56,-1.39],[9.4,62.4,-1.41]],1.11)
+   tissue('对侧内弓状纤维','另一侧的内弓状纤维向人体右侧交叉。相互穿过的轴突仍各自独立。',0xc9bfdf,
+    [thread([[5.7,18,.42],[4.2,20,.47],[0,21.7,.48],[-3.4,27,.55],[-4.6,37,.52],[-7.76,50,.49],[-8.22,56,.5],[-9.4,62.4,.51]],.94,43)])
+   relay('左丘脑腹后外侧核','丘脑中继突触','三级感觉神经元',9.4,62.4)
+   fiber('左内囊后肢感觉纤维',[[10.79,67.05,-1.47],[13.8,67.77,-1.53],[16,71,-1.38],[18.94,78,-1.33]],.97)
+   fiber('丘脑皮质投射',[[18.94,78,-1.33],[24,85,-1.36],[29.2,91.37,-1.38],[32,98,-1.44],[32,101,-2.28]],.91)
+   mark('左中央后回手区',0xe88e64,[thread([[26,108],[32,107,-.66],[38,105,-.14]],3.36)])
+   const tips=[],granules=[]
+   for(let i=-3;i<=3;i++){
+    const x=32+i*1.03
+    tips.push(thread([[32,100.93,-2.2],[x,101.82,-2.66],[x,102.87,-2.62]],.2),oval(x,102.87,-2.62,.35,.34,.29))
+    granules.push(oval(x,103.71,-2.73,.39,.36,.35))
+   }
+   mark('皮质第四层',0x62ccc7,tips)
+   mark('皮质第四层',0xffc687,granules)
+   const receptor=line([paths[1]]),arm=line(paths.slice(2,cuneate)),dorsal=line([paths[cuneate]])
+   const brainstem=line(paths.slice(cuneate+1,cuneate+4)),cortex=line(paths.slice(cuneate+4))
+   // Separate impulses and release events. No curve crosses a synaptic cleft or a change of scale.
+   return slowMotion(elapsed=>{
+    pulses.count=release.count=0
+    const cycle=elapsed/8.4+.017
+    const phase=3*cycle%1,stroke=T.MathUtils.smoothstep(phase,0,.16)
+    const contact=sin(PI*stroke)
+    pad.position.set(6.34*(stroke-T.MathUtils.smoothstep(phase,.57,.94))-3.17,1.42-2.19*contact,0)
+    skin.morphTargetInfluences[0]=epidermis.morphTargetInfluences[0]=contact
+    ending.material.emissive.copy(ending.material.color).multiplyScalar(.12+.95*contact)
+    for(let j=0;j<3;j++){
+     const t=(cycle+j/3)%1
+     flash(receptor,(t-.024)/.052,1.14)
+     flash(arm,(t-.076)/.363,1.53)
+     flash(dorsal,(t-.439)/.061,1.39)
+     transmit(-5.7,13.7,-1.69,(t-.5)/.058,1)
+     flash(brainstem,(t-.573)/.138,1.38)
+     transmit(9.4,63.1,-1.69,(t-.711)/.058,1)
+     flash(cortex,(t-.784)/.176,1.31)
+    }
+    pulses.instanceMatrix.needsUpdate=release.instanceMatrix.needsUpdate=true
+   })
+  }
   mark('左初级运动皮质',0xf18962,[thread([[26,108],[32,107,-.66],[38,105,-.14]],3.36)])
   mark('上运动神经元',gold,[cut([[32,103],[35,97],[32,97.2],[29,97]],-.96,.76)])
   const dendrites=[oval(32,99,-1.42,1.12,1.15,.64)]
@@ -7625,20 +8159,8 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   fiber('左延髓锥体',[[4.4,27,-1],[3.7,18,-1.1],[3.7,11,-1.1]],1.21)
   fiber('锥体交叉',[[3.7,11,-1.1],[0,6,-1.1],[-5.6,1,-1.1]],1.23)
   fiber('右皮质脊髓侧束',[[-5.6,1,-1.1],[-6.3,-5,-1.1],[-6.3,-8,-1.1]],1.22)
-  // C8 viewed from the feet, anterior down. The cyan sensory root joins only after its ganglion.
-  const cross=[[0,-23],[11,-24],[22,-29],[28,-36],[27,-48],[20,-56],[9,-61],[2,-62],[0,-55]]
-  const horn=[[0,-41],[7,-40],[14,-32],[17,-29],[16,-36],[12,-42],[16,-49],[14,-54],[8,-55],[5,-49],[4,-45],[0,-44]]
-  const mirror=half=>half.concat(half.slice(1,-1).reverse().map(([x,y])=>[-x,y]))
-  tissue('颈髓白质','颈髓横断面中，白质包围灰质。较深的正中裂位于前方。',0xc4bdb0,[cut(mirror(cross),3.1,7)])
   mark('右颈髓前角',0xa67886,[cut([[-7,-42],[-12,-42],[-16,-49],[-14,-54],[-8,-55],[-5,-49]],-.21,1.2)])
-  tissue('颈髓灰质','脊髓中央的灰质呈蝶形。朝后的角较细长，朝前的角含有运动神经元。',0x967092,[cut(horn,.6,2.7),cut(horn.map(([x,y])=>[-x,y]),.59,2.7)])
-  tissue('中央管','脊髓中央的小管位于灰质连合内。',0x483f6d,[oval(0,-42.45,.08,.84,.82,.4)])
   mark('右皮质脊髓侧束',0xd9a566,[oval(-20.3,-36.7,1,3.68,4.8,1.61)])
-  const roots=[],sensory=[]
-  for(let i=0;i<5;i++){
-   sensory.push(thread([[-15-i*.72,-26.3-i*.55,2],[-28,-33-i*.8,1],[-36,-40,.26]],.53,15))
-   roots.push(thread([[-13-i,-59+1.1*i,1],[-25,-58.5+i*.51,.22],[-37,-56.43,.2],[-44,-54]],.57,14))
-  }
   sensory.push(oval(-36.8,-41.4,.18,3.8,4.3,2.99),thread([[-36.9,-42],[-40,-49],[-44,-54]],1.19))
   tissue('右侧后根和脊神经节','感觉神经元的胞体集中在脊神经节里，感觉纤维经后根进入脊髓。',0x609bbc,sensory)
   mark('右侧前根',0xe5b28a,roots)
@@ -7667,12 +8189,6 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   tissue('右腋动脉','内侧束位于腋动脉第二段的内侧。画面左侧是人体右边，内侧束在动脉的画面右侧。',0xb24760,[thread([[-78,-64,4],[-88,-75,4],[-93,-84,3],[-97,-96,2]],2.1,18)])
   tissue('正中神经的内侧根','臂丛内侧束还有其他分支，例如参与构成正中神经的内侧根。',0xb8a6aa,[thread([[-90,-89,-1],[-95,-87,-3],[-100,-91,-2]],.97)])
   // The ulnar nerve passes behind the medial epicondyle and then forwards between the FCU heads.
-  const bone=0xe2c7ab
-  tissue('右肱骨','此处保留肱骨及肘关节附近的骨性标志，帮助定位尺神经。',bone,
-   [oval(-108,-86,4.6,5.36,5.14,4.88),thread([[-108,-87,4.6],[-107,-98,4],[-105,-116,4]],3.18),oval(-105,-115,4.1,4.1,4.61,3.81),oval(-105,-118,3.82,5.62,3.48,3.63)])
-  tissue('右肱骨内上髁','内上髁位于肘关节内侧。尺神经绕过它的后方。',bone,[oval(-99.21,-117.52,.22,3.46,2.74,3.4)],.39)
-  tissue('右尺骨','解剖姿势下，尺骨在前臂的小指侧。',bone,[thread([[-102,-121,4.3],[-102,-132,4.1],[-101,-148,3.2]],1.89),oval(-102,-122,4.16,2.82,3.34,2.36),oval(-102,-119,6.56,1.88,3.52,2.1),oval(-101,-148,3.18,2.11,2,2.33)])
-  tissue('右桡骨','解剖姿势下，桡骨在前臂的拇指侧。',bone,[thread([[-109,-122,4.23],[-110,-135,4.1],[-112,-148,3.2]],1.85),oval(-112,-147.26,3.25,3.49,3.19,2.37),oval(-109,-122.32,4.23,2.56,1.92,2.13)])
   tissue('尺侧腕屈肌','尺神经经过尺侧腕屈肌的肱骨头与尺骨头之间，继续在前臂内侧下行。',0xb85762,
    [oval(-97.21,-129,1.17,1.74,8,1.63),oval(-102.64,-131,1.72,1.97,8.31,1.89),thread([[-97,-127,1],[-99,-136,1],[-99,-150,1]],1.28)])
   fiber('右尺神经',[[-92,-92,-1],[-96,-100,-1],[-97,-113,.24]],1.14)
@@ -7680,19 +8196,9 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   fiber('右尺神经',[[-99,-123,2.35],[-100,-132,-.58],[-101,-146,-1]],1.04)
   fiber('尺神经管',[[-101,-146,-1],[-100,-151,-1],[-101,-155,-1]],1.04)
   tissue('腕部骨性标志','在手腕掌侧，尺神经管邻近豌豆骨和钩骨钩。',bone,[oval(-96.75,-151,.65,1.75,1.95,1.61),oval(-104,-152,.61,1.88,1.94,1.62)])
-  tissue('腕骨','腕骨在前臂和掌骨之间分成两排。这里只标出与手部走向有关的骨性轮廓。',bone,
-   [[-112,-151],[-108,-151],[-104,-150],[-114,-154],[-110,-154],[-106,-154],[-102,-154]].map(([x,y])=>oval(x,y,3.4,2.29,1.81,2.24)))
-  const palm=[]
-  for(const [i,x] of [-126,-116,-109,-103,-98].entries()){
-   const y=i?-174-3*sin(PI*i/4):-168,a=-114+i*3.58
-   palm.push(thread([[a,-155,2.55],[i?-116+i*4:-120,-161,2.18],[x,y,1.37]],1.34,12),
-    oval(x,y,1.37,1.99,1.89,1.8),oval(a,-155,2.55,1.95,1.91,1.86))
-  }
-  tissue('右手掌骨','手掌朝向观察者，第一掌骨在拇指侧，第二掌骨与食指相连。',bone,palm)
   fiber('右尺神经深支',[[-101,-155,-1],[-102,-158,-.6],[-108,-160,-1],[-115,-162,-1],[-118,-166,-.68]],.9)
   mark('右尺神经深支',gold,[-1,1].map(s=>thread([[-118,-166,-.68],[-118+1.34*s,-166.5,-.9],[-118+2.31*s,-167.4,-.34]],.37)))
   tissue('右尺神经浅支','尺神经浅支主要分布到手掌尺侧和部分手指的皮肤。亮线跟踪的是深支。',0x96a3c8,[thread([[-101,-155,-.7],[-98,-160,-1.2],[-97,-170,-1]],.71)])
-  tissue('右食指近节指骨','第一骨间背侧肌的肌腱附着到食指近节指骨底的桡侧和指背腱膜。',bone,[thread([[-116,-178,1.34],[-116,-182,1.32],[-116,-186,1.25]],1.21),oval(-116,-179,1.29,1.65,1.25,1.57),oval(-116,-186,1.25,1.28,1.12,1.2)])
   const fdi=[-1,1].map(s=>surface(48,22,(u,t)=>{
    const w=.33+(s<0?2.25:1.84)*sin(PI*t)**.71
    const x=-117.77+s*(3.51-3.37*t)+(s<0?-1.14:.25)*sin(PI*t)
@@ -7759,29 +8265,7 @@ function decorateExtra(root,frame,rand,kind,lining,geo){
   mark('肌纤维动作电位',0xf07976,[thread([[-54,-216.1,-.27],[-44,-216.1,-.31],[-32,-216,-.77]],.48),
    thread([[-12,-216,-.77],[0,-216.1,-.41],[16,-216.1,-.29]],.48)])
   // Each magnification has its own clock. Electrical highlights stop at each presynaptic membrane.
-  const line=parts=>new T.CatmullRomCurve3(parts.flatMap((p,i)=>i?p.slice(1):p))
   const upper=line(paths.slice(0,7)),bouton=line([paths[7]]),lowerAxon=line(paths.slice(8)),terminal=line([points(stem)])
-  const pulses=new T.InstancedMesh(new T.TorusGeometry(1,.29,6,16),new T.MeshBasicMaterial({color:0xffec86}),20)
-  const release=new T.InstancedMesh(new T.SphereGeometry(1,9,6),new T.MeshBasicMaterial({color:0x50f6ff}),30)
-  const axis=v(0,0,1),horizontal=v(1,0,0)
-  pulses.frustumCulled=release.frustumCulled=false;root.add(pulses,release)
-  function shine(p,r,dir=horizontal){
-   pose.position.copy(p);pose.scale.setScalar(r)
-   pose.quaternion.setFromUnitVectors(axis,dir)
-   pose.updateMatrix();pulses.setMatrixAt(pulses.count++,pose.matrix)
-  }
-  function flash(curve,u,r){
-   if(u>=0&&u<1)shine(curve.getPointAt(u),r,curve.getTangentAt(u))
-  }
-  function transmit(x,y,d,u){
-   for(let i=0;i<6;i++){
-    const t=u-(i%3)*.12
-    if(t<=0||t>=1)continue
-    pose.position.copy(P(x+.35*(i-2.5)+.08*sin(t*PI+i),y-1.36*t,d))
-    pose.scale.setScalar(.18*sin(PI*t)**.37)
-    pose.updateMatrix();release.setMatrixAt(release.count++,pose.matrix)
-   }
-  }
   return slowMotion(elapsed=>{
    pulses.count=release.count=0
    const t=(elapsed/4.3+.33)%1,j=(elapsed/4.3+.49)%1
@@ -8101,7 +8585,7 @@ function createPassage(kind){
  for(const len of seg)dist.push(dist.at(-1)+len)
  const path=lumenPath(kind,dist)
  const length=dist.at(-1),loop=kind===0,R=length/((loop?2:1.72)*Math.PI)
- const oral=kind===1,bloodRoute=loop||spec.exchange!==undefined,study=!!spec.openSpace,eyeRoute=kind===15,earRoute=kind===16,alveolar=kind===17,villus=kind===18,lobule=kind===19,motor=kind===20,cutaway=eyeRoute||earRoute||alveolar||villus||lobule||motor
+ const oral=kind===1,bloodRoute=loop||spec.exchange!==undefined,study=!!spec.openSpace,eyeRoute=kind===15,earRoute=kind===16,alveolar=kind===17,villus=kind===18,lobule=kind===19,motor=kind===20,tactile=kind===21,cutaway=eyeRoute||earRoute||alveolar||villus||lobule||motor||tactile
  const inside=new T.Scene()
  inside.background=new T.Color(spec.fog??(bloodRoute?0x260516:oral?0x360910:kind===2?0x2b0813:kind>=8?0x311816:0x341524))
  inside.fog=new T.FogExp2(inside.background,cutaway?.004:study?.0095:.017)
@@ -8335,7 +8819,9 @@ function createPassage(kind){
     if(lobule&&current!==6)actions.push(['看胆汁流向',()=>{enter(6,1,.015);auto=false}])
     if(motor&&current!==4)actions.push(['看脊髓突触',()=>{enter(4,1,.5);auto=false}])
     if(motor&&current!==10)actions.push(['看神经肌接头',()=>{enter(10,1,.015);auto=false}])
-    show(part.name,motor?'运动指令 · 分段放大示意':lobule?'肝小叶 · 局部剖切放大示意':villus?'空肠绒毛 · 局部剖切放大示意':alveolar?'气血屏障 · 局部剖切放大示意':earRoute?'耳蜗 · 局部剖切放大示意':eyeRoute?'左眼 · 局部剖切放大示意':spec.end?spec.title+' · 放大示意':'口腔 · 结构定位','<p>'+part.desc+'</p>',actions)
+    if(tactile&&current!==9)actions.push(['看感觉交叉',()=>{enter(9,1,.33);auto=false}])
+    if(tactile&&current!==10)actions.push(['看丘脑中继',()=>{enter(10,1,.33);auto=false}])
+    show(part.name,tactile?'精细触觉 · 分段放大示意':motor?'运动指令 · 分段放大示意':lobule?'肝小叶 · 局部剖切放大示意':villus?'空肠绒毛 · 局部剖切放大示意':alveolar?'气血屏障 · 局部剖切放大示意':earRoute?'耳蜗 · 局部剖切放大示意':eyeRoute?'左眼 · 局部剖切放大示意':spec.end?spec.title+' · 放大示意':'口腔 · 结构定位','<p>'+part.desc+'</p>',actions)
    }
   }
   if(!bloodRoute)return
@@ -8423,6 +8909,7 @@ function createPassage(kind){
     ...alveolar?[['看气道侧',()=>beginTrip(2,6,1,.58)],['看血液侧',()=>beginTrip(0,6,1,.6)]]:[],
     ...villus?[['看空肠',()=>beginTrip(1,4,1,.22)],['看肠肝血流',()=>beginTrip(5,1,1,.6)],['跳看乳糜池',()=>beginTrip(12,9)]]:[],
     ...lobule?[['看肝窦内',()=>beginTrip(5,4,1,.55)],['进入肝内胆管',()=>beginTrip(8,0,1,.25)]]:[],
+    ...tactile?[['看薄皮乳头层',()=>openMap('parts','SK0005')],['看楔束',()=>openMap('parts','Z6280')],['看左丘脑',()=>openMap('parts','FJ1782')],['看左中央后回',()=>openMap('parts','FJ1797')],['对照锥体交叉',()=>{beginTrip(20,3,1,.015);voyage.stop()}]]:[],
     ...motor?[['看左锥体束',()=>openMap('parts','WT0025')],['看手部肌群',()=>openMap('parts','Z4555')],['看肌肉标本',()=>openMap('parts','muscle?group=神经肌接头放大')],['看肌节收缩',()=>openMap('parts','sarcomere?group=粗细肌丝滑行')]]:[]])
   show('到达体外',oral?'消化道 · 肛门':'泌尿道 · 尿道外口',
    '<p>'+(oral?'排便时，粪便通过肛管和肛门排出体外。':'排尿时，尿液通过尿道外口排出体外。')+'</p>',
@@ -8770,6 +9257,7 @@ function createPassage(kind){
    $('#inspectHint').hidden=!bloodRoute&&!spec.end&&!(micro&&(magnify||current===0))
    $('#microbes').textContent=magnify?'收起菌群':'看菌群'
    $('#inspectHint').textContent=eyeRoute?'剖切放大示意 · 金色光路 / 青色房水':
+    tactile?(inside.userData.paused?'静止':'分段放大')+' · 金环电活动 / 青点递质':
     motor?(inside.userData.paused?'静止':'分段放大')+' · 金色电活动 / 青点递质':
     lobule?(inside.userData.paused?'静止':'放大剖面')+' · 红血流→ 绿胆汁←':
     villus?(inside.userData.paused?'静止':'放大剖面')+' · 青色糖 / 金色脂质':
