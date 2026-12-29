@@ -301,10 +301,15 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 /* Red-cell journey */
 .outside #actionBox{row-gap:12px;transform:translateY(-43%)}
 #starts{display:flex;gap:10px;margin-top:clamp(14px,2.8vh,32px)}
-.outside #actionBox #lifeStart,.outside #actionBox #atlasStart{font-size:clamp(15px,1.21vw,19px);padding:0 clamp(11px,1.6vw,25px);gap:8px}
-.outside #actionBox #lifeStart{background:#082138d6;border-color:#a0deee91}
+.outside #actionBox #starts button{font-size:clamp(15px,1.21vw,19px);padding:0 clamp(11px,1.6vw,25px);gap:8px}
+.outside #actionBox :is(#lifeStart,#findStart){background:#082138d6;border-color:#a0deee91}
 .outside #actionBox #atlasStart{background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0}
 #starts svg{width:23px;height:23px;filter:none}
+@media(max-width:420px),(orientation:landscape) and (max-width:910px){
+ #starts{gap:6px}
+ .outside #actionBox #starts button{padding:0 8px;gap:5px;font-size:14px}
+}
+@media(max-width:374px),(orientation:landscape) and (max-width:720px){#starts svg{display:none}}
 #tourStart i{width:1.6em;height:1.18em;transform:rotate(-30deg);border-radius:50%;background:radial-gradient(ellipse at 52% 46%,#9e1231 4%,#db2441 26%,#ff6b68 47%,#ef3241 59%,#9a123a 69%);box-shadow:0 2px 4px #07304557,inset 0 -3px 2px #7311315e}
 #tourStart svg{margin-left:auto;width:18px;height:18px;fill:currentColor;filter:none}
 .outside #actionBox :is(#action,#vesselStart,#tourStart){height:44px;font-size:14px;color:#eaffff;letter-spacing:.01em;background:#041628b3;border:1px solid #b4eeff61;box-shadow:none;padding:0 12px;gap:6px}
@@ -467,7 +472,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-game="game.js?v=0126ea89fad7" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-game="game.js?v=30528978c309" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -567,7 +572,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <div id="actionBox">
  <section id="hero"><div class="signature"><svg><use href="#logo"/></svg>MICROCOSM 3D</div>
  <h1>人体世界</h1><p>从全身到细胞，探索身体里的每一段旅程。</p>
- <div id="starts"><button id="atlasStart"><svg><use href="#mapIcon"/></svg>全身解剖</button><button id="lifeStart"><svg><use href="#logo"/></svg>生命历程</button></div></section>
+ <div id="starts"><button id="atlasStart"><svg><use href="#mapIcon"/></svg>全身解剖</button><button id="findStart"><svg><use href="#scan"/></svg>识图挑战</button><button id="lifeStart"><svg><use href="#logo"/></svg>生命历程</button></div></section>
  <button id="tourStart"><i aria-hidden="true"></i>红细胞之旅</button>
  <button id="action"><svg><use href="#scan"/></svg><span></span><kbd>E</kbd></button>
  <button id="vesselStart"><svg><use href="#logo"/></svg>血管漫游</button>
@@ -624,7 +629,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
    </div>
    <div id="scanBar" hidden>
     <select id="scanMode" aria-label="切片图像"><option value="">分割模型</option><option value="blend">CT 叠加</option><option value="gray">灰阶 CT</option></select>
-    <select id="scanWindow" aria-label="CT 窗位预设"><option value="soft">软组织窗</option><option value="lung">肺窗</option><option value="bone">骨窗</option></select>
+    <select id="scanWindow" aria-label="切片对比度"></select>
     <button id="scanPrev" aria-label="上一层">上一层</button><button id="scanNext" aria-label="下一层">下一层</button>
    </div>
    <div id="valveBar" hidden>

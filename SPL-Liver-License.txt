@@ -35,3 +35,23 @@ License: https://www.openanatomy.org/atlas-pages/slicer-license.html
 3D Slicer Contribution and Software License Agreement, Version 1.0 (December 20, 2005), Parts B and C.
 
 New surfaces were extracted from the original label map, smoothed, simplified, recentered, annotated in Chinese and English, recolored and compressed. The modified model is for educational visualization only. It is not the original SPL Liver Atlas. No endorsement by the original authors, institutions or funding agencies is implied.
+
+Additional adapted educational models under the foregoing license
+
+SPL/NAC Brain Atlas (2017)
+Michael Halle, Florin Talos, Marianna Jakab, Nikos Makris, Dominic Meier, Laurence Wald, Bruce Fischl, Ron Kikinis.
+Additional contributors include Ilwoo Lyu, Martin Styner, Samira Farough, Ibraheem Naeem, Maria Naeem, George Papadimitriou and Madiha Tahir.
+Surgical Planning Laboratory, Brigham and Women's Hospital. Athinoula A. Martinos Center for Biomedical Imaging and Center for Morphometric Analysis, Massachusetts General Hospital. Harvard Medical School, Boston, MA, USA.
+https://www.openanatomy.org/atlas-pages/atlas-spl-nac-brain.html
+Changes include extracting surfaces from 1 mm label maps, transforming anatomical coordinates, smoothing, mesh simplification, adapting sulcal markers, assigning colors and Chinese names, and resampling, masking and quantizing T1/T2 intensities within labeled neural structures.
+
+SPL Head and Neck Atlas
+Marianna Jakab and Ron Kikinis. Other contributors include Neha Agrawal, Matthew D’Artista, Susan Kikinis, Dashawn Richardson and Daniel Sachs.
+https://www.openanatomy.org/atlas-pages/atlas-spl-head-and-neck.html
+SPL-derived segmentation only. No original MANIX CT is included.
+
+SPL Knee Atlas (2015)
+Jen Richolt, Marianna Jakab and Ron Kikinis.
+https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html
+
+The latter models are adaptations of SPL anatomical labels. Surfaces have been reconstructed, simplified, translated, annotated, recolored, and compressed for educational use. Original authors and institutions have not endorsed these modified versions.

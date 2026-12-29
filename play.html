@@ -301,10 +301,15 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 /* Red-cell journey */
 .outside #actionBox{row-gap:12px;transform:translateY(-43%)}
 #starts{display:flex;gap:10px;margin-top:clamp(14px,2.8vh,32px)}
-.outside #actionBox #lifeStart,.outside #actionBox #atlasStart{font-size:clamp(15px,1.21vw,19px);padding:0 clamp(11px,1.6vw,25px);gap:8px}
-.outside #actionBox #lifeStart{background:#082138d6;border-color:#a0deee91}
+.outside #actionBox #starts button{font-size:clamp(15px,1.21vw,19px);padding:0 clamp(11px,1.6vw,25px);gap:8px}
+.outside #actionBox :is(#lifeStart,#findStart){background:#082138d6;border-color:#a0deee91}
 .outside #actionBox #atlasStart{background:linear-gradient(115deg,#a9fbfb,#59deff);color:#04263a;box-shadow:0 5px 30px #2ddaf72b;border:0}
 #starts svg{width:23px;height:23px;filter:none}
+@media(max-width:420px),(orientation:landscape) and (max-width:910px){
+ #starts{gap:6px}
+ .outside #actionBox #starts button{padding:0 8px;gap:5px;font-size:14px}
+}
+@media(max-width:374px),(orientation:landscape) and (max-width:720px){#starts svg{display:none}}
 #tourStart i{width:1.6em;height:1.18em;transform:rotate(-30deg);border-radius:50%;background:radial-gradient(ellipse at 52% 46%,#9e1231 4%,#db2441 26%,#ff6b68 47%,#ef3241 59%,#9a123a 69%);box-shadow:0 2px 4px #07304557,inset 0 -3px 2px #7311315e}
 #tourStart svg{margin-left:auto;width:18px;height:18px;fill:currentColor;filter:none}
 .outside #actionBox :is(#action,#vesselStart,#tourStart){height:44px;font-size:14px;color:#eaffff;letter-spacing:.01em;background:#041628b3;border:1px solid #b4eeff61;box-shadow:none;padding:0 12px;gap:6px}
@@ -467,7 +472,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <symbol viewBox="0 0 24 24" id="help"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.3 3.3 0 1 1 5 2.85Q12 13 12 14M12 17.6v.1" stroke-width="2.1"/></symbol>
 <symbol viewBox="0 0 24 24" id="x"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
-<div id="loading" data-inline data-game="game.js?v=0126ea89fad7" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
+<div id="loading" data-inline data-game="game.js?v=30528978c309" role="status"><svg><use href="#logo"/></svg><strong>人体世界 3D</strong><span>正在准备场景…</span><a hidden href="lite.html#life">玩轻量版</a><button hidden>重新加载</button><noscript>请使用开启了 JavaScript 的浏览器打开。</noscript></div>
 <script>
 {
  const layer=document.getElementById('loading'),file=layer.dataset.game
@@ -567,7 +572,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
 <div id="actionBox">
  <section id="hero"><div class="signature"><svg><use href="#logo"/></svg>MICROCOSM 3D</div>
  <h1>人体世界</h1><p>从全身到细胞，探索身体里的每一段旅程。</p>
- <div id="starts"><button id="atlasStart"><svg><use href="#mapIcon"/></svg>全身解剖</button><button id="lifeStart"><svg><use href="#logo"/></svg>生命历程</button></div></section>
+ <div id="starts"><button id="atlasStart"><svg><use href="#mapIcon"/></svg>全身解剖</button><button id="findStart"><svg><use href="#scan"/></svg>识图挑战</button><button id="lifeStart"><svg><use href="#logo"/></svg>生命历程</button></div></section>
  <button id="tourStart"><i aria-hidden="true"></i>红细胞之旅</button>
  <button id="action"><svg><use href="#scan"/></svg><span></span><kbd>E</kbd></button>
  <button id="vesselStart"><svg><use href="#logo"/></svg>血管漫游</button>
@@ -624,7 +629,7 @@ body:not(.inside) :is(#sideActions,#locatorBox,#ports,#showNodes),body:not(.comp
    </div>
    <div id="scanBar" hidden>
     <select id="scanMode" aria-label="切片图像"><option value="">分割模型</option><option value="blend">CT 叠加</option><option value="gray">灰阶 CT</option></select>
-    <select id="scanWindow" aria-label="CT 窗位预设"><option value="soft">软组织窗</option><option value="lung">肺窗</option><option value="bone">骨窗</option></select>
+    <select id="scanWindow" aria-label="切片对比度"></select>
     <button id="scanPrev" aria-label="上一层">上一层</button><button id="scanNext" aria-label="下一层">下一层</button>
    </div>
    <div id="valveBar" hidden>
@@ -3844,6 +3849,177 @@ for(const tour of flowTours.slice(1))tour.paths=tour.stages.map((s,i)=>({step:i,
 
 const specimens = [
   {
+    name: '膝关节 · 四块骨头', pack: 'knee', context: '', view: [.4,.06],
+    steps: [
+      ['髌骨', 'KN0004', '膝盖正前方，有一块可以单独看清的小骨。', '摸一摸自己的膝盖，前面突出的就是髌骨。转到后面看，它和股骨之间有关节面。'],
+      ['股骨远端', 'KN0001', '找从大腿伸下来、末端有两个圆隆的那块骨。', '两个圆隆叫股骨内侧髁和外侧髁。从后方看，中间的凹陷是髁间窝。'],
+      ['胫骨近端', 'KN0002', '股骨下方，两块小腿骨中哪一块顶端宽得像平台？', '胫骨平台承接股骨，内外两侧各有一块半月板。下一组就能看到它们。'],
+      ['腓骨近端', 'KN0003', '转向膝后，找贴在胫骨外侧、细小的那一块。', '这段骨头的上端叫腓骨头。辨认膝关节内外侧时，可以先找它来定外侧。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK500017/',
+  },
+  {
+    name: '膝关节 · 半月板与交叉韧带', pack: 'knee', context: 'KN0002 KN0003', view: [0,1.23],
+    steps: [
+      ['外侧半月板', 'KN0009', '从上方看胫骨平台。靠近灰色腓骨头的弧形垫在哪里？', '腓骨头在外侧。这一侧的半月板比较接近环形，能帮助分散股骨传下来的压力。'],
+      ['内侧半月板', 'KN0010', '另一侧有一块开口更大的 C 形垫。', '内侧半月板靠近胫侧副韧带。对比两侧，看看哪一块的弧线更长、开口更大。'],
+      ['前交叉韧带', 'KN0011', '把模型转到侧面。两条带子中，哪条从胫骨偏前处斜向后上方？', '前交叉韧带常写作 ACL，它帮助限制胫骨相对股骨向前滑动。'],
+      ['后交叉韧带', 'KN0012', '沿另一条带子往下找，它接在胫骨靠后的位置。', '后交叉韧带常写作 PCL，它帮助限制胫骨相对股骨向后滑动。前后两条韧带在膝内交错。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK500017/',
+  },
+  {
+    name: '脑 MRI · 侧面看脑干', pack: 'brain', context: '', scan: ['x',75,'t1'],
+    steps: [
+      ['胼胝体', 'NB0223', '看上半部。哪条弯曲的带子像拱桥一样横跨前后？', '胼胝体把左右大脑半球连接起来。这张切片略偏离正中，看到的是这束纤维的截面。'],
+      ['中脑', 'NB0016', '沿着脑干从上往下看，先找脑桥上方的短段。', '中脑在脑桥上方。金色只标出了图谱中单列为中脑的区域，部分核团另有标注。'],
+      ['脑桥', 'NB0015', '脑干中间向前鼓起的部分在哪里？画面左边是前方。', '脑桥位于中脑和延髓之间。看它向前鼓起的轮廓，就容易把这三段区分开。这里显示部分脑桥。'],
+      ['延髓', 'NB0027', '从脑桥继续往下，找逐渐变细的一段。', '延髓是脑干最下方的一段，向下接脊髓。把颜色关掉，再试着沿轮廓从上往下认一遍。'],
+    ],
+    source: 'https://www.openanatomy.org/atlas-pages/atlas-spl-nac-brain.html',
+  },
+  {
+    name: '脑 MRI · 侧脑室与尾状核', pack: 'brain', context: '', scan: ['y',95,'t2'],
+    steps: [
+      ['左侧脑室主体', 'NB0002', '从脚往头看，人体左侧在画面右边。先找靠近中线、里面有液体的腔。', '这里是左侧脑室的一部分。切换 T1 和 T2，脑脊液在这份 T2 图像上显得更亮。'],
+      ['右侧脑室主体', 'NB0018', '中线另一侧，找和刚才相对的那条腔。', '左右大脑半球各有一个侧脑室。两侧形状可能有差别，辨方向时看图上的体左和体右。'],
+      ['左尾状核', 'NB0005', '回到人体左侧，在侧脑室前部的外缘找紧贴它的一小块。', '尾状核头紧邻侧脑室额角。注意核团和脑室是相邻的两个结构。'],
+      ['右尾状核', 'NB0021', '在画面左半边，找右侧脑室前部外缘的对应区域。', '左右尾状核都沿侧脑室弯曲延伸。这一层只能看见其中的一部分。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK532932/',
+  },
+  {
+    name: '脑 MRI · 海马与杏仁体', pack: 'brain', context: '', scan: ['y',71,'t1'],
+    steps: [
+      ['左海马', 'NB0009', '图上方是前，画面右边是人体左侧。找这一侧两个色块中靠后的一个。', '海马位于颞叶内侧，与记忆形成有关。这张横断面只显示它的一段。'],
+      ['左杏仁体', 'NB0010', '在同一侧，顺着海马向前看。', '杏仁体位于海马前方。关掉颜色后，两者的分界未必清楚，色块边缘按图谱标注。'],
+      ['右海马', 'NB0024', '换到人体右侧，找靠后的那一块。', '右海马和左海马位于两侧颞叶内侧。打开「回看此层」，可以逐层观察它们的轮廓。'],
+      ['右杏仁体', 'NB0025', '在右海马的前方，找另一侧杏仁体的对应区域。', '在这张图上，左右两侧都可以用前方的杏仁体和后方的海马相互定位。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK537102/',
+  },
+  {
+    name: '大脑 · 中央沟前后的运动和感觉', pack: 'brain', context: '', view: [0,1.24],
+    steps: [
+      ['左中央前回', 'NB0172', '初始视角从头顶往下看，画面下方是前。找人体左侧靠前的一条。', '中央前回在中央沟前方，包含初级运动皮层。点「解剖定位」，可以跟随运动指令去右手。'],
+      ['左中央后回', 'NB0170', '同一侧紧贴在它后面、隔着中央沟的是哪条脑回？', '中央后回包含初级躯体感觉皮层。右手指尖传来的精细触觉信息会到达左侧相应区域。'],
+      ['右中央前回', 'NB0207', '换到体右一侧，找中央沟前方的脑回。', '右侧初级运动皮层主要控制身体左侧的随意运动。'],
+      ['右中央后回', 'NB0205', '找人体右侧紧邻中央前回后方的一条。', '把两侧放在一起看，每侧都可以用中央沟区分前面的运动区和后面的躯体感觉区。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK575742/',
+  },
+  {
+    name: '视路 · 从视神经到视束', pack: 'brain', context: 'NB0127 NB0128', view: [0,.8],
+    steps: [
+      ['左视神经', 'NB0031', '从人体左眼方向往中间走，找在交叉之前的一段。', '视神经把同一眼的视网膜信号送往视交叉。这里仅保留图谱中标出的部分。'],
+      ['右视神经', 'NB0041', '另一只眼通向交叉处的是哪一段？', '交叉之前，左右视神经分别来自左右眼。'],
+      ['视交叉', 'NB0036', '两条视神经会合的短小区域在哪里？', '来自两眼视网膜鼻侧的纤维在这里交叉到对侧，颞侧纤维留在原侧。模型只显示外形。'],
+      ['左视束', 'NB0032', '越过交叉处，沿人体左侧向后找，末端靠近灰色小块。', '左视束传递两只眼接收到的右半视野信息。灰色小块是外侧膝状体。'],
+      ['右视束', 'NB0042', '另一侧从交叉处走向右外侧膝状体的是哪一条？', '右视束携带左半视野的信息。可以把交叉之前的视神经和交叉之后的视束对照着记。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK538493/',
+  },
+  {
+    name: '眼外肌 · 从后看左眼', pack: 'facial', context: 'NF0021', view: [3.14,.12],
+    steps: [
+      ['左上直肌', 'NF0011', '灰色的是眼球。从后方看，哪条肌肉贴着它的上方？', '上直肌能把眼球向上转，也参与内收和内旋。这里只展示四条直肌。'],
+      ['左下直肌', 'NF0015', '找和上直肌相对、从眼球下方走过的肌肉。', '下直肌能把眼球向下转，也参与内收和外旋。'],
+      ['左内直肌', 'NF0009', '初始视角从后看左眼，鼻子在画面右边。找朝鼻子这一侧的肌肉。', '内直肌使眼球向鼻侧转动。两眼看近处时，两侧内直肌都参与会聚。'],
+      ['左外直肌', 'NF0017', '哪条直肌在眼球靠近太阳穴的一侧？', '外直肌使眼球向外转。它和同一只眼的内直肌作用方向相反。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK10793/',
+  },
+  {
+    name: '左侧咀嚼肌 · 咬合与张口', pack: 'facial', context: '', view: [3.14,.1],
+    steps: [
+      ['左颞肌', 'NF0001', '哪块肌肉位置最高，向上展开成扇形？', '颞肌向下收拢到下颌骨的冠突。咬紧牙时，它会参与上提下颌骨。'],
+      ['左咬肌', 'NF0003', '找靠脸颊外侧、从颧弓附近向下延伸的大块肌肉。', '咬肌覆盖下颌支外侧，是上提下颌骨的主要肌肉之一。'],
+      ['左翼内肌', 'NF0007', '转一转模型，在咬肌的内侧找向下走的肌肉。', '翼内肌在下颌支的内侧。它和外侧的咬肌一起帮助闭口。'],
+      ['左翼外肌', 'NF0005', '找比翼内肌靠上、走向较平的一小块。', '两侧翼外肌一起收缩可以使下颌前伸，也参与张口运动。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK557988/',
+  },
+  {
+    name: '头颈 · 舌骨与喉软骨', pack: 'headneck', context: '', view: [1.3,.09],
+    steps: [
+      ['舌骨', 'HN0003', '找位置最高、两端向后伸出的弯骨。', '舌骨位于下颌骨和喉之间。它的下方就是甲状软骨。'],
+      ['甲状软骨', 'HN0046', '找舌骨下方、从前面护住喉的两片软骨板。', '甲状软骨左右两片在前方会合，形成喉结所在的突起。转到后面能看到开口。'],
+      ['环状软骨', 'HN0047', '紧贴甲状软骨下方，找后面较宽、前面较窄的一圈。', '环状软骨围成完整的环。转到背面，能看到比前方高的软骨板。'],
+      ['甲状腺', 'HN0045', '下方有一对向两边展开的腺叶，在哪里？', '甲状腺是分泌激素的腺体。和它名字相近的甲状软骨则构成喉的支架。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK553185/',
+  },
+  {
+    name: '头颈血管 · 主动脉弓的三大分支', pack: 'headneck', context: 'HN0050 HN0056', view: [.45,.27],
+    steps: [
+      ['主动脉弓及相邻段', 'HN0048', '在最下方，找发出三条分支的粗大弯管。', '这份标本呈常见的三分支排列。沿着弓逐一看，注意哪些血管共用起点。'],
+      ['头臂干', 'HN0049', '找接在两条灰色血管下方的一小段共同主干。', '头臂干在这份标本中分成右颈总动脉和右锁骨下动脉，两支都标成灰色。'],
+      ['左颈总动脉', 'HN0051', '哪一支直接从弓上发出，沿人体左侧颈部向上走？', '在这个标本里，左颈总动脉是第二个分支，右颈总动脉则先经过头臂干。'],
+      ['左锁骨下动脉', 'HN0057', '余下的那支向人体左侧肩部伸展，从哪里出发？', '左锁骨下动脉从弓上发出，向左上肢方向延伸。模型仅保留扫描范围内的部分。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK499911/',
+  },
+  {
+    name: '肾单位 · 血液和滤液各走哪条路', pack: 'nephron', context: 'NE0003', view: [.12,.08],
+    steps: [
+      ['入球小动脉', 'NE0020', '初始视角下，看血管团的右侧。找从右上方弯下来、接入血管团的那条。', '血液从入球小动脉进入肾小球。图里把肾小囊壁隐藏了，方便看清血管。'],
+      ['肾小球毛细血管丛', 'NE0002', '两条小动脉之间，哪一团细血管绕成了许多小圈？', '血液在这些血管袢里流动。部分水和小分子通过滤过屏障，进入肾小囊腔。'],
+      ['出球小动脉', 'NE0021', '哪条血管从血管团出来，弯向初始画面的右下方？', '留在血管里的血液经出球小动脉离开肾小球。入球和出球的两条血管都是小动脉。'],
+      ['近曲小管', 'NE0004', '跟着灰色小箭头，找血管团另一侧弯了好几个大弯的粗管。', '滤液从肾小囊的尿极进入近曲小管。这里会把大量水和有用的溶质重新吸收回来。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab12/kidney/',
+  },
+  {
+    name: '肾单位 · 顺着长髓袢走一圈', pack: 'nephron', context: '', view: [0,0],
+    steps: [
+      ['近端小管直部', 'NE0005', '把模型复位。沿着 U 形管左边往下走，先找变细之前的粗管。', '近曲小管之后，管道逐渐变直，向肾髓质延伸。这一段也叫髓袢降支粗段。'],
+      ['髓袢降支细段', 'NE0006', '紧接上一段，哪条细管一路向下伸到 U 形弯底？', '在这条长髓袢里，管液沿降支深入髓质。降支细段的许多部位容易让水透过。'],
+      ['髓袢升支细段', 'NE0007', '绕过弯底，找向上走、还没变粗的那一段。', '长髓袢的升支细段不容易让水透过，氯化钠可以从管液移向周围组织。'],
+      ['髓袢升支粗段', 'NE0008 NE0009', '继续向上，找回程中明显变粗的管段。', '升支粗段从髓质回到皮质。它能主动重吸收盐，水却很难跟着通过，所以管液逐渐变稀。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK538339/',
+  },
+  {
+    name: '肾小球滤过屏障 · 从血液到足突', pack: 'barrier', context: '', view: [.08,-.12],
+    steps: [
+      ['内皮糖萼', 'FB0003', '初始画面的下方是血液侧。找像小树枝一样从薄层表面伸出来的细丝。', '糖萼覆盖在内皮朝向血液的一面，有助于限制白蛋白通过。这里只画了部分分枝。'],
+      ['有窗内皮', 'FB0001', '糖萼长在哪一层上？把模型向上翻，可以看到许多小孔。', '毛细血管内皮的薄处有窗孔。水和许多小分子可以通过，血细胞通常留在血管内。'],
+      ['肾小球基膜', 'FB0004', '从侧面看，找夹在有窗内皮和上方两条足突之间的厚层。', '基膜是内皮和足细胞之间的细胞外基质。它为细胞提供支撑，也参与选择性滤过。'],
+      ['足细胞的足突', 'FB0009 FB0010', '基膜另一面贴着两条并排的小突起，点其中任意一条。', '相邻足细胞的足突交错排列，足突之间留有滤过裂隙。下一组可以从上方观察这些缝隙。'],
+    ],
+    source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8667033/',
+  },
+  {
+    name: '肾小球滤过屏障 · 足突间的裂隙膜', pack: 'barrier', context: 'FB0009 FB0010', view: [0,1.4],
+    steps: [
+      ['足细胞 A 的一级突起', 'FB0007', '从上方看，哪条粗枝沿初始画面的上边横向伸展？', '这是一个足细胞的一级突起，向下分出更细的足突。A 和 B 只用来区分图里的两个细胞。'],
+      ['足细胞 B 的一级突起', 'FB0008', '在画面的另一边，找与第一条粗枝大致平行的长枝。', '下边的长枝来自相邻的足细胞。两边伸出的足突互相穿插，像两只手的手指交错。'],
+      ['两侧的邻近足突', 'FB0011 FB0012', '中间灰色的是一对足突。点它们旁边任意一根同样形状的彩色短枝。', '这些足突从两条不同的一级突起伸出。相邻足突之间的细缝就叫滤过裂隙。'],
+      ['足突间裂隙膜', 'FB0013 FB0014', '放大看两根灰色足突之间，找跨过细缝、像鞋带一样交叉的小网。', '裂隙膜连接相邻的足突，帮助限制大分子通过。网线只示意连接位置，和血液侧的内皮窗孔分处基膜两侧。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab12/electron-micrographs/',
+  },
+  {
+    name: '胰腺 · 胰液从哪里流出', pack: 'pancreas', context: '', view: [0,.06],
+    steps: [
+      ['剖开的胰腺泡', 'PI0001', '三个腺泡中，哪个露出了朝向中央小腔的细胞？', '腺泡细胞围成一个小腔，把消化酶和酶原释放到腔里。这里移去了一部分细胞，方便看清内部。'],
+      ['相邻的胰腺泡', 'PI0002', '找另外两个没有剖开的球形结构，点其中一个。', '许多相邻的腺泡各自排出分泌物，最后汇入同一套导管系统。'],
+      ['闰管', 'PI0006', '每个腺泡下方都有一条向下走的细管，点任意一条。', '闰管的起始部伸进腺泡内。导管上皮也参与分泌富含碳酸氢根的液体。'],
+      ['小叶内导管', 'PI0007', '这几条细管向下汇入哪一条较粗的管道？', '胰液沿导管汇入更大的胰管，再进入十二指肠。点「解剖定位」后可以跟着胰液继续走。'],
+    ],
+    source: 'https://histologylab.ctl.columbia.edu/lab17/exocrine-and-endocrine-pancreas/',
+  },
+  {
+    name: '胰岛 · 激素怎样进入血液', pack: 'pancreas', context: 'PI0009 PI0010', view: [.16,.32],
+    steps: [
+      ['胰岛内分泌细胞', 'PI0013 PI0014 PI0015 PI0016', '哪一团由许多小细胞聚在一起，中间穿过密集的血管？', '这里把四类胰岛细胞标成同一色。它们分泌的激素经组织液进入毛细血管，其中 β 细胞分泌胰岛素。'],
+      ['胰岛毛细血管网', 'PI0011', '两条灰色血管之间，找穿过这团小细胞的分支。', '胰岛细胞与毛细血管离得很近。进入血液的激素能随血流到达身体其他部位。'],
+      ['腺泡周围的毛细血管', 'PI0012', '离开密集的细胞团，哪些细管向两边延伸，围出较大的圈？', '这些细管环绕着邻近的腺泡。图中只画出部分连接，没有指定唯一的血流方向。'],
+      ['闰管和小叶内导管', 'PI0005 PI0006 PI0007', '哪组管道在下方汇合，和上面的血管分开？', '胰岛激素进入血液，胰液经导管流向小肠。两条路径在这幅模型里各自连通。'],
+    ],
+    source: 'https://www.ncbi.nlm.nih.gov/books/NBK532912/',
+  },
+  {
     name: '两肺的五个肺叶', pack: 'z', context: 'Z1108 Z1092 Z1107', view: [-0.12, -0.28],
     steps: [
       ['右肺上叶', 'Z1078', '哪一叶在水平裂上方？', '右肺的水平裂把上叶和中叶分开，上叶向上延伸到肺尖。'],
@@ -5139,13 +5315,16 @@ function sectionPaths(mesh,parts,axis,plane){
  return paths.sort((x,y)=>y.area-x.area)
 }
 
-// CT voxels and segmented meshes use the same coordinates. Each plane keeps the
+// Image voxels and segmented meshes use the same coordinates. Each plane keeps the
 // source label at each pixel so picking does not depend on the display window.
 function scanSection(meta,volume,a,index,parts,active,tint,blend,preset){
  const {shape,origin,spacing,levels,anchors}=meta
- const [center,width]=({soft:[55,370],lung:[-400,1450],bone:[420,1800]})[preset]
+ const size=shape[0]*shape[1]*shape[2],mr=meta.modality==='MRI'
+ const offset=mr&&preset==='t2'?size:0
+ const [center,width]=({soft:[55,370],lung:[-400,1450],bone:[420,1800]})[preset]||[]
  const lut=new Uint8ClampedArray(256)
  for(let i=0,j=1;i<lut.length;i++){
+  if(mr){lut[i]=i;continue}
   if(i>levels[j])j++
   const t=(i-levels[j-1])/(levels[j]-levels[j-1])
   const value=anchors[j-1]+t*(anchors[j]-anchors[j-1])
@@ -5155,19 +5334,19 @@ function scanSection(meta,volume,a,index,parts,active,tint,blend,preset){
  const canvas=document.createElement('canvas')
  canvas.width=w;canvas.height=h
  const context=canvas.getContext('2d'),image=context.createImageData(w,h),rgba=image.data
- const byLabel=[],seen=new Set(),labels=volume.subarray(volume.length/2)
+ const byLabel=[],seen=new Set(),labels=volume.subarray(-size)
  for(const p of parts)byLabel[+p.id.slice(2)]=p
  const start=index*stride[a]
  for(let y=0,n=0;y<h;y++){
   let i=start+y*stride[v]
   for(let x=0;x<w;x++,i+=stride[u]){
-   const gray=lut[volume[i]],p=byLabel[labels[i]]
+   const gray=lut[volume[i+offset]],p=byLabel[labels[i]]
    if(p)seen.add(p)
    const selected=p&&(p===active||p.layer===4)
    const edge=selected&&(!x||x===w-1||!y||y===h-1||
     labels[i-stride[u]]!==labels[i]||labels[i+stride[u]]!==labels[i]||
     labels[i-stride[v]]!==labels[i]||labels[i+stride[v]]!==labels[i])
-   const alpha=edge?1:!blend||!p?0:selected?.5:.32
+   const alpha=edge?1:!blend||!p?0:selected?.5:p.quizColor?.62:.32
    const color=alpha?(selected?0xffbd42:tint(p)):0
    const base=gray*(1-alpha)
    rgba[n++]=base+(color>>16)*alpha
@@ -5259,7 +5438,13 @@ function bodyAtlas(){
 <p><a href="https://github.com/Project-MONAI/monai-physio/blob/7eb0fe9a952d5f63c9b8763393572d07fa96e7af/data/Duke-Heart-4DLabelmaps/README.md" target="_blank" rel="noopener">Duke Heart 4D Labelmaps</a> · Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University. CC BY · <a href="https://doi.org/10.1002/mp.17945" target="_blank" rel="noopener">Malin 等，Medical Physics，2025</a>。从同一例门控 CT 的 10 个时相独立提取、简化并标注，按原时相循环慢放，未在帧间补形。四腔血池与大动脉是腔内空间，仅显示左心室心肌。主动脉弓在扫描范围外，血管可被截断。分割存在空隙和重叠，画面中的相对大小由各心腔标签体素数与该腔最大值比较，仅供教学，不可推算心率或诊断。</p>
 <p><a href="https://doi.org/10.6084/m9.figshare.26878867.v6" target="_blank" rel="noopener">AirRC Dataset v6</a> · Jian Liu, Zheng Zhang, Bing Niu, Shuai Kang, Juan Ren, Lei Wang, Kai Xu，<a href="https://doi.org/10.1038/s41597-025-06074-6" target="_blank" rel="noopener">Scientific Data，2025</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。原影像来自 <a href="https://doi.org/10.1016/j.media.2017.06.015" target="_blank" rel="noopener">LUNA16</a> 和 <a href="https://doi.org/10.1118/1.3528204" target="_blank" rel="noopener">LIDC-IDRI</a>。使用一例成人胸部 CT 的公开分割，按主连通区重建、平滑、减面、配色及翻译。气道腔和壁经形态学估算，壁厚不代表实测值。只展示部分可见血管和气道，未包含肺实质。</p>
 <p><a href="https://www.openanatomy.org/atlas-pages/atlas-spl-liver.html" target="_blank" rel="noopener">SPL Liver Atlas</a> · M. Jakab, S. Pujol, K. Shaffer, R. Kikinis，2014。根据原始标签重新提取、平滑和简化曲面，调整配色并添加中英文标注。原图谱未说明个体年龄和健康状况，肾脏和部分大血管仅见局部。仅供教学。</p>
-<details><summary>肝脏图谱改编及许可全文</summary><div id="splNotice" lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></details>
+<p><a href="https://www.openanatomy.org/atlas-pages/atlas-spl-nac-brain.html" target="_blank" rel="noopener">SPL/NAC Brain Atlas</a> · Michael Halle 等，2017。脑与头面肌来自同一位志愿者的 MRI。感谢 Ilwoo Lyu 和 Martin Styner 提供脑沟标记，Ibraheem Naeem 和 Maria Naeem 标注头颈肌肉。脑部 T1、T2 图像按 1 毫米网格重采样并压缩灰度，仅保留有脑部标签的区域。22 条脑沟标记只在三维图中指示走向。头面肌单独展示，未覆盖全部肌群。</p>
+<p><a href="https://www.openanatomy.org/atlas-pages/atlas-spl-head-and-neck.html" target="_blank" rel="noopener">SPL Head and Neck Atlas</a> · Marianna Jakab、Ron Kikinis，2015。按 SPL 基于 <a href="https://www.osirix-viewer.com/resources/dicom-image-library/" target="_blank" rel="noopener">OsiriX MANIX</a> 制作的分割标签重建，未收录原始 CT 图像。五对肋骨按左右拆分，颅顶、胸廓和部分血管在标注边缘截止。</p>
+<p><a href="https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html" target="_blank" rel="noopener">SPL Knee Atlas</a> · Jen Richolt、Marianna Jakab、Ron Kikinis，2015。由膝关节 MRI 的半自动分割标签重建，未收录原始切片。图谱坐标呈左膝朝向，原作者未注明采集侧别。膝周部分肌腱和细小分支可能不完整。</p>
+<p>以上 SPL 图谱均为教学改编版。曲面经过平滑、简化、重新配色和标注，交界处可能出现细缝或重叠。仅供学习，不可用于诊疗。适用 <a href="https://www.openanatomy.org/atlas-pages/slicer-license.html#PART-B" target="_blank" rel="noopener">3D Slicer 许可第 B 部分</a>。再分发时须保留完整条款和署名，注明改动，并自行取得所需的第三方授权。</p>
+<details><summary>SPL 脑、头面肌、头颈、膝及肝脏图谱的署名与许可全文</summary><div id="splNotice" lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></details>
+<p>肾单位和肾小球滤过屏障为放大示意。选取一个近髓肾单位的长髓袢及集合管，箭头表示管液方向。滤过屏障只画了部分毛细血管壁，放大了窗孔、足突和裂隙膜。参考哥伦比亚大学的<a href="https://histologylab.ctl.columbia.edu/lab12/kidney/" target="_blank" rel="noopener">肾脏切片</a>与<a href="https://histologylab.ctl.columbia.edu/lab12/electron-micrographs/" target="_blank" rel="noopener">电镜图</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8278373/" target="_blank" rel="noopener">滤过屏障综述</a>。不能用于测量或估算滤过率。</p>
+<p>胰岛和腺泡为局部放大示意。用三组腺泡、四类胰岛细胞和部分血管分支对照内分泌与外分泌。细胞数量、管腔大小和排列经过简化。参考哥伦比亚大学的<a href="https://histologylab.ctl.columbia.edu/lab17/exocrine-and-endocrine-pancreas/" target="_blank" rel="noopener">胰腺组织学</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7306124/" target="_blank" rel="noopener">胰腺血流研究</a>。</p>
 <p>淋巴结的剖面将血管、淋巴通道和免疫细胞分开显示。参考<a href="https://histologylab.ctl.columbia.edu/lab08/lymph-nodes/" target="_blank" rel="noopener">淋巴结组织学</a>和<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7063836/" target="_blank" rel="noopener">淋巴结内细胞定位</a>。细胞已放大，滤泡数量和位置随个体与免疫活动变化。</p>
 <p>密质骨与松质骨为独立放大示意。骨单位剖开后显示骨陷窝与骨细胞，细小管道已加粗。红骨髓显示血窦及部分造血细胞，细胞数量、比例和间距经过简化。参考哥伦比亚大学的<a href="https://histologylab.ctl.columbia.edu/lab04/bone/" target="_blank" rel="noopener">骨组织</a>和<a href="https://histologylab.ctl.columbia.edu/lab07/hematopoiesis/" target="_blank" rel="noopener">造血组织</a>，以及<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9293977/" target="_blank" rel="noopener">巨核细胞相关资料</a>。</p>
 <p>骨骼肌放大剖面展示平行肌束、结缔组织、肌纤维内的横纹和一处神经肌接头。各部位放大比例有差异。<a href="https://histologylab.ctl.columbia.edu/lab06/skeletal-muscle/" target="_blank" rel="noopener">骨骼肌组织学</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4888529/" target="_blank" rel="noopener">微循环</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK470413/" target="_blank" rel="noopener">神经肌接头</a>。</p>
@@ -5269,8 +5454,8 @@ function bodyAtlas(){
 <p>有毛薄皮局部为放大教学模型。各层、管径与细胞间距为便于观察而调整，没有逐一描绘所有细胞。<a href="https://histologylab.ctl.columbia.edu/lab10/skin-slides/" target="_blank" rel="noopener">哥伦比亚大学组织学</a> · <a href="https://ubwp.buffalo.edu/histology/integument-histology-notes/" target="_blank" rel="noopener">布法罗大学皮肤组织学</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482237/" target="_blank" rel="noopener">皮肤附属器</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6969866/" target="_blank" rel="noopener">皮肤血流</a>。</p>
 <p><a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> · NLM Visible Human · Allen Brain。Browne, Kristen, and Heidi Schlehlein. 2026. 3D Reference Organ Set for <a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">Female</a> / <a href="https://doi.org/10.48539/HBM833.WZWN.425" target="_blank" rel="noopener">Male</a>, v1.10. CC BY 4.0。两套器官模型共用 Allen 脑图谱，侧别按身体坐标校正，胎盘和淋巴结剖面独立展示。</p>
 <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">心脏与血流参考 · NHLBI</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">消化道与菌群</a>　<a target="_blank" rel="noopener" href="https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">肾脏</a>　<a target="_blank" rel="noopener" href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system">气道</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK545271/">口腔解剖</a>　<a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK448070/">气管解剖</a>　<a href="https://www.hematology.org/resources/patients/blood-basics" target="_blank" rel="noopener">血液成分 · ASH</a></div>`)
- $('#splNotice').textContent="All or portions of this licensed product (such portions are the “Software”) have been obtained under license from The Brigham and Women’s Hospital, Inc. and are subject to the following terms and conditions:\n\nPART B. DOWNLOADING AGREEMENT License from Brigham with Right to Sublicense (“Software License”).\n\n1. As used in this Software License, “you” means the individual downloading and/or using, reproducing, modifying, displaying and/or distributing the Software and the institution or entity which employs or is otherwise affiliated with such individual in connection therewith. The Brigham and Women’s Hospital, Inc. (“Brigham”) hereby grants you, with right to sublicense, with respect to Brigham’s rights in the software, and data, if any, which is the subject of this Software License (collectively, the “Software”), a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software, provided that:\n(a) you accept and adhere to all of the terms and conditions of this Software License;\n(b) in connection with any copy of or sublicense of all or any portion of the Software, all of the terms and conditions in this Software License shall appear in and shall apply to such copy and such sublicense, including without limitation all source and executable forms and on any user documentation, prefaced with the following words: “All or portions of this licensed product (such portions are the “Software”) have been obtained under license from The Brigham and Women’s Hospital, Inc. and are subject to the following terms and conditions:”\n(c) you preserve and maintain all applicable attributions, copyright notices and licenses included in or applicable to the Software;\n(d) modified versions of the Software must be clearly identified and marked as such, and must not be misrepresented as being the original Software; and\n(e) you consider making, but are under no obligation to make, the source code of any of your modifications to the Software freely available to others on an open source basis.\n\n2. The license granted in this Software License includes without limitation the right to (i) incorporate the Software into proprietary programs (subject to any restrictions applicable to such programs), (ii) add your own copyright statement to your modifications of the Software, and (iii) provide additional or different license terms and conditions in your sublicenses of modifications of the Software; provided that in each case your use, reproduction or distribution of such modifications otherwise complies with the conditions stated in this Software License.\n\n3. This Software License does not grant any rights with respect to third party software, except those rights that Brigham has been authorized by a third party to grant to you, and accordingly you are solely responsible for (i) obtaining any permissions from third parties that you need to use, reproduce, make derivative works of, display and distribute the Software, and (ii) informing your sublicensees, including without limitation your end-users, of their obligations to secure any such required permissions.\n\n4. The Software has been designed for research purposes only and has not been reviewed or approved by the Food and Drug Administration or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any commercialization of the Software is at the sole risk of the party or parties engaged in such commercialization. You further agree to use, reproduce, make derivative works of, display and distribute the Software in compliance with all applicable governmental laws, regulations and orders, including without limitation those relating to export and import control.\n\n5. The Software is provided “AS IS” and neither Brigham nor any contributor to the software (each a “Contributor”) shall have any obligation to provide maintenance, support, updates, enhancements or modifications thereto. BRIGHAM AND ALL CONTRIBUTORS SPECIFICALLY DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL BRIGHAM OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY RELATED TO THE SOFTWARE, EVEN IF BRIGHAM OR ANY CONTRIBUTOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS, DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO INDEMNIFY AND HOLD HARMLESS BRIGHAM AND ALL CONTRIBUTORS FROM AND AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS ARISING THEREFROM.\n\n6. None of the names, logos or trademarks of Brigham or any of Brigham’s affiliates or any of the Contributors, or any funding agency, may be used to endorse or promote products produced in whole or in part by operation of the Software or derived from or based on the Software without specific prior written permission from the applicable party.\n\n7. Any use, reproduction or distribution of the Software which is not in accordance with this Software License shall automatically revoke all rights granted to you under this Software License and render Paragraphs 1 and 2 of this Software License null and void.\n\n8. This Software License does not grant any rights in or to any intellectual property owned by Brigham or any Contributor except those rights expressly granted hereunder.\n\nPART C. MISCELLANEOUS This Agreement shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts without regard to principles of conflicts of law. This Agreement shall supercede and replace any license terms that you may have agreed to previously with respect to Slicer.\n\nModified educational data based on SPL Liver Atlas, February 2014.\nOriginal authors: M. Jakab, S. Pujol, K. Shaffer, R. Kikinis.\nOther contributors: Matthew D’Artista, Alex Kikinis, Tobias Penzkofer.\nSurgical Planning Laboratory, Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA, USA.\nDepartment of Radiology, Boston Medical Center, Boston, MA, USA.\nOriginal data: https://www.openanatomy.org/atlas-pages/atlas-spl-liver.html\nLicense: https://www.openanatomy.org/atlas-pages/slicer-license.html\n3D Slicer Contribution and Software License Agreement, Version 1.0 (December 20, 2005), Parts B and C.\n\nNew surfaces were extracted from the original label map, smoothed, simplified, recentered, annotated in Chinese and English, recolored and compressed. The modified model is for educational visualization only. It is not the original SPL Liver Atlas. No endorsement by the original authors, institutions or funding agencies is implied.\n"
- const files={"catalog":"catalog.bin?v=282852f517ee","bp":"bp.bin?v=8d446e60b41e","z":"z.bin?v=de9d548e0eb9","female10":"female10.bin?v=6a57c95e0e45","male10":"male10.bin?v=0aac2224a944","ear":"ear.bin?v=73f1772c070d","femaleBone":"femaleBone.bin?v=ed849d406dc9","maleBone":"maleBone.bin?v=e090769ab18b","femaleLeg":"femaleLeg.bin?v=fdaecf477054","maleLeg":"maleLeg.bin?v=35fad052400f","femaleScan":"femaleScan.bin?v=aa7607641b48","maleScan":"maleScan.bin?v=396f9bc811f2","femaleScanCT":"femaleScanCT.bin?v=19822119afcb","maleScanCT":"maleScanCT.bin?v=08823fc0aa78","skin":"skin.bin?v=26d63ac0b834","retina":"retina.bin?v=d2744ed5db08","pelvis":"pelvis.bin?v=f5e2cad31a27","head":"head.bin?v=4d9fda7969c8","orbit":"orbit.bin?v=ed9fe3c67c5c","muscle":"muscle.bin?v=22955edf8874","osteon":"osteon.bin?v=e4e600fb0470","marrow":"marrow.bin?v=e87c9e0ee063","node":"node.bin?v=9b00a8bcbc67","liver":"liver.bin?v=e40bf3a9ccf8","pulmonary":"pulmonary.bin?v=dd5c9890e149","heartbeat":"heartbeat.bin?v=220892a9177b","heartbeatMotion":"heartbeatMotion.bin?v=8b2f684962e7","sarcomere":"sarcomere.bin?v=313074025ada","sarcomereMotion":"sarcomereMotion.bin?v=ef85926a696e","dentition":"dentition.bin?v=2161aeed4ac5","tract":"tract.bin?v=9ffcdf31d818","glomerulus":"glomerulus.bin?v=93a032e1dfdc","tooth":"tooth.bin?v=36ea32c107cc","valve":"valve.bin?v=dc416232ef44","valveMotion":"valveMotion.bin?v=87aa46a5230b"}
+ $('#splNotice').textContent="All or portions of this licensed product (such portions are the “Software”) have been obtained under license from The Brigham and Women’s Hospital, Inc. and are subject to the following terms and conditions:\n\nPART B. DOWNLOADING AGREEMENT License from Brigham with Right to Sublicense (“Software License”).\n\n1. As used in this Software License, “you” means the individual downloading and/or using, reproducing, modifying, displaying and/or distributing the Software and the institution or entity which employs or is otherwise affiliated with such individual in connection therewith. The Brigham and Women’s Hospital, Inc. (“Brigham”) hereby grants you, with right to sublicense, with respect to Brigham’s rights in the software, and data, if any, which is the subject of this Software License (collectively, the “Software”), a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software, provided that:\n(a) you accept and adhere to all of the terms and conditions of this Software License;\n(b) in connection with any copy of or sublicense of all or any portion of the Software, all of the terms and conditions in this Software License shall appear in and shall apply to such copy and such sublicense, including without limitation all source and executable forms and on any user documentation, prefaced with the following words: “All or portions of this licensed product (such portions are the “Software”) have been obtained under license from The Brigham and Women’s Hospital, Inc. and are subject to the following terms and conditions:”\n(c) you preserve and maintain all applicable attributions, copyright notices and licenses included in or applicable to the Software;\n(d) modified versions of the Software must be clearly identified and marked as such, and must not be misrepresented as being the original Software; and\n(e) you consider making, but are under no obligation to make, the source code of any of your modifications to the Software freely available to others on an open source basis.\n\n2. The license granted in this Software License includes without limitation the right to (i) incorporate the Software into proprietary programs (subject to any restrictions applicable to such programs), (ii) add your own copyright statement to your modifications of the Software, and (iii) provide additional or different license terms and conditions in your sublicenses of modifications of the Software; provided that in each case your use, reproduction or distribution of such modifications otherwise complies with the conditions stated in this Software License.\n\n3. This Software License does not grant any rights with respect to third party software, except those rights that Brigham has been authorized by a third party to grant to you, and accordingly you are solely responsible for (i) obtaining any permissions from third parties that you need to use, reproduce, make derivative works of, display and distribute the Software, and (ii) informing your sublicensees, including without limitation your end-users, of their obligations to secure any such required permissions.\n\n4. The Software has been designed for research purposes only and has not been reviewed or approved by the Food and Drug Administration or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any commercialization of the Software is at the sole risk of the party or parties engaged in such commercialization. You further agree to use, reproduce, make derivative works of, display and distribute the Software in compliance with all applicable governmental laws, regulations and orders, including without limitation those relating to export and import control.\n\n5. The Software is provided “AS IS” and neither Brigham nor any contributor to the software (each a “Contributor”) shall have any obligation to provide maintenance, support, updates, enhancements or modifications thereto. BRIGHAM AND ALL CONTRIBUTORS SPECIFICALLY DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL BRIGHAM OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY RELATED TO THE SOFTWARE, EVEN IF BRIGHAM OR ANY CONTRIBUTOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS, DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO INDEMNIFY AND HOLD HARMLESS BRIGHAM AND ALL CONTRIBUTORS FROM AND AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS ARISING THEREFROM.\n\n6. None of the names, logos or trademarks of Brigham or any of Brigham’s affiliates or any of the Contributors, or any funding agency, may be used to endorse or promote products produced in whole or in part by operation of the Software or derived from or based on the Software without specific prior written permission from the applicable party.\n\n7. Any use, reproduction or distribution of the Software which is not in accordance with this Software License shall automatically revoke all rights granted to you under this Software License and render Paragraphs 1 and 2 of this Software License null and void.\n\n8. This Software License does not grant any rights in or to any intellectual property owned by Brigham or any Contributor except those rights expressly granted hereunder.\n\nPART C. MISCELLANEOUS This Agreement shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts without regard to principles of conflicts of law. This Agreement shall supercede and replace any license terms that you may have agreed to previously with respect to Slicer.\n\nModified educational data based on SPL Liver Atlas, February 2014.\nOriginal authors: M. Jakab, S. Pujol, K. Shaffer, R. Kikinis.\nOther contributors: Matthew D’Artista, Alex Kikinis, Tobias Penzkofer.\nSurgical Planning Laboratory, Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA, USA.\nDepartment of Radiology, Boston Medical Center, Boston, MA, USA.\nOriginal data: https://www.openanatomy.org/atlas-pages/atlas-spl-liver.html\nLicense: https://www.openanatomy.org/atlas-pages/slicer-license.html\n3D Slicer Contribution and Software License Agreement, Version 1.0 (December 20, 2005), Parts B and C.\n\nNew surfaces were extracted from the original label map, smoothed, simplified, recentered, annotated in Chinese and English, recolored and compressed. The modified model is for educational visualization only. It is not the original SPL Liver Atlas. No endorsement by the original authors, institutions or funding agencies is implied.\n\nAdditional adapted educational models under the foregoing license\n\nSPL/NAC Brain Atlas (2017)\nMichael Halle, Florin Talos, Marianna Jakab, Nikos Makris, Dominic Meier, Laurence Wald, Bruce Fischl, Ron Kikinis.\nAdditional contributors include Ilwoo Lyu, Martin Styner, Samira Farough, Ibraheem Naeem, Maria Naeem, George Papadimitriou and Madiha Tahir.\nSurgical Planning Laboratory, Brigham and Women's Hospital. Athinoula A. Martinos Center for Biomedical Imaging and Center for Morphometric Analysis, Massachusetts General Hospital. Harvard Medical School, Boston, MA, USA.\nhttps://www.openanatomy.org/atlas-pages/atlas-spl-nac-brain.html\nChanges include extracting surfaces from 1 mm label maps, transforming anatomical coordinates, smoothing, mesh simplification, adapting sulcal markers, assigning colors and Chinese names, and resampling, masking and quantizing T1/T2 intensities within labeled neural structures.\n\nSPL Head and Neck Atlas\nMarianna Jakab and Ron Kikinis. Other contributors include Neha Agrawal, Matthew D’Artista, Susan Kikinis, Dashawn Richardson and Daniel Sachs.\nhttps://www.openanatomy.org/atlas-pages/atlas-spl-head-and-neck.html\nSPL-derived segmentation only. No original MANIX CT is included.\n\nSPL Knee Atlas (2015)\nJen Richolt, Marianna Jakab and Ron Kikinis.\nhttps://www.openanatomy.org/atlas-pages/atlas-spl-knee.html\n\nThe latter models are adaptations of SPL anatomical labels. Surfaces have been reconstructed, simplified, translated, annotated, recolored, and compressed for educational use. Original authors and institutions have not endorsed these modified versions.\n"
+ const files={"catalog":"catalog.bin?v=0d3dfbc58ec3","bp":"bp.bin?v=8d446e60b41e","z":"z.bin?v=de9d548e0eb9","female10":"female10.bin?v=6a57c95e0e45","male10":"male10.bin?v=0aac2224a944","ear":"ear.bin?v=73f1772c070d","femaleBone":"femaleBone.bin?v=ed849d406dc9","maleBone":"maleBone.bin?v=e090769ab18b","femaleLeg":"femaleLeg.bin?v=fdaecf477054","maleLeg":"maleLeg.bin?v=35fad052400f","femaleScan":"femaleScan.bin?v=aa7607641b48","maleScan":"maleScan.bin?v=396f9bc811f2","femaleScanCT":"femaleScanCT.bin?v=19822119afcb","maleScanCT":"maleScanCT.bin?v=08823fc0aa78","brainMRI":"brainMRI.bin?v=b842b59afed3","skin":"skin.bin?v=26d63ac0b834","retina":"retina.bin?v=d2744ed5db08","pelvis":"pelvis.bin?v=f5e2cad31a27","head":"head.bin?v=4d9fda7969c8","orbit":"orbit.bin?v=ed9fe3c67c5c","muscle":"muscle.bin?v=22955edf8874","osteon":"osteon.bin?v=e4e600fb0470","marrow":"marrow.bin?v=e87c9e0ee063","node":"node.bin?v=9b00a8bcbc67","nephron":"nephron.bin?v=ad6b15bd1e49","barrier":"barrier.bin?v=8abdf5a1c45b","pancreas":"pancreas.bin?v=cc1581634dae","headneck":"headneck.bin?v=906cf924829b","knee":"knee.bin?v=edd0b2c28784","brain":"brain.bin?v=ba55d15530b5","facial":"facial.bin?v=0d1630201efd","liver":"liver.bin?v=e40bf3a9ccf8","pulmonary":"pulmonary.bin?v=dd5c9890e149","heartbeat":"heartbeat.bin?v=220892a9177b","heartbeatMotion":"heartbeatMotion.bin?v=8b2f684962e7","sarcomere":"sarcomere.bin?v=313074025ada","sarcomereMotion":"sarcomereMotion.bin?v=ef85926a696e","dentition":"dentition.bin?v=2161aeed4ac5","tract":"tract.bin?v=9ffcdf31d818","glomerulus":"glomerulus.bin?v=93a032e1dfdc","tooth":"tooth.bin?v=36ea32c107cc","valve":"valve.bin?v=dc416232ef44","valveMotion":"valveMotion.bin?v=87aa46a5230b"}
  const model=new T.Scene(),cam=new T.OrthographicCamera(-500,500,900,-900,1,7000)
  const key=new T.DirectionalLight(0xfff1df,2.06),rim=new T.DirectionalLight(0x89daff,2.2)
  key.position.set(-4,7,6);rim.position.set(4,2,-5)
@@ -5283,22 +5468,23 @@ function bodyAtlas(){
   color:i===4?0xffbd42:0xffffff,emissive:i===4?0x662701:0,vertexColors:i!==4,shininess:19,specular:0x253344,
   side:opacity===1?T.DoubleSide:T.FrontSide,transparent:opacity!==1,opacity,depthWrite:opacity===1
  }))
- const packs={bp:'男性全身 · BodyParts3D',z:'男性全身 · Z-Anatomy',female10:'女性器官 · HRA',male10:'男性器官 · HRA',femaleScan:'女性躯干 · CT',maleScan:'男性躯干 · CT',femaleBone:'女性骨骼 · CT',maleBone:'男性骨骼 · CT',femaleLeg:'女性下肢 · 肌骨',maleLeg:'男性下肢 · 肌骨',ear:'中耳与内耳 · OpenEar',valve:'三尖瓣闭合 · 模拟',tract:'脑白质纤维束 · 扩散成像',glomerulus:'肾小球 · 放大模型',dentition:'恒牙列与颌骨 · 锥形束 CT',tooth:'单根牙 · 显微 CT',skin:'有毛薄皮 · 放大剖面',pelvis:'女性盆底与盆腔脏器',retina:'眼球壁与视网膜 · 放大剖面',head:'鼻腔与上颌窦 · CT',orbit:'右眼眶与眼外肌 · MRI',sarcomere:'肌节收缩 · 模拟',muscle:'骨骼肌纤维 · 放大剖面',osteon:'密质骨与骨单位',marrow:'松质骨与红骨髓',node:'淋巴结 · 放大剖面',liver:'肝段与肝内血管 · CT',pulmonary:'气道与肺血管树 · CT',heartbeat:'心动周期 · 门控 CT'}
+ const packs={bp:'男性全身 · BodyParts3D',z:'男性全身 · Z-Anatomy',female10:'女性器官 · HRA',male10:'男性器官 · HRA',femaleScan:'女性躯干 · CT',maleScan:'男性躯干 · CT',femaleBone:'女性骨骼 · CT',maleBone:'男性骨骼 · CT',femaleLeg:'女性下肢 · 肌骨',maleLeg:'男性下肢 · 肌骨',ear:'中耳与内耳 · OpenEar',valve:'三尖瓣闭合 · 模拟',tract:'脑白质纤维束 · 扩散成像',glomerulus:'肾小球 · 放大模型',dentition:'恒牙列与颌骨 · 锥形束 CT',tooth:'单根牙 · 显微 CT',skin:'有毛薄皮 · 放大剖面',pelvis:'女性盆底与盆腔脏器',retina:'眼球壁与视网膜 · 放大剖面',head:'鼻腔与上颌窦 · CT',orbit:'右眼眶与眼外肌 · MRI',sarcomere:'肌节收缩 · 模拟',muscle:'骨骼肌纤维 · 放大剖面',osteon:'密质骨与骨单位',marrow:'松质骨与红骨髓',node:'淋巴结 · 放大剖面',liver:'肝段与肝内血管 · CT',pulmonary:'气道与肺血管树 · CT',brain:'脑与脑室 · T1 / T2 MRI',facial:'眼外肌与头面肌 · MRI',headneck:'头颈骨与血管 · CT',knee:'膝关节 · MRI',pancreas:'胰岛与腺泡 · 放大剖面',nephron:'肾单位与集合管 · 放大',barrier:'肾小球滤过屏障 · 放大',heartbeat:'心动周期 · 门控 CT'}
  const chart=$('#chart'),details=$('#details'),query=$('#query'),layersEl=$('#layers'),pack=$('#pack'),status=$('#modelStatus')
  const cut=$('#cut'),cutAt=$('#cutAt'),flip=$('#flip'),area=$('#regionView'),plane=new T.Plane()
  const slice=$('#slice'),crossInfo=$('#crossInfo')
  let flat=false,paths=null,matrix,cutBox=null
  const scanBar=$('#scanBar'),scanMode=$('#scanMode'),scanWindow=$('#scanWindow'),ctNow=$('#ctNow')
  const scan=()=>book?.scans[pack.value]
+ const modality=()=>scan()?.modality||'CT'
  let volume,film,lastScan=''
  const organ=$('#organ'),mix=$('#mix'),undo=$('#undoHide'),view=$('#viewLabel'),hint=$('#modelHint')
  const subset=new Set(),byId=new Map(),groups={},all=[],on=new Set(),hidden=new Set()
  for(const [label,keys]of [
   ['全身与系统',['bp','z','female10','male10']],
-  ['断层影像与心动周期',['femaleScan','maleScan','heartbeat','liver','pulmonary']],
-  ['骨骼、关节与肌肉',['femaleBone','maleBone','femaleLeg','maleLeg']],
-  ['局部解剖',['pelvis','head','orbit','ear','dentition','tract']],
-  ['放大剖面与动态模型',['skin','retina','glomerulus','tooth','valve','muscle','sarcomere','osteon','marrow','node']]
+  ['断层影像与心动周期',['femaleScan','maleScan','brain','heartbeat','liver','pulmonary']],
+  ['骨骼、关节与肌肉',['femaleBone','maleBone','femaleLeg','maleLeg','knee']],
+  ['局部解剖',['pelvis','headneck','head','orbit','facial','ear','dentition','tract']],
+  ['放大剖面与动态模型',['skin','retina','glomerulus','tooth','valve','muscle','sarcomere','osteon','marrow','node','nephron','barrier','pancreas']]
  ]){
   const group=document.createElement('optgroup')
   group.label=label
@@ -5311,9 +5497,9 @@ function bodyAtlas(){
  let w=1,h=1,dirty=true,raf=0,progress=0,flowTime=0,playing=true,clock=0
  let book,mesh,probe,loaded='',loading='',request,desiredId,visible=[],pin,reverse=false
  const current=()=>groups[pack.value]||[]
- const enlarged=()=>['glomerulus','tooth','skin','retina','muscle','sarcomere','osteon','marrow','node'].includes(pack.value)
+ const enlarged=()=>['glomerulus','tooth','skin','retina','muscle','sarcomere','osteon','marrow','node','nephron','barrier','pancreas'].includes(pack.value)
  const localAxes=()=>enlarged()||pack.value==='ear'||pack.value==='valve'
- const localPack=()=>localAxes()||!!scan()||['dentition','tract','pelvis','orbit','head','heartbeat','liver','pulmonary'].includes(pack.value)||pack.value.endsWith('Leg')
+ const localPack=()=>localAxes()||!!scan()||['dentition','tract','pelvis','orbit','head','headneck','facial','knee','heartbeat','liver','pulmonary'].includes(pack.value)||pack.value.endsWith('Leg')
  const standalone=p=>p.type.endsWith('标本')
  const center=p=>p.box.getCenter(v())
  const get=id=>byId.get(id)||byId.get(book?.aliases[id])
@@ -5505,7 +5691,7 @@ function bodyAtlas(){
   }else blob=await new Promise((resolve,reject)=>{
    const req=request=new XMLHttpRequest()
    req.open('GET',files[name]);req.responseType='blob';req.timeout=120000
-   req.onprogress=e=>{status.textContent='载入'+(name==='catalog'?'目录':name==='heartbeatMotion'?'心动时相':name.endsWith('Motion')?'模拟动画':name.endsWith('ScanCT')?'CT 切片':packs[name])+' · '+(e.lengthComputable?Math.floor(100*e.loaded/e.total)+'%':(e.loaded/1e6).toFixed(1)+' MB')}
+   req.onprogress=e=>{status.textContent='载入'+(name==='catalog'?'目录':name==='heartbeatMotion'?'心动时相':name.endsWith('Motion')?'模拟动画':name==='brainMRI'?'MRI 切片':name.endsWith('ScanCT')?'CT 切片':packs[name])+' · '+(e.lengthComputable?Math.floor(100*e.loaded/e.total)+'%':(e.loaded/1e6).toFixed(1)+' MB')}
    req.onload=()=>req.status===200?resolve(req.response):reject()
    req.onerror=req.ontimeout=req.onabort=reject
    req.send()
@@ -5514,9 +5700,9 @@ function bodyAtlas(){
   return new Response(stream).arrayBuffer()
  }
  async function ensureModel(){
-  const needCT=scanMode.value&&loaded===pack.value&&!volume
-  const name=book?pack.value+(needCT?'CT':''):'catalog'
-  if(loading===name){if(needCT)updateLayers();return}
+  const needScan=scanMode.value&&loaded===pack.value&&!volume
+  const name=book?pack.value+(needScan?modality():''):'catalog'
+  if(loading===name){if(needScan)updateLayers();return}
   request?.abort()
   if(mesh)mesh.visible=loaded===pack.value
   dirty=true
@@ -5528,7 +5714,7 @@ function bodyAtlas(){
    status.textContent='此浏览器不支持模型解压，仍可进入展区或查看流向。'
    return
   }
-  status.textContent=name==='catalog'?'正在读取解剖目录…':needCT?'正在载入 CT 切片…':'正在载入'+packs[name]+'…'
+  status.textContent=name==='catalog'?'正在读取解剖目录…':needScan?'正在载入 '+modality()+' 切片…':'正在载入'+packs[name]+'…'
   loading=name
   const pending=data(name)
   ensureModel.pending=pending
@@ -5542,9 +5728,9 @@ function bodyAtlas(){
     readCatalog(bytes)
     open(mode,desiredId);return
    }
-   if(needCT){
+   if(needScan){
     const [x,y,z]=scan().shape
-    if(bytes.byteLength!==2*x*y*z)throw Error('CT 长度异常')
+    if(bytes.byteLength!==(modality()==='MRI'?3:2)*x*y*z)throw Error('影像长度异常')
     volume=new Uint8Array(bytes);status.hidden=true;setCut();return
    }
    if(name==='heartbeat'){
@@ -5568,7 +5754,7 @@ function bodyAtlas(){
   }catch(e){
    if(ensureModel.pending!==pending||loading!==name&&loading)return
    loading=''
-   status.textContent=(needCT?'CT 切片':name==='catalog'?'解剖目录':'解剖模型')+'载入失败'
+   status.textContent=(needScan?modality()+' 切片':name==='catalog'?'解剖目录':'解剖模型')+'载入失败'
    button('重试',ensureModel,status)
   }
  }
@@ -5609,6 +5795,13 @@ function bodyAtlas(){
   setDepth()
   if(loaded!==name)volume=null
   pack.value=name;phaseStart=0
+  if(scan()){
+   const mr=modality()==='MRI'
+   ctNow.textContent=modality()+' 切片'
+   scanMode.options[1].text=modality()+' 叠加';scanMode.options[2].text='灰阶 '+modality()
+   scanWindow.setAttribute('aria-label',mr?'MRI 序列':'CT 窗位预设')
+   scanWindow.replaceChildren(...(mr?[['T1 加权','t1'],['T2 加权','t2']]:[['软组织窗','soft'],['肺窗','lung'],['骨窗','bone']]).map(([label,id])=>new Option(label,id)))
+  }
   atlas.classList.toggle('specimen',localPack()&&!scan())
   valveBar.hidden=!animated()||mode!=='parts'
   if(animated()){
@@ -5630,6 +5823,9 @@ function bodyAtlas(){
   area.value='0';cut.value='';reverse=false;setCut();reset()
  }
  function overview(p){
+  if(p.type==='脑沟标记')return -1
+  if(p.pack==='headneck')return !cut.value&&(p.type==='头颈肌'||p.id==='HN0001')?1:0
+  if(p.pack==='knee')return !cut.value&&/肌|脂肪/.test(p.type)?2:0
   if(p.id==='PA0002'&&!cut.value)return -1
   if(p.pack==='liver'){
    if(p.type==='邻近器官'||p.id==='LV0023')return -1
@@ -5678,7 +5874,8 @@ function bodyAtlas(){
     if(p.type==='眶脂肪')return p.id==='HD0105'?2:1
     if(p.id==='HD0102'&&!cut.value&&organ.value.includes('晶状体'))return 1
    }
-   if(['retina','muscle','sarcomere','osteon','marrow','node','heartbeat'].includes(p.pack))return overview(p)
+   if(p.pack==='brain'&&organ.value.includes('沟')&&p.type!=='脑沟标记'&&!cut.value)return 1
+   if(['retina','muscle','sarcomere','osteon','marrow','node','heartbeat','nephron','barrier','pancreas'].includes(p.pack))return overview(p)
    if(organ.value==='下颌骨与下颌管'&&p.type==='颌骨')return 1
    if(p.pack==='skin'&&/毛囊|毛球|开口|末梢|血管袢/.test(organ.value))return overview(p)
    if(['肺与支气管','气道与肺叶'].includes(organ.value)&&!p.cn.includes('气管'))return 1
@@ -5754,8 +5951,15 @@ function bodyAtlas(){
  function reset(){
   yaw=pitch=0
   if(cut.value&&cutBox){if(scan()&&!active&&!on.size&&!subset.size)cutBox=range(current());frameCut();return}
-  if(mode==='parts'&&['head','orbit','muscle','sarcomere','osteon','marrow','node','heartbeat','liver','pulmonary'].includes(pack.value)){
+  if(mode==='parts'&&['head','orbit','muscle','sarcomere','osteon','marrow','node','heartbeat','liver','pulmonary','brain','facial','headneck','knee','nephron','barrier','pancreas'].includes(pack.value)){
    const name=organ.value||[...on][0]||''
+   if(pack.value==='brain')[yaw,pitch]=name.startsWith('左侧')?[1.28,.23]:name.startsWith('右侧')?[-1.28,.23]:name.includes('中央沟')?[.56,1.24]:name.includes('小脑')?[-2.6,-.44]:name.includes('海马')?[.12,.75]:[.95,.26]
+   if(pack.value==='facial')[yaw,pitch]=name.includes('眼')?[-2.68,.89]:name.includes('枕下')?[3.04,.12]:[.35,.15]
+   if(pack.value==='headneck')[yaw,pitch]=name.includes('颈椎')?[0,-.35]:[.52,name.includes('动脉')?.25:-.35]
+   if(pack.value==='knee')[yaw,pitch]=name.includes('髌')?[.51,.17]:/半月板|交叉韧带/.test(name)?[0,1.23]:/后|神经/.test(name)?[3.12,.25]:[-2.08,-.35]
+   if(pack.value==='pancreas')[yaw,pitch]=name.includes('微循环')?[.3,.58]:name.includes('胰岛')?[.09,.31]:name.includes('导管')?[.12,-.22]:[.11,.13]
+   if(pack.value==='nephron')[yaw,pitch]=name.includes('球旁')?[.42,.26]:name.includes('直小血管')?[-.18,.13]:[.12,.13]
+   if(pack.value==='barrier')[yaw,pitch]=name==='内皮窗孔'?[.18,-1.15]:name.includes('交错')?[.17,1.19]:name.includes('一对')?[-.38,.72]:name.includes('从内皮')?[.1,.01]:[.24,.24]
    if(pack.value==='pulmonary')[yaw,pitch]=[.22,.07]
    if(pack.value==='liver')[yaw,pitch]=name==='肝段分区'||name==='肝段'||name==='肝与胆囊'?[.15,-1.22]:/静脉|血管/.test(name)?[.36,.39]:[-.48,.28]
    if(pack.value==='heartbeat')[yaw,pitch]=/心腔|心房|左右心室/.test(name)?[.58,.22]:[-.92,.72]
@@ -5824,7 +6028,7 @@ function bodyAtlas(){
   scanBar.hidden=mode!=='parts'||!axis||!meta
   ctNow.hidden=!!axis||!meta
   if(!axis||!flat||!meta)scanMode.value=''
-  if(!scanMode.value&&loading.endsWith('ScanCT')){
+  if(!scanMode.value&&(loading.endsWith('ScanCT')||loading==='brainMRI')){
    loading='';ensureModel.pending=null;request?.abort();status.hidden=true
   }
   scanWindow.disabled=!scanMode.value
@@ -5867,7 +6071,7 @@ function bodyAtlas(){
  }
  ctNow.onclick=()=>{
   scanMode.value='blend'
-  scanWindow.value=on.has('骨骼')||active?.type==='骨骼'?'bone':on.has('呼吸')||active?.type==='呼吸'||organ.value.includes('肺')?'lung':'soft'
+  scanWindow.value=modality()==='MRI'?'t1':on.has('骨骼')||active?.type==='骨骼'?'bone':on.has('呼吸')||active?.type==='呼吸'||organ.value.includes('肺')?'lung':'soft'
   flat=true;query.value='';cut.value='y';cut.onchange()
  }
  scanMode.onchange=()=>{
@@ -5926,7 +6130,7 @@ function bodyAtlas(){
   ctx.save();ctx.transform(...matrix);ctx.lineCap='round';ctx.lineJoin='round'
   if(film){
    film.draw(ctx);ctx.restore()
-   crossInfo.textContent=from+' · '+(+cutAt.value+1)+' / '+scan().shape[a]+' 层 · '+paths.length+' 项'
+   crossInfo.textContent=(modality()==='MRI'?scanWindow.value.toUpperCase()+' · ':'')+from+' · '+(+cutAt.value+1)+' / '+scan().shape[a]+' 层 · '+paths.length+' 项'
    return
   }
   ctx.lineWidth=span/h
@@ -5995,7 +6199,7 @@ function bodyAtlas(){
   骨头:'骨',脊椎:'脊柱',小臂:'前臂骨',手肘:'肘关节',手腕:'腕骨',手掌:'掌骨',大腿骨:'股骨',胯骨:'髋骨',膝盖:'髌骨',膝盖骨:'髌骨',脚后跟:'跟骨',脚踝:'踝关节',
   手指:'指骨',脚趾:'趾骨',大拇指:'拇指',小拇指:'小指',无名指:'环指',食指:'示指',大脚趾:'拇趾',小脚趾:'第5趾',脚底:'足底',小腿肚:'腓肠肌',腹肌:'腹直肌',胸肌:'胸大肌'
  }
- const packTag={bp:'全身',z:'Z 图谱',female10:'女器官',male10:'男器官',ear:'耳标本',valve:'瓣膜模拟',tract:'脑纤维束',glomerulus:'肾小球',femaleBone:'女骨 CT',maleBone:'男骨 CT',femaleLeg:'女下肢',maleLeg:'男下肢',maleScan:'男躯干 CT',femaleScan:'女躯干 CT',tooth:'单根牙',skin:'皮肤',dentition:'恒牙列',pelvis:'女盆底',retina:'视网膜',head:'鼻腔 CT',orbit:'右眼眶',sarcomere:'肌节',muscle:'骨骼肌',osteon:'密质骨',marrow:'红骨髓',node:'淋巴结',liver:'肝脏 CT',pulmonary:'肺部 CT',heartbeat:'心脏 CT'}
+ const packTag={bp:'全身',z:'Z 图谱',female10:'女器官',male10:'男器官',ear:'耳标本',valve:'瓣膜模拟',tract:'脑纤维束',glomerulus:'肾小球',femaleBone:'女骨 CT',maleBone:'男骨 CT',femaleLeg:'女下肢',maleLeg:'男下肢',maleScan:'男躯干 CT',femaleScan:'女躯干 CT',tooth:'单根牙',skin:'皮肤',dentition:'恒牙列',pelvis:'女盆底',retina:'视网膜',head:'鼻腔 CT',orbit:'右眼眶',sarcomere:'肌节',muscle:'骨骼肌',osteon:'密质骨',marrow:'红骨髓',node:'淋巴结',liver:'肝脏 CT',pulmonary:'肺部 CT',brain:'脑 MRI',facial:'头面肌',headneck:'头颈 CT',knee:'膝 MRI',pancreas:'胰岛与腺泡',nephron:'肾单位',barrier:'滤过屏障',heartbeat:'心脏 CT'}
  function partIntro(){
   if(depth){
    view.textContent='看深层 · 点选模型'
@@ -6005,7 +6209,7 @@ function bodyAtlas(){
   const text=organ.value||(on.size?[...on].join(' · '):packs[pack.value])
   view.textContent=text
   const n=subset.size||current().filter(p=>!on.size||on.has(p.type)).length
-  const note=pack.value==='heartbeat'&&!cut.value&&subset.size&&organ.value!=='心脏邻近大血管'?'曲线为所示心腔的分割体积相对自身峰值的变化。点选可切换，小屏点「大图」看曲线。':pack.value==='liver'&&organ.value==='肝段分区'&&!cut.value?'从下方观察肝脏。第 IV 段分成 IVa、IVb。点数字查看肝段，旋转可隐藏标记。':scanMode.value?'拖动滑杆或逐层查看，点选标注区域看名称。金色轮廓标出选中结构。':flat?'拖动滑杆逐层查看，点选切片可查看名称。轮廓来自模型，开放边界只描线。':scan()?'同一标本的 CT 和三维分割。点「CT 切片」逐层查看，部分结构超出扫描范围。':pack.value.endsWith('Leg')?'同一标本中的骨、肌肉、韧带与软骨。可选关节近看，或隐藏表层肌肉。':pack.value.endsWith('Bone')?'保留 CT 扫描姿势。部分肘区有截断，未包含肋软骨。可对照另一标本的同名骨。':subset.size?'拖动模型观察相邻结构，选择剖面可以从内部查看。':on.size?'点选模型或列表中的名称。可隐藏遮挡的部件，也能叠加其他系统。':({
+  const note=pack.value==='heartbeat'&&!cut.value&&subset.size&&organ.value!=='心脏邻近大血管'?'曲线为所示心腔的分割体积相对自身峰值的变化。点选可切换，小屏点「大图」看曲线。':pack.value==='liver'&&organ.value==='肝段分区'&&!cut.value?'从下方观察肝脏。第 IV 段分成 IVa、IVb。点数字查看肝段，旋转可隐藏标记。':scanMode.value?(modality()==='MRI'?'切换 T1 和 T2 对照同一层。只显示有标注的脑区，黑色区域不代表病变。':'拖动滑杆或逐层查看，点选标注区域看名称。金色轮廓标出选中结构。'):flat?'拖动滑杆逐层查看，点选切片可查看名称。轮廓来自模型，开放边界只描线。':modality()==='MRI'?'点「MRI 切片」对照 T1 和 T2。切片只保留已标注的脑区，脑沟标记仅在三维图中显示。':scan()?'同一标本的 CT 和三维分割。点「CT 切片」逐层查看，部分结构超出扫描范围。':pack.value.endsWith('Leg')?'同一标本中的骨、肌肉、韧带与软骨。可选关节近看，或隐藏表层肌肉。':pack.value.endsWith('Bone')?'保留 CT 扫描姿势。部分肘区有截断，未包含肋软骨。可对照另一标本的同名骨。':subset.size?'拖动模型观察相邻结构，选择剖面可以从内部查看。':on.size?'点选模型或列表中的名称。可隐藏遮挡的部件，也能叠加其他系统。':({
    bp:'骨骼和肌肉已淡化。选择图层看细节，或直接在模型上点选。',
    z:'适合观察关节、韧带、颈部血管和淋巴结。此组未收录肾实质、耳蜗及前庭。',
    female10:'可查看子宫、卵巢、乳腺和肾内结构。胎盘、淋巴结剖面为独立标本。',
@@ -6017,6 +6221,12 @@ function bodyAtlas(){
    marrow:'骨小梁之间是红骨髓。选择「血窦内外」看血细胞，或打开「幼红细胞岛」观察中央巨噬细胞和周围的幼红细胞。',
    muscle:'从结缔组织和肌束逐层放大，看到多核肌纤维和细胞内的肌原纤维。神经肌接头和横小管已加粗。',
    head:'成人鼻腔与上颌窦的空间轮廓。鼻甲、骨壁与黏膜未单独标注，部分细小开口不连续。',
+   nephron:'沿黄色箭头，从肾小囊腔走到近曲小管，再看长髓袢怎样折返。背景色带区分皮质、外髓和内髓。',
+   barrier:'下方是血液侧，上方是肾小囊腔侧。选「从内皮到足突」看滤液经过的各层。窗孔和裂隙已放大。',
+   pancreas:'下方的导管收集胰液。中间的胰岛没有排泄管，激素进入附近的毛细血管。选择组合分别看这两条路径。',
+   facial:'选「双眼与眼外肌」从后方看眼肌，或只看一侧。模型由头部 MRI 重建，颈部肌群仅显示局部。',
+   headneck:'颅骨和部分肌肉已淡化。选「颈总动脉分叉」追踪左右两侧的分支。模型由 CT 分割重建。',
+   knee:'选「半月板与韧带」从上方看关节内部，或转到膝后找神经和血管。模型由 MRI 分割重建。',
    orbit:'右眼眶 MRI 群体平均模板。默认隐藏脂肪和晶状体，选组合看内部。未单独分割斜肌。',
    sarcomere:'拖动滑杆看两端 Z 盘向 M 线靠近。粗、细肌丝长度不变，重叠增加。A 带不变，H 区和 I 带变窄。',
    pelvis:'盆底肌和邻近脏器的生物力学模型。骨盆已淡化，部分肌肉按左右对称构造。切到矢状面可看前后关系。',
@@ -6077,6 +6287,10 @@ function bodyAtlas(){
    atlas.close();noseSide=p.id==='HD0003'?-1:1;visitStop(2,p.type==='鼻咽'?1:0,p.type==='鼻咽'?0:.18)
   },line)
   if(p.pack!=='head'&&/鼻甲|鼻腔|鼻咽|上颌窦/.test(p.cn))button('看鼻腔 CT',()=>open('parts','head'),line)
+  if(p.pack!=='brain'&&/脑室|脑干|丘脑|海马|胼胝体|中央[前后]回/.test(p.cn))button('看脑 MRI',()=>open('parts','brain'),line)
+  if(p.pack!=='knee'&&/髌骨|半月板|交叉韧带|膝关节/.test(p.cn))button('看膝关节',()=>open('parts','knee'),line)
+  if(p.pack!=='headneck'&&/颈[总内外]动脉|颈内静脉|颈椎/.test(p.cn))button('看头颈 CT 模型',()=>open('parts','headneck'),line)
+  if(p.pack!=='facial'&&/咬肌|翼[内外]肌|颞肌|[上下内外]直肌|眼球/.test(p.cn))button('看头面肌',()=>open('parts','facial'),line)
   if(p.pack!=='orbit'&&/右(?:眼球|视神经|上直肌|下直肌|内直肌|外直肌|晶状体)/.test(p.cn))button('看右眼眶',()=>open('parts','orbit'),line)
   if(p.pack==='retina')button('跟随入眼光线',()=>{atlas.close();visitStop(15,5,0)},line)
   else if(p.pack==='orbit'&&p.type==='眼球'||/视网膜|脉络膜|黄斑|巩膜/.test(p.cn))button('看视网膜十层',()=>open('parts','retina'),line)
@@ -6093,7 +6307,15 @@ function bodyAtlas(){
   if(p.type==='呼吸'&&/肺.*叶/.test(p.cn))button('看肺泡',()=>{
    atlas.close();lung=p.cn.startsWith('右')?-1:1;visitStop(17,0,0)
   },line)
-  if(p.pack!=='glomerulus'&&/^[左右]肾(?:皮质)?$/.test(p.cn))button('看肾小球',()=>open('parts','glomerulus'),line)
+  if(p.pack!=='glomerulus'&&(/^[左右]肾(?:皮质)?$/.test(p.cn)||p.pack==='barrier'||p.type==='肾小体'))button('看肾小球',()=>open('parts','glomerulus'),line)
+  if(p.pack==='glomerulus'||p.pack==='barrier'||/^[左右]肾(?:皮质|髓质)?$/.test(p.cn))button('看肾单位',()=>open('parts','nephron'),line)
+  if(p.pack==='nephron'||p.pack==='glomerulus')button('看滤过屏障',()=>open('parts','barrier'),line)
+  if(p.pack==='barrier'||p.pack==='nephron'){
+   button('跟随肾脏血流',()=>{atlas.close();visitStop(4,1,0)},line)
+   button('跟随滤液',()=>{atlas.close();visitStop(7,0,0)},line)
+  }
+  if(p.pack==='pancreas')button('跟随胰液',()=>{atlas.close();visitStop(10,0,0)},line)
+  else if(/胰腺|胰管|胰头|胰体|胰尾/.test(p.cn))button('看胰岛与腺泡',()=>open('parts','pancreas'),line)
   if(p.pack!=='heartbeat'&&(p.type==='心脏'||p.cn==='心脏'))button('看心脏搏动',()=>open('parts','heartbeat'),line)
   if(p.pack==='heartbeat')button('看血液流向',()=>open('flow'),line)
   if(p.pack!=='node'&&p.cn.includes('淋巴结'))button('看结内结构',()=>open('parts','node'),line)
@@ -6158,7 +6380,7 @@ function bodyAtlas(){
    }
   }else if(mode==='find'){
    for(const s of specimens){
-    if(q&&!(s.name+s.steps.flat().join(' ')).toLowerCase().includes(q))continue
+    if(q&&!normalize(s.name+' '+packTag[s.pack]+' '+s.steps.flat().join(' ')).includes(q))continue
     const b=button(s.name,()=>startLesson(s),chart,s===lesson?'selected':'')
     const n=s.steps.filter(step=>earned.has(step[1])).length
     b.dataset.count=n===s.steps.length?'✓':n+'/'+s.steps.length
@@ -6216,6 +6438,11 @@ function bodyAtlas(){
    }
    const related=Object.keys(sets)
    if(q){
+    const term=q.replace(/\s/g,'')
+    if(key==='脑部结构'||['脑室','脑mri','脑部mri','大脑mri','脑磁共振','头颅磁共振','mri','磁共振','t1','t2','brainmri'].includes(term))button(packs.brain,()=>open('parts','brain'),chart,'group')
+    if(['头面肌','面肌','咀嚼肌','眼外肌','眼肌','面部肌肉','facial'].includes(term))button(packs.facial,()=>open('parts','facial'),chart,'group')
+    if(['头颈','头颈部','头颈ct','颈部','颈动脉','头颈血管','headneck'].includes(term))button(packs.headneck,()=>open('parts','headneck'),chart,'group')
+    if(['膝','膝关节','膝关节mri','膝mri','半月板','交叉韧带','knee'].includes(term))button(packs.knee,()=>open('parts','knee'),chart,'group')
     if(['上颌窦','鼻腔','鼻咽','鼻窦','鼻腔ct','鼻腔与上颌窦','nasal'].includes(q))button(packs.head,()=>open('parts','head'),chart,'group')
     if(['眼眶','右眼','右眼眶','眼外肌','直肌','orbit','眼肌'].includes(q))button(packs.orbit,()=>open('parts','orbit'),chart,'group')
     if(['骨骼肌','肌纤维','骨骼肌纤维','肌束','横纹肌','肌原纤维','skeletal muscle'].includes(q))button(packs.muscle,()=>open('parts','muscle'),chart,'group')
@@ -6238,6 +6465,9 @@ function bodyAtlas(){
      if(['ct','躯干ct','胸腹ct','ct切片',sex+'ct',sex+'性躯干',sex+'性躯干ct'].includes(q.replace(/\s/g,'')))button(packs[key],()=>open('parts',key),chart,'group')
     }
     if(['牙齿','牙','根管','髓腔','牙髓','单根牙','牙根','牙髓腔','tooth','root canal'].includes(q))button('单根牙 · 显微 CT',()=>open('parts','tooth'),chart,'group')
+    if(['肾单位','肾小管','肾小球旁器','髓袢','集合管','nephron'].includes(term))button(packs.nephron,()=>open('parts','nephron'),chart,'group')
+    if(['滤过屏障','肾小球滤过屏障','足突','裂隙膜','内皮窗孔','gbm','barrier'].includes(term))button(packs.barrier,()=>open('parts','barrier'),chart,'group')
+    if(['胰岛','胰腺泡','腺泡','胰岛素','胰腺微观','胰岛与腺泡','pancreas','islet'].includes(term))button(packs.pancreas,()=>open('parts','pancreas'),chart,'group')
     if(['肾小球','肾小体','肾小球血管','肾小球毛细血管','glomerulus'].includes(q))button('肾小球 · 放大模型',()=>open('parts','glomerulus'),chart,'group')
     if(['脑白质','白质','脑纤维','纤维束','脑纤维束','脑白质纤维束','神经纤维束','tract','dmri'].includes(q))button('脑白质纤维束',()=>open('parts','tract'),chart,'group')
     if(['三尖瓣','心脏瓣膜','腱索','瓣叶','三尖瓣闭合'].includes(q))button('三尖瓣闭合模拟',()=>open('parts','valve'),chart,'group')
@@ -6265,7 +6495,12 @@ function bodyAtlas(){
     if(pack.value==='tooth'){
      button(cut.value?'看完整牙齿':'纵剖牙齿',()=>{cut.value=cut.value?'':'z';cut.onchange()},chart,'group').id='toothCut'
      groupButton('牙釉质与牙本质')
-    }else if(scan())for(const title of ['心脏及邻近大血管','气道与肺叶','肝胆胰脾与门静脉','双肾与肾上腺'])groupButton(title)
+    }else if(pack.value==='brain')for(const title of ['脑室系统','中央沟与中央前后回','双侧海马与杏仁体','脑干与脑室通路'])groupButton(title)
+    else if(pack.value==='nephron')for(const title of ['滤液到尿液的路径','长髓袢的降支与升支','肾小球旁器','髓袢与直小血管'])groupButton(title)
+    else if(pack.value==='barrier')for(const title of ['从内皮到足突','内皮窗孔','两枚足细胞的交错足突','一对足突与裂隙膜'])groupButton(title)
+    else if(pack.value==='pancreas')for(const title of ['外分泌部与导管','胰岛与毛细血管','腺泡中央的闰管起点','血管和导管的两条路径'])groupButton(title)
+    else if(pack.value==='headneck')for(const title of ['颈总动脉分叉','颈椎与椎动脉','甲状腺和喉软骨','主动脉弓与头颈分支'])groupButton(title)
+    else if(pack.value.endsWith('Scan'))for(const title of ['心脏及邻近大血管','气道与肺叶','肝胆胰脾与门静脉','双肾与肾上腺'])groupButton(title)
     else if(pack.value==='pulmonary')for(const title of ['气道内腔','气道管壁','气道与肺动脉','肺动脉与肺静脉'])groupButton(title)
     else if(pack.value==='liver')for(const title of ['肝段分区','肝内两套静脉','肝段与门静脉','肝段与肝静脉'])groupButton(title)
     else if(pack.value==='heartbeat')for(const title of ['四个心腔','左心室与心肌','左心室与升主动脉','右心室与肺动脉'])groupButton(title)
@@ -6273,7 +6508,7 @@ function bodyAtlas(){
     else if(pack.value==='node')for(const title of ['淋巴液经过的通路','滤泡与生发中心','淋巴结门的三种管道','副皮质与 T 细胞'])groupButton(title)
     else if(pack.value==='marrow')for(const title of ['幼红细胞岛','破骨细胞与吸收陷窝','血窦内外','巨核细胞与血小板'])groupButton(title)
     else if(pack.value==='muscle')for(const title of ['肌束与肌纤维','单条肌纤维内部','横小管与肌浆网','神经肌接头放大'])groupButton(title)
-    else if(['head','orbit','sarcomere'].includes(pack.value))for(const title of (pack.value==='sarcomere'?['粗细肌丝滑行','横断面排列','Z 盘与 M 线','细肌丝与调节蛋白']:related.slice(0,4)))groupButton(title)
+    else if(['head','orbit','facial','knee','sarcomere'].includes(pack.value))for(const title of (pack.value==='sarcomere'?['粗细肌丝滑行','横断面排列','Z 盘与 M 线','细肌丝与调节蛋白']:related.slice(0,4)))groupButton(title)
     else if(pack.value==='retina')for(const title of ['视网膜十层','视杆与视锥','视杆暗光通路示例','眼底两套血供'])groupButton(title)
     else if(pack.value==='pelvis')for(const title of ['盆腔脏器','女性盆底肌','会阴浅层肌与会阴体','盆腔三条通道'])groupButton(title)
     else if(pack.value==='dentition')for(const title of ['上颌恒牙列','下颌恒牙列','下颌骨与下颌管','上颌后牙与上颌窦'])groupButton(title)
@@ -6341,6 +6576,10 @@ function bodyAtlas(){
    button('看红骨髓',()=>open('parts','marrow'),line)
   }
   if(i===3)button('看肌节收缩',()=>open('parts','sarcomere'),line)
+  if(i===9)button('看脑 MRI',()=>open('parts','brain'),line)
+  if(i===10||i===13)button('看头面肌',()=>open('parts','facial'),line)
+  if(i===17)button('看头颈血管',()=>open('parts','headneck'),line)
+  if(i===7)button('看膝关节',()=>open('parts','knee'),line)
   if(i===10)button('看右眼眶',()=>open('parts','orbit'),line)
   if(i===17||i===13)button('看鼻腔 CT',()=>open('parts','head'),line)
   if(i===4)button('看肝段与血管',()=>open('parts','liver'),line)
@@ -6350,7 +6589,12 @@ function bodyAtlas(){
   if(i===6)button('看空肠绒毛',()=>{atlas.close();visitStop(18,0,0)},line)
   if(i===13)button('看恒牙列',()=>open('parts','dentition'),line)
   if(i===13)button('看单根牙',()=>open('parts','tooth'),line)
-  if(i===5)button('看肾小球',()=>open('parts','glomerulus'),line)
+  if(i===16)button('看胰岛与腺泡',()=>open('parts','pancreas'),line)
+  if(i===5){
+   button('看肾小球',()=>open('parts','glomerulus'),line)
+   button('看滤过屏障',()=>open('parts','barrier'),line)
+  }
+  if(i===5||i===19)button('看肾单位',()=>open('parts','nephron'),line)
   button('独立展区',()=>{atlas.close();warp(i);flash()},line,p?'':'primary').id='jump'
   const entry={0:[0,1],1:[2,6],3:[0,14],4:[5,4],5:[4,2],6:[1,4],9:[11,0],10:[15,0],11:[16,0],13:[1,0],14:[1,2],15:[1,5],16:[8,2],17:[2,3],19:[3,3],20:[13,0],21:[14,0],23:[12,2]}[i]
   if(entry)button('进入内腔',()=>{atlas.close();beginTrip(...entry)},line).id='entry'
@@ -6380,6 +6624,7 @@ function bodyAtlas(){
   const next=s.steps.findIndex(step=>id?step[1].split(' ')[0]===id:!earned.has(step[1]))
   reset();ask(Math.max(0,next))
   chart.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.textContent===s.name))
+  chart.querySelector('.selected')?.scrollIntoView({block:'nearest'})
   ensureModel()
  }
  function ask(index){
@@ -6409,6 +6654,14 @@ function bodyAtlas(){
     hint.textContent=gray?'灰阶辨认 · 点选切片作答':'点选切片上的彩色区域作答'
    }
    toggle.id='quizGray';label()
+   if(modality()==='MRI'){
+    const swap=button('',()=>{
+     scanWindow.value=scanWindow.value==='t1'?'t2':'t1'
+     swap.textContent=nextSequence();setCut()
+    },line)
+    function nextSequence(){return scanWindow.value==='t1'?'换 T2':'换 T1'}
+    swap.id='quizSequence';swap.textContent=nextSequence()
+   }
   }
   button('换一组',()=>startLesson(specimens[(specimens.indexOf(lesson)+1)%specimens.length]),line)
   updateLayers()
@@ -6441,7 +6694,7 @@ function bodyAtlas(){
 
 
  function open(tab,id){
-  const lastPart=active
+  const lastPart=active,lastPack=mode==='parts'&&localPack()?pack.value:null
   wide(false);mode=tab;desiredId=id;lesson=null;pin=null;active=null;query.value=''
   const [key,params]=(id||'').split('?')
   id=key
@@ -6485,7 +6738,8 @@ function bodyAtlas(){
     const shared=id&&specimens.find(s=>s.steps.some(step=>step[1].split(' ')[0]===id))
     if(shared){startLesson(shared,id);return}
     const hit=lastPart&&specimens.find(s=>s.steps.some(step=>step[1].split(' ').includes(lastPart.id)))
-    startLesson(hit||specimens.find(s=>s.steps.some(step=>!earned.has(step[1])))||specimens[0])
+    const nearby=specimens.filter(s=>s.pack===lastPack)
+    startLesson(hit||nearby.find(s=>s.steps.some(step=>!earned.has(step[1])))||nearby[0]||specimens.find(s=>s.steps.some(step=>!earned.has(step[1])))||specimens[0])
     return
    }
    if(mode==='parts'&&book&&params){restoreView(get(id),new URLSearchParams(params));return}
@@ -6572,7 +6826,7 @@ function bodyAtlas(){
    cut.value=axis
    if(scan()&&['gray','blend'].includes(params.get('scan'))){
     scanMode.value=params.get('scan')
-    scanWindow.value=['bone','lung'].includes(params.get('window'))?params.get('window'):'soft'
+    scanWindow.value=[...scanWindow.options].some(o=>o.value===params.get('window'))?params.get('window'):scanWindow.options[0].value
    }
    flat=!!scanMode.value||params.get('slice')==='1'
    cut.onchange()
@@ -6689,7 +6943,7 @@ function bodyAtlas(){
    if(!localAxes()&&!(active&&standalone(active))&&!(mode==='find'&&[...answers].some(standalone))&&![...on].some(t=>t.endsWith('标本'))&&(Math.abs(pitch)<1.25||cut.value==='y')){
     const top=h>420?51:36
     ctx.fillText('体'+dir[0],26,top);ctx.fillText('体'+dir[1],w-26,top)
-    if(flat&&cut.value==='y')ctx.fillText(reverse?'前':'后',w*.5,top-11)
+    if(flat&&cut.value==='y')ctx.fillText(reverse?'前':'后',w*.5,Math.max(top-11,view.offsetTop+view.offsetHeight+8))
    }
    if(enlarged()){
     ctx.fillText('放大示意',42,h-20)
@@ -11976,6 +12230,7 @@ $('#home').onclick=outside
 $('#vesselStart').onclick=()=>beginTrip(0)
 $('#tourStart').onclick=startJourney
 $('#atlasStart').onclick=()=>openMap('parts')
+$('#findStart').onclick=()=>openMap('find')
 $('#lifeStart').onclick=()=>chooseLife()
 $('#lifeExit').onclick=()=>{exitLife();outside()}
 $('#rideExit').onclick=outside
