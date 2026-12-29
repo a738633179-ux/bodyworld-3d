@@ -6234,8 +6234,6 @@ function bodyAtlas(){
   else{yaw-=dx*.011;pitch=clamp(pitch+dy*.01,-Math.PI/2+.001,Math.PI/2-.001)}
   dirty=true
  }
- // WebKit can synthesize a second tap on an adjacent toolbar button.
- el.addEventListener('touchend',e=>e.preventDefault(),{passive:false})
  el.oncontextmenu=e=>e.preventDefault()
  el.onlostpointercapture=el.onpointercancel=e=>fingers.delete(e.pointerId)
  function pick(x,y){
@@ -11665,6 +11663,8 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keyup',e=>keys.delete(e.code))
 addEventListener('blur',release)
+// A pointerup can open a panel under the finger before WebKit sends its click.
+for(const surface of [canvas,$('#anatomy')])surface.addEventListener('touchend',e=>e.preventDefault(),{passive:false})
 canvas.onpointerdown=e=>{
  if(e.button||journey)return
  if(comparison){
